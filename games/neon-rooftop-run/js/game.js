@@ -173,20 +173,20 @@
     if (type === 'tall') return { type: type, x: x, w: 40, top: GROUND - 82, bottom: GROUND, dead: false, scored: false };
     return { type: 'laser', x: x, w: 26, top: 246, bottom: 378, dead: false, scored: false };
   }
-  function difficulty() { return clamp((G.meters - 220) / 2100, 0, 1); } // ramp starts after the opening stretch
-  function baseSpeed() { return 340 + 400 * (1 - Math.exp(-Math.max(0, G.meters - 220) / 1100)); }
+  function difficulty() { return clamp(G.meters / 1500, 0, 1); } // hardcore: ramps from the very first metre
+  function baseSpeed() { return 420 + 420 * (1 - Math.exp(-G.meters / 1000)); }
 
   function resetWorld() {
     G.platforms = []; G.coins = []; G.obstacles = []; G.pickups = []; G.boosts = []; G.particles = []; G.floaters = []; G.trail = [];
-    G.genX = 1400; G.nextPowerX = 1750; G.nextBoostX = 2300;
-    G.platforms.push({ x: -400, w: 1800, y: GROUND, kind: 'roof' }); // -400 .. 1400
+    G.genX = 950; G.nextPowerX = 1400; G.nextBoostX = 1900;
+    G.platforms.push({ x: -400, w: 1350, y: GROUND, kind: 'roof' }); // -400 .. 950
     // welcome coin arc on the first roof (no obstacles yet)
     for (var i = 0; i < 8; i++) G.coins.push({ x: 430 + i * 38, y: GROUND - 34 - Math.sin((i / 7) * Math.PI) * 56, ph: i * 0.7, taken: false });
   }
 
   function pickObstacle(diff) {
     var r = rng();
-    if (diff < 0.1) return r < 0.72 ? 'barrier' : 'laser';
+    if (diff < 0.1) return r < 0.5 ? 'barrier' : (r < 0.76 ? 'tall' : 'laser');
     if (diff < 0.28) return r < 0.42 ? 'barrier' : (r < 0.68 ? 'tall' : 'laser');
     return r < 0.30 ? 'barrier' : (r < 0.58 ? 'tall' : 'laser');
   }
@@ -197,7 +197,7 @@
     var x0 = G.genX;
 
     // ---- gap (plain pit or a lift platform hovering over it)
-    var useLift = diff > 0.06 && rng() < (0.26 + 0.10 * diff);
+    var useLift = rng() < (0.30 + 0.10 * diff);
     var gapW;
     if (useLift) {
       gapW = 172 + Math.round(rng() * 40);
@@ -205,8 +205,8 @@
       G.platforms.push({ x: x0 + (gapW - lw) / 2, w: lw, y0: 389, amp: 30, phase: rng() * 6.283, omega: 1.35 + diff * 0.95, kind: 'lift' });
       G.coins.push(mkCoin(x0 + gapW / 2, 318));
     } else {
-      gapW = Math.round(lerp(112, 252, diff) + (rng() - 0.4) * (24 + 70 * diff));
-      gapW = clamp(gapW, 104, 292);
+      gapW = Math.round(lerp(140, 250, diff) + (rng() - 0.4) * (24 + 70 * diff));
+      gapW = clamp(gapW, 130, 260);
       var n = 5, peak = 60 + Math.min(34, gapW * 0.12);
       for (var i = 0; i < n; i++) {
         var tt = (i + 0.5) / n;
@@ -252,10 +252,10 @@
     }
 
     // ---- obstacles
-    var spacing = Math.max(240, v * (0.98 - 0.20 * diff));
+    var spacing = Math.max(200, v * (0.86 - 0.20 * diff));
     var ox = cx + 130 + Math.round(rng() * 70);
     var count = 0;
-    var maxCount = diff > 0.55 ? 4 : 3;
+    var maxCount = diff > 0.4 ? 4 : 3;
     while (ox < end - 30 && count < maxCount) {
       var type = pickObstacle(diff);
       var ob = mkObstacle(type, ox);
@@ -269,7 +269,7 @@
       }
       count++;
       // late game: double obstacles — a close follow-up 120~170px later
-      if (diff > 0.28 && count < maxCount && rng() < 0.22 + 0.28 * diff && ox + 180 < end - 30) {
+      if (count < maxCount && rng() < 0.30 + 0.30 * diff && ox + 180 < end - 30) {
         var ox2 = ox + 118 + Math.round(rng() * 46);
         var t2 = pickObstacle(diff);
         if (t2 === type && type === 'laser') t2 = 'barrier';

@@ -262,21 +262,21 @@
   // Day 1-2 are the friendly onboarding; from DAY 2 onward the curve turns steep:
   // faster baking, a narrower golden window, shorter patience and more orders at once.
   function goldenZone() {
-    const w = Math.max(0.10, 0.30 - 0.021 * Math.max(0, G.day - 1));
+    const w = Math.max(0.09, 0.21 - 0.018 * Math.max(0, G.day - 1));
     const g1 = 0.90;
     return { g0: g1 - w, g1: g1 };
   }
   function bakeTime() {
     const d = G.day;
-    const base = d <= 2 ? 3.55 - 0.10 * (d - 1) : Math.max(1.22, 3.35 - 0.27 * (d - 2));
+    const base = Math.max(0.95, 2.55 - 0.24 * (d - 1));
     return base * (G.feverOn ? 0.84 : 1);
   }
-  function patienceBase() { return Math.max(4.5, 21 - (G.day - 1) * 1.65); }
-  function patienceDrain() { return 1 + 0.09 * Math.max(0, G.day - 2); }
+  function patienceBase() { return Math.max(3.6, 15.5 - (G.day - 1) * 1.55); }
+  function patienceDrain() { return 1.08 + 0.10 * Math.max(0, G.day - 1); }
   function arrivalInterval() {
-    return Math.max(1.05, 5.2 - (G.day - 1) * 0.42) * (0.86 + Math.random() * 0.28);
+    return Math.max(0.85, 3.7 - (G.day - 1) * 0.38) * (0.86 + Math.random() * 0.28);
   }
-  function activeSlots() { return G.day >= 5 ? 4 : (G.day >= 2 ? 3 : 2); }
+  function activeSlots() { return G.day >= 4 ? 4 : 3; }
   function slotX(slot, slots) {
     if (slots >= 4) return [62, 180, 300, 418][slot] || 418;
     if (slots === 3) return [92, 240, 388][slot] || 388;
@@ -298,14 +298,14 @@
     const d = G.day;
     const r = Math.random();
     let n;
-    if (d < 2) n = r < 0.45 ? 1 : 2;
-    else if (d < 3) n = r < 0.25 ? 1 : r < 0.7 ? 2 : 3;
-    else if (d < 7) n = r < 0.1 ? 1 : r < 0.4 ? 2 : r < 0.78 ? 3 : 4;
-    else n = r < 0.06 ? 1 : r < 0.28 ? 2 : r < 0.62 ? 3 : r < 0.9 ? 4 : 5;
+    if (d < 2) n = r < 0.25 ? 1 : (r < 0.78 ? 2 : 3);
+    else if (d < 3) n = r < 0.14 ? 1 : r < 0.52 ? 2 : 3;
+    else if (d < 7) n = r < 0.06 ? 1 : r < 0.32 ? 2 : r < 0.72 ? 3 : 4;
+    else n = r < 0.04 ? 1 : r < 0.22 ? 2 : r < 0.56 ? 3 : r < 0.88 ? 4 : 5;
     let a = 0, b = 0;
     if (n === 1) { if (Math.random() < 0.5) a = 1; else b = 1; }
     else if (n === 2) {
-      if (d < 2 || Math.random() < 0.55) { if (Math.random() < 0.5) a = 2; else b = 2; }
+      if (Math.random() < 0.55) { if (Math.random() < 0.5) a = 2; else b = 2; }
       else { a = 1; b = 1; }
     } else if (n === 3) {
       const t = Math.random();

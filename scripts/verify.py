@@ -23,8 +23,8 @@ sys.path.insert(0, "/workspace/.local/lib/python3.12/site-packages")
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 LAUNCH_ARGS = ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--autoplay-policy=no-user-gesture-required"]
-PAGES = ["/", "/about/", "/privacy/", "/terms/", "/games/neon-merge/", "/games/hoho-bungeoppang/", "/games/gate-rush/", "/games/neon-rooftop-run/", "/games/neon-survivor/"]
-GAMES = {"neon-merge": "__NEON__", "hoho-bungeoppang": "__HOHO__", "gate-rush": "__GATE__", "neon-rooftop-run": "__NEON__", "neon-survivor": "__SURV__"}
+PAGES = ["/", "/about/", "/privacy/", "/terms/", "/games/neon-merge/", "/games/hoho-bungeoppang/", "/games/gate-rush/", "/games/neon-rooftop-run/", "/games/neon-survivor/", "/games/neon-breaker/"]
+GAMES = {"neon-merge": "__NEON__", "hoho-bungeoppang": "__HOHO__", "gate-rush": "__GATE__", "neon-rooftop-run": "__NEON__", "neon-survivor": "__SURV__", "neon-breaker": "__BRICK__"}
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -75,13 +75,13 @@ def main():
         # ---------- 2. landing hub ----------
         page.goto(url + "/", wait_until="domcontentloaded")
         page.wait_for_timeout(300)
-        check("home 5 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 5)
+        check("home 6 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 6)
         check("home AdSense slot script in head", page.locator("head script[src*='adsbygoogle']").count() == 1)
         page.screenshot(path=os.path.join(SHOTS, "home-desktop.png"), full_page=True)
         # filter
         page.click(".filter[data-filter='puzzle']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 퍼즐 → only puzzle card", vis == ["puzzle"], vis)
+        check("filter 퍼즐 → only puzzle cards", vis == ["puzzle", "puzzle"], vis)
         page.click(".filter[data-filter='shooter']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
         check("filter 슈팅 → only shooter card", vis == ["shooter"], vis)
@@ -93,7 +93,7 @@ def main():
         check("filter 서바이벌 → only survival card", vis == ["survival"], vis)
         page.click(".filter[data-filter='all']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 전체 → 6 cards (5 + coming soon)", len(vis) == 6, vis)
+        check("filter 전체 → 7 cards (6 + coming soon)", len(vis) == 7, vis)
 
         # best records from localStorage
         page.evaluate("""() => {
@@ -102,11 +102,25 @@ def main():
           localStorage.setItem('gateRushSave_v1', JSON.stringify({coins: 10, bestStage: 3, upg:{dmg:0,squad:0,coin:0}, muted:false, plays:2}));
           localStorage.setItem('neonrunner.save.v1', JSON.stringify({v:1, best:2345, coins:5, earned:5, runs:1, meters:900, upgrades:{magnet:0,lucky:0,shield:0,fever:0}, muted:false, lang:'ko'}));
           localStorage.setItem('neonsurvivor.save.v1', JSON.stringify({v:1, bestTime:154, bestKills:210, coins:40, runs:3, totalKills:500, upgrades:{vit:1,pow:0,spd:0,mag:0,ins:0,rev:0}, muted:false, lang:'ko'}));
+          localStorage.setItem('neonbreaker.save.v1', JSON.stringify({v:1, best:3456, bestStage:3, runs:1, totalBricks:0, muted:false, lang:'ko'}));
         }""")
         page.reload(wait_until="domcontentloaded")
         page.wait_for_timeout(300)
         bests = page.eval_on_selector_all("[data-best]", "els => els.map(e => e.textContent)")
-        check("home shows personal bests", bests == ["최고 1,234점", "최고 판매액 5,600원", "최고 스테이지 3", "최고 2,345점", "최고 생존 02:34"], bests)
+        check("home shows personal bests", bests == ["최고 1,234점", "최고 판매액 5,600원", "최고 스테이지 3", "최고 2,345점", "최고 생존 02:34", "최고 3,456점"], bests)
+        # Netlify free-plan badge guard: simulate the injected HUD iframe + tag and confirm removal
+        page.evaluate("""() => {
+          const f = document.createElement('iframe');
+          f.id = 'nl-badge-frame'; f.title = 'Powered by Netlify';
+          document.body.appendChild(f);
+          const sc = document.createElement('script');
+          sc.setAttribute('data-nf-variant', 'public');
+          document.body.appendChild(sc);
+        }""")
+        page.wait_for_timeout(150)
+        left = page.evaluate("document.querySelectorAll('#nl-badge-frame, iframe[title*=\"Netlify\" i], script[data-nf-variant]').length")
+        check("home: Netlify badge guard removes injected frame/tag", left == 0, left)
+
         # mobile hub
         mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
         mp = mctx.new_page()
@@ -143,6 +157,16 @@ def main():
                 expect_ok = all(h and ("phj1212ky" not in h) and (h.startswith("../") or h.startswith("../../")) for h in links)
                 check(f"{slug} [{label}] other-game links present & internal", len(links) >= 2 and expect_ok, links)
 
+                if label == "desktop":
+                    pg.evaluate("""() => {
+                      const f = document.createElement('iframe');
+                      f.id = 'nl-badge-frame'; f.title = 'Powered by Netlify';
+                      document.body.appendChild(f);
+                    }""")
+                    pg.wait_for_timeout(120)
+                    left = pg.evaluate("document.querySelectorAll('#nl-badge-frame, iframe[title*=\"Netlify\" i]').length")
+                    check(f"{slug} [desktop] Netlify badge guard removes injected frame", left == 0, left)
+
                 # start the game with a real click on PLAY
                 pg.click("#btn-play")
                 pg.wait_for_timeout(500)
@@ -159,6 +183,8 @@ def main():
         check("ads.txt 200 + publisher line", resp.status == 200 and "google.com, pub-4272237842586103, DIRECT, f08c47fec0942fa0" in txt, txt.strip().splitlines()[-1])
         resp = page.request.get(url + "/robots.txt")
         check("robots.txt 200 + sitemap", resp.status == 200 and "https://playjoydrop.netlify.app/sitemap.xml" in resp.text())
+        resp = page.request.get(url + "/badge-guard.js")
+        check("badge-guard.js 200", resp.status == 200 and "nl-badge-frame" in resp.text())
 
         browser.close()
     srv.shutdown()

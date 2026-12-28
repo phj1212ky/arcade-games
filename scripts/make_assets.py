@@ -99,7 +99,7 @@ def og_brand(dst):
     rows = [
         [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547")],
         [("슈팅 · GATE RUSH", "#7dffb0"), ("러너 · NEON ROOFTOP RUN", "#ff7ae0")],
-        [("서바이벌 · NEON SURVIVOR", "#b39bff")],
+        [("서바이벌 · NEON SURVIVOR", "#b39bff"), ("벽돌깨기 · NEON BREAKER", "#5ff3ff")],
     ]
     gap = 20
     row_h = 52
@@ -139,3 +139,5 @@ if __name__ == "__main__":
     og_from_screen(SH / "html5-runner/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-rooftop-run.png")
     card(SH / "html5-survivor/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-survivor.jpg")
     og_from_screen(SH / "html5-survivor/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-survivor.png")
+    card(SH / "html5-brick/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-breaker.jpg")
+    og_from_screen(SH / "html5-brick/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-breaker.png")

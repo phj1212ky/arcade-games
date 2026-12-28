@@ -202,7 +202,7 @@
   var enemies = [], shots = [], pickups = [], particles = [], floaters = [], effects = [];
   var weapons = {}, passives = {}, wt = {};
   var offers = [];
-  var spawnT = 0, nextBoss = 90, shake = 0, banner = null, flashT = 0;
+  var spawnT = 0, nextBoss = 60, shake = 0, banner = null, flashT = 0;
   var lastKillSfx = -1, lastHurtT = -1, lastPickupSfx = -1;
   var shopReturn = 'start';
   var input = { keys: {}, joy: { active: false, id: null, ox: 0, oy: 0, x: 0, y: 0, kx: 0, ky: 0 }, dbg: null, god: false, noSpawn: false };
@@ -250,7 +250,7 @@
     wt = { blaster: 0.12, missile: 0.5, beam: 0.9, nova: 1.1, aura: 0.25, drone: 0.3 };
     player.x = 0; player.y = 0; player.r = 14; player.inv = 1.2; player.level = 1; player.xp = 0; player.dirX = 0; player.dirY = 1;
     player.maxHp = getStats().maxHp; player.hp = player.maxHp;
-    spawnT = 0.7; nextBoss = 90; shake = 0; banner = null; flashT = 0;
+    spawnT = 0.35; nextBoss = 60; shake = 0; banner = null; flashT = 0;
     offers = [];
     input.dbg = null; input.god = false; input.noSpawn = false;
     input.joy.active = false; input.joy.x = 0; input.joy.y = 0;
@@ -258,23 +258,22 @@
 
   // ------------------------------------------------------------------ spawning
   // First ~15s stay gentle; after that the spawn pace tightens sharply every wave.
-  function spawnInterval() { return Math.max(0.11, 0.82 - now * 0.0072); }
-  function spawnBatch() { return Math.min(9, 1 + Math.floor(Math.max(0, now - 15) / 26)); }
+  function spawnInterval() { return Math.max(0.09, 0.58 - now * 0.0095); }
+  function spawnBatch() { return Math.min(11, 2 + Math.floor(now / 24)); }
   function pickType() {
     var r = rng();
-    if (now < 15) return 'orb';
-    if (now < 35) return r < 0.68 ? 'orb' : 'dart';
-    if (now < 75) return r < 0.5 ? 'orb' : (r < 0.82 ? 'dart' : 'tank');
+    if (now < 10) return r < 0.72 ? 'orb' : 'dart';
+    if (now < 30) return r < 0.5 ? 'orb' : (r < 0.86 ? 'dart' : 'tank');
     return r < 0.36 ? 'orb' : (r < 0.72 ? 'dart' : 'tank');
   }
   function makeEnemy(type, x, y) {
     var d = ETYPES[type] || ETYPES.orb;
-    var hpScale = 1 + Math.pow(now / 40, 1.18);
-    var elite = type !== 'boss' && now > 45 && rng() < Math.min(0.16, 0.03 + (now - 45) / 900);
+    var hpScale = 1.35 + Math.pow(now / 34, 1.2);
+    var elite = type !== 'boss' && now > 25 && rng() < Math.min(0.22, 0.05 + (now - 25) / 600);
     var e = {
       id: eid++, type: type, x: x, y: y, r: d.r + (elite ? 3 : 0), col: elite ? '#ffd24a' : d.col,
       hp: Math.max(1, Math.round(d.hp * hpScale * (elite ? 2.6 : 1))), maxHp: 1,
-      spd: d.spd * (1 + now / 700) * (elite ? 1.12 : 1), dmg: d.dmg * (1 + now / 190) * (elite ? 1.25 : 1), xp: d.xp * (elite ? 3 : 1),
+      spd: d.spd * (1 + now / 520) * (elite ? 1.12 : 1), dmg: d.dmg * (1 + now / 150) * (elite ? 1.25 : 1), xp: d.xp * (elite ? 3 : 1),
       elite: elite, isBoss: type === 'boss', flash: 0, kbx: 0, kby: 0, hitOrbitT: -9, hitNovaT: -9, dead: false
     };
     e.maxHp = e.hp;
@@ -297,10 +296,10 @@
     var a = rng() * TAU;
     var e = spawnAt('boss', player.x + Math.cos(a) * 560, player.y + Math.sin(a) * 560);
     if (!e) return null;
-    e.hp = e.maxHp = Math.round((270 + 65 * (run.bossN - 1)) * (1 + now / 60));
+    e.hp = e.maxHp = Math.round((340 + 75 * (run.bossN - 1)) * (1 + now / 45));
     e.r = 34 + 4 * Math.min(4, run.bossN - 1);
     e.spd = e.spd * (1 + 0.08 * (run.bossN - 1));
-    e.dmg = 22 * (1 + now / 190) * (1 + 0.15 * (run.bossN - 1));
+    e.dmg = 28 * (1 + now / 150) * (1 + 0.15 * (run.bossN - 1));
     e.xp = 25 + 10 * (run.bossN - 1);
     banner = { text: t('bossBanner'), t: 0, dur: 2.0, col: '#ff5c7a' };
     shake = Math.max(shake, 8);
@@ -899,7 +898,7 @@
         var batch = spawnBatch();
         for (var i = 0; i < batch; i++) spawnRing(pickType());
       }
-      if (now >= nextBoss) { nextBoss += 90; spawnBoss(); }
+      if (now >= nextBoss) { nextBoss += 60; spawnBoss(); }
     }
 
     // ---------- player movement

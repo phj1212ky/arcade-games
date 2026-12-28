@@ -1,8 +1,8 @@
 {
   "summary": {
-    "passed": 107,
+    "passed": 131,
     "failed": 0,
-    "total": 107
+    "total": 131
   },
   "results": [
     {
@@ -186,7 +186,27 @@
       "detail": []
     },
     {
-      "name": "home 5 game cards",
+      "name": "/games/neon-breaker/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-breaker/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-breaker/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-breaker/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "home 6 game cards",
       "ok": true,
       "detail": ""
     },
@@ -196,9 +216,10 @@
       "detail": ""
     },
     {
-      "name": "filter 퍼즐 → only puzzle card",
+      "name": "filter 퍼즐 → only puzzle cards",
       "ok": true,
       "detail": [
+        "puzzle",
         "puzzle"
       ]
     },
@@ -224,7 +245,7 @@
       ]
     },
     {
-      "name": "filter 전체 → 6 cards (5 + coming soon)",
+      "name": "filter 전체 → 7 cards (6 + coming soon)",
       "ok": true,
       "detail": [
         "puzzle",
@@ -232,6 +253,7 @@
         "shooter",
         "runner",
         "survival",
+        "puzzle",
         "soon"
       ]
     },
@@ -243,8 +265,14 @@
         "최고 판매액 5,600원",
         "최고 스테이지 3",
         "최고 2,345점",
-        "최고 생존 02:34"
+        "최고 생존 02:34",
+        "최고 3,456점"
       ]
+    },
+    {
+      "name": "home: Netlify badge guard removes injected frame/tag",
+      "ok": true,
+      "detail": 0
     },
     {
       "name": "home mobile: no horizontal overflow",
@@ -284,17 +312,25 @@
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../"
       ]
+    },
+    {
+      "name": "neon-merge [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
     },
     {
       "name": "neon-merge [desktop] PLAY starts the game",
@@ -339,15 +375,18 @@
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../"
       ]
     },
@@ -394,17 +433,25 @@
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../neon-merge/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../",
         "../neon-merge/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../"
       ]
+    },
+    {
+      "name": "hoho-bungeoppang [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
     },
     {
       "name": "hoho-bungeoppang [desktop] PLAY starts the game",
@@ -449,15 +496,18 @@
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../neon-merge/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../",
         "../neon-merge/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../"
       ]
     },
@@ -504,22 +554,31 @@
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../"
       ]
+    },
+    {
+      "name": "gate-rush [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
     },
     {
       "name": "gate-rush [desktop] PLAY starts the game",
@@ -564,20 +623,24 @@
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../"
       ]
     },
@@ -624,17 +687,25 @@
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../"
       ]
+    },
+    {
+      "name": "neon-rooftop-run [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
     },
     {
       "name": "neon-rooftop-run [desktop] PLAY starts the game",
@@ -679,15 +750,18 @@
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-survivor/",
+        "../neon-breaker/",
         "../../"
       ]
     },
@@ -734,17 +808,25 @@
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
+        "../neon-breaker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
+        "../neon-breaker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
+        "../neon-breaker/",
         "../../"
       ]
+    },
+    {
+      "name": "neon-survivor [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
     },
     {
       "name": "neon-survivor [desktop] PLAY starts the game",
@@ -789,15 +871,18 @@
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
+        "../neon-breaker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
+        "../neon-breaker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
+        "../neon-breaker/",
         "../../"
       ]
     },
@@ -812,12 +897,138 @@
       "detail": []
     },
     {
+      "name": "neon-breaker [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-breaker [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 49,
+        "h": 748,
+        "w": 480.8,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-breaker [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-breaker [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-breaker [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-breaker [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-breaker [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-breaker [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-breaker [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 146.3,
+        "h": 597.3,
+        "w": 384,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-breaker [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-breaker [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-breaker [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-breaker [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
       "name": "ads.txt 200 + publisher line",
       "ok": true,
       "detail": "google.com, pub-4272237842586103, DIRECT, f08c47fec0942fa0"
     },
     {
       "name": "robots.txt 200 + sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "badge-guard.js 200",
       "ok": true,
       "detail": ""
     }

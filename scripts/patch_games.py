@@ -56,8 +56,14 @@ GAME_META = {
         "icon": "💥",
         "og": "og-neon-survivor.png",
     },
+    "neon-breaker": {
+        "cls": "game-breaker",
+        "name": "NEON BREAKER",
+        "icon": "🧱",
+        "og": "og-neon-breaker.png",
+    },
 }
-ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run", "neon-survivor"]
+ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run", "neon-survivor", "neon-breaker"]
 
 
 def bar_html(current: str) -> str:
@@ -108,6 +114,8 @@ def patch(slug: str):
         s = once(s, '<body data-state="start">', '<body class="game-runner" data-state="start">', 1, f"{slug} body")
     elif slug == "neon-survivor":
         s = once(s, '<body data-state="start">', '<body class="game-survivor" data-state="start">', 1, f"{slug} body")
+    elif slug == "neon-breaker":
+        s = once(s, '<body data-state="start">', '<body class="game-breaker" data-state="start">', 1, f"{slug} body")
     else:
         s = once(s, "<body>", f'<body class="{meta["cls"]}">', 1, f"{slug} body")
 
@@ -119,6 +127,15 @@ def patch(slug: str):
         1,
         f"{slug} css",
     )
+    # 2b) Netlify badge guard (removes the free-plan "Powered by Netlify" HUD iframe)
+    if "badge-guard.js" not in s:
+        s = once(
+            s,
+            "</head>",
+            '  <script src="../../badge-guard.js"></script>\n</head>',
+            1,
+            f"{slug} badge guard",
+        )
 
     # 3) AdSense snippet in <head> (hoho & gate already have it)
     if "adsbygoogle.js" not in s:
@@ -411,6 +428,62 @@ def patch(slug: str):
             '        <p class="keys-hint" data-i18n="retryHint">Enter / Space로 다시 시작</p>\n',
             '        <p class="keys-hint" data-i18n="retryHint">Enter / Space로 다시 시작</p>' + more + "\n",
             1, "survivor over more",
+        )
+
+    elif slug == "neon-breaker":
+        s = once(
+            s,
+            '  <!-- 배포 도메인이 정해지면 <link rel="canonical"> 과 og:url / og:image 절대 주소를 이 페이지로 맞춰 넣는다. -->\n',
+            '', 1, "breaker comment",
+        )
+        s = once(
+            s,
+            '  <meta name="theme-color" content="#06031a">\n',
+            '  <meta name="theme-color" content="#06031a">\n'
+            f'  <link rel="canonical" href="{BASE}/games/neon-breaker/">\n'
+            f'  <meta property="og:url" content="{BASE}/games/neon-breaker/">\n'
+            f'  <meta property="og:image" content="{BASE}/assets/og-neon-breaker.png">\n'
+            '  <meta property="og:image:width" content="1200">\n'
+            '  <meta property="og:image:height" content="630">\n',
+            1, "breaker og",
+        )
+        s = once(
+            s,
+            '  <meta name="twitter:description" content="파워업 캡슐 5종·TNT 연쇄 폭발·코어 보스 블록이 있는 무료 HTML5 벽돌깨기.">\n',
+            '  <meta name="twitter:description" content="파워업 캡슐 5종·TNT 연쇄 폭발·코어 보스 블록이 있는 무료 HTML5 벽돌깨기.">\n'
+            f'  <meta name="twitter:image" content="{BASE}/assets/og-neon-breaker.png">\n',
+            1, "breaker tw:image",
+        )
+        s = once(
+            s,
+            '    "alternateName": "네온 브레이커: 하이퍼 벽돌깨기",',
+            f'    "alternateName": "네온 브레이커: 하이퍼 벽돌깨기",\n    "url": "{BASE}/games/neon-breaker/",',
+            1, "breaker ld url",
+        )
+        s = once(
+            s,
+            '"publisher": { "@type": "Organization", "name": "성하송" }',
+            f'"publisher": {{ "@type": "Organization", "name": "JoyDrop", "url": "{BASE}/" }}',
+            1, "breaker ld publisher",
+        )
+        more = (
+            '\n        <nav class="jd-more" aria-label="다른 게임 바로 해보기">'
+            '<a href="../neon-merge/">NEON MERGE</a><span aria-hidden="true">·</span>'
+            '<a href="../hoho-bungeoppang/">호호 붕어빵</a><span aria-hidden="true">·</span>'
+            '<a href="../gate-rush/">GATE RUSH</a><span aria-hidden="true">·</span>'
+            '<a href="../../">아케이드 홈</a></nav>'
+        )
+        s = once(
+            s,
+            '        <p class="keys-hint" data-i18n="keysHint">←→/A·D 이동 · Space 발사 · P 일시정지 · M 소리</p>\n',
+            '        <p class="keys-hint" data-i18n="keysHint">←→/A·D 이동 · Space 발사 · P 일시정지 · M 소리</p>' + more + "\n",
+            1, "breaker start more",
+        )
+        s = once(
+            s,
+            '        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>\n',
+            '        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>' + more + "\n",
+            1, "breaker over more",
         )
 
     # 5) forbidden leftovers

@@ -1,0 +1,37 @@
+NEON BREAKER — 하이퍼 벽돌깨기 (v1.1.0 · 하드코어 밸런스)
+==========================================
+
+An original neon brick-breaker arcade game for the browser.
+
+Code, game design, stage layouts (stages 1-3 handcrafted, 4+ seeded procedural),
+bricks (1-4 HP armored, chain-blast TNT, moving rows), the core boss block, power-up
+capsules (multi-ball, wide paddle, laser cannon, fireball, slow), paddles, balls,
+particles, UI and sound (synthesized live with the Web Audio API, including the
+background loop) are original work created for this game in December 2026.
+No third-party libraries, fonts, images, characters or audio files are used.
+No names, characters, graphics, sounds or UI of existing games are reproduced.
+
+Engine ............ vanilla JavaScript + Canvas 2D + Web Audio API
+Input ............. touch drag on the canvas (paddle follows the finger), mouse move, keyboard
+                    (Arrow keys / A, D), Space / Enter / click / tap to launch
+Saving ............ best score, best stage, runs, total bricks, mute, language in
+                    localStorage key 'neonbreaker.save.v1' (optional; degrades gracefully)
+Text .............. Korean (default) and English
+
+Controls
+  Move paddle ...... drag on the canvas | move the mouse | Arrow keys or A / D
+  Launch ball ...... tap / click / Space / Enter
+  Pause ............ pause button | P or Esc
+  Mute ............. speaker button | M
+  Language ......... English / 한국어 chip on the start screen
+  Start / retry .... 플레이 시작 button | Enter or Space
+  Next stage ....... 다음 스테이지 button | Enter or Space
+
+Scoring
+  Brick ........... 10 x max HP (hp1 10, hp2 20, hp3 30, hp4 40), TNT 40
+  Combo ........... +0.5x per 5 bricks destroyed without touching the paddle (max x4)
+  Capsule ......... +50 when caught
+  Core boss ....... 12 per point of damage, +1000 when destroyed
+  Stage clear ..... 500 + stage x 250 + lives x 100
+
+© 2026 성하송 (Seongha Song). All rights reserved.

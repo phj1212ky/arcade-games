@@ -43,8 +43,8 @@
     brute:  { extra: 8,  radius: 27, dmg: 3, coins: 4 }
   };
   // difficulty ramp: stage 1 is the warm-up, stage 2+ gets tougher every stage
-  function stageSpeedScale(stage) { return stage >= 2 ? 1 + 0.07 * (stage - 1) : 1; }
-  function stageHpScale(stage) { return stage >= 2 ? Math.pow(1.78, stage - 1) : 1; }
+  function stageSpeedScale(stage) { return 1.08 + 0.07 * (stage - 1); }
+  function stageHpScale(stage) { return 1.45 * Math.pow(1.62, stage - 1); }
   var SQUAD_OFFSETS = (function () {
     var rows = [1, 3, 5, 5, 5, 5, 6], out = [];
     for (var r = 0; r < rows.length; r++) {
@@ -262,24 +262,22 @@
   function enemyWave(stage, hpScale, rnd, small) {
     var out = [], r = rnd(), i, n;
     var gruntHp = Math.max(2, Math.round((2 + stage * 1.3) * hpScale));
-    var runnerCut = 0.46 + Math.min(4, Math.max(0, stage - 1)) * 0.06; // runner share climbs from stage 2
+    var runnerCut = 0.54 + Math.min(4, Math.max(0, stage - 1)) * 0.06; // heavy runner share from stage 1
     if (!small && r < 0.22) {
       var bh = Math.max(6, Math.round((10 + stage * 3.4) * hpScale));
       out.push(mkEnemy('brute', (rnd() - 0.5) * 0.5, bh));
-      if (stage >= 2) {
-        out.push(mkEnemy('grunt', -0.62, gruntHp));
-        out.push(mkEnemy('grunt', 0.62, gruntHp));
-      }
+      out.push(mkEnemy('grunt', -0.62, gruntHp));
+      out.push(mkEnemy('grunt', 0.62, gruntHp));
       if (stage >= 4) out.push(mkEnemy('runner', 0, Math.max(1, Math.round(gruntHp * 0.6))));
       return out;
     }
     if (!small && r < runnerCut) {
-      n = 2 + Math.floor(rnd() * 3) + (stage >= 3 ? 1 : 0);
+      n = 3 + Math.floor(rnd() * 3) + (stage >= 2 ? 1 : 0);
       var rhp = Math.max(1, Math.round((2 + stage * 0.8) * hpScale));
       for (i = 0; i < n; i++) out.push(mkEnemy('runner', -0.74 + (1.48 * (i + 0.5)) / n + (rnd() - 0.5) * 0.14, rhp));
       return out;
     }
-    n = small ? 2 + Math.floor(rnd() * 3) : 3 + Math.floor(rnd() * 3);
+    n = small ? 3 + Math.floor(rnd() * 2) : 4 + Math.floor(rnd() * 3);
     for (i = 0; i < n; i++) out.push(mkEnemy('grunt', -0.78 + (1.56 * (i + 0.5)) / n, gruntHp));
     return out;
   }
@@ -302,14 +300,14 @@
   function buildStage(stage) {
     var rnd = rng32((0x9e3779b1 ^ (stage * 7919 + 17)) >>> 0);
     var hpScale = stageHpScale(stage);
-    var pace = stage >= 2 ? Math.max(0.78, 1 - 0.055 * (stage - 1)) : 1; // tighter pacing from stage 2
+    var pace = Math.max(0.66, 0.88 - 0.055 * (stage - 1)); // tight pacing from stage 1
     var events = [];
-    // warm-up: three gate pairs before the first enemy wave arrives
+    // shorter opening: first enemy waves arrive much sooner
     events.push({ at: 150, spawns: openingGates(rnd) });
-    events.push({ at: 440, spawns: gatePair(stage, rnd, false) });
-    events.push({ at: 730, spawns: gatePair(stage, rnd, false) });
-    var pos = 1000;
-    var end = 2250;
+    events.push({ at: 360, spawns: gatePair(stage, rnd, false) });
+    events.push({ at: 580, spawns: gatePair(stage, rnd, false) });
+    var pos = 800;
+    var end = 2150;
     while (pos < end) {
       var r = rnd();
       if (r < 0.30) {
@@ -330,7 +328,7 @@
       }
     }
     events.sort(function (a, b) { return a.at - b.at; });
-    var bossAt = (stage >= 2 ? 2450 : 2600) + Math.floor(rnd() * 150);
+    var bossAt = 2350 + Math.floor(rnd() * 150);
     return { events: events, bossAt: bossAt };
   }
 
@@ -352,8 +350,8 @@
 
   function spawnBoss() {
     G.bossSpawned = true;
-    var hp = Math.round(700 * Math.pow(G.stage >= 2 ? 1.72 : 1.55, G.stage - 1));
-    G.boss = { kind: 'boss', id: nid(), d: VIEW_DIST, xRoad: 0, hp: hp, maxHp: hp, radius: 64, state: 'enter', t: 0, swayT: 0, fireTimer: 1.3, summonT: 4.6, hitFlash: 0 };
+    var hp = Math.round(950 * Math.pow(1.68, G.stage - 1));
+    G.boss = { kind: 'boss', id: nid(), d: VIEW_DIST, xRoad: 0, hp: hp, maxHp: hp, radius: 64, state: 'enter', t: 0, swayT: 0, fireTimer: 0.95, summonT: 3.6, hitFlash: 0 };
     G.phase = 'boss';
     addFloat(W / 2, 330, 'BOSS INCOMING', '#ff6c86', 34, 1.5);
     G.shake = Math.max(G.shake, 7);
@@ -664,12 +662,12 @@
       b.xRoad = Math.sin(b.swayT * (0.9 + 0.08 * Math.min(4, G.stage - 1))) * 0.55;
       b.fireTimer -= sdt;
       if (b.fireTimer <= 0) {
-        b.fireTimer = Math.max(0.78, 1.55 - G.stage * 0.07);
+        b.fireTimer = Math.max(0.66, 1.30 - G.stage * 0.07);
         fireBossShot(b);
       }
       if (G.stage >= 2) {
         b.summonT -= sdt;
-        if (b.summonT <= 0) { b.summonT = Math.max(3.6, 6.5 - 0.5 * G.stage); summonMinions(); }
+        if (b.summonT <= 0) { b.summonT = Math.max(2.8, 5.2 - 0.45 * G.stage); summonMinions(); }
       }
     }
   }

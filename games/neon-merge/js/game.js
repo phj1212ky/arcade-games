@@ -35,18 +35,18 @@
   const WALL_R = W - 34;         // jar inner right
   const FLOOR_M = 26;            // floor offset from bottom of world
   const JAR_TOP = 124;           // jar mouth
-  const DANGER_Y = 240;          // overflow line
+  const DANGER_Y = 224;          // overflow line (hardcore: lower from the start)
   const DROP_Y = 168;            // held orb center y
   const GRAVITY = 1900;
   const MAX_V = 1500;
   const FIXED_DT = 1 / 120;
   const MAX_STEPS = 6;
-  const DROP_COOLDOWN = 0.42;
-  const DANGER_LIMIT = 2.0;      // seconds above the line before game over
-  const DANGER_Y_MIN = 212;      // late-game the danger line creeps down
-  const DANGER_LIMIT_MIN = 1.30;
-  const RAMP_DELAY = 12;         // first ~12s stay friendly
-  const RAMP_SPAN = 62;          // then difficulty climbs steeply over ~1 min
+  const DROP_COOLDOWN = 0.34;
+  const DANGER_LIMIT = 1.5;      // seconds above the line before game over
+  const DANGER_Y_MIN = 192;      // late-game the danger line creeps down
+  const DANGER_LIMIT_MIN = 0.95;
+  const RAMP_DELAY = 0;          // hardcore: no opening grace — the ramp runs from the first second
+  const RAMP_SPAN = 34;          // difficulty reaches full heat in ~34 s
   const POP_T = 0.28;
   const MIN_H = 620, MAX_H = 860;
 
@@ -69,8 +69,8 @@
     { name: 'CORE',        r: 146, c1: '#fffbe3', c2: '#ffa600', glow: '#ffe45c' }
   ];
   const MAX_TIER = TIERS.length - 1;
-  const SPAWN_W = [34, 29, 20, 12, 5];                      // tier 0..4 weights (early game)
-  const SPAWN_W_LATE = [17, 24, 25, 22, 12];                 // tier 0..4 weights (full ramp)
+  const SPAWN_W = [22, 28, 24, 17, 9];                      // tier 0..4 weights (start — already hard)
+  const SPAWN_W_LATE = [10, 20, 26, 26, 18];                 // tier 0..4 weights (full ramp)
 
   // ------------------------------------------------------------------ difficulty ramp
   // 0 during the opening seconds, 1 once the run has fully heated up.
@@ -81,7 +81,7 @@
     for (let i = 0; i < SPAWN_W.length; i++) out.push(lerp(SPAWN_W[i], SPAWN_W_LATE[i], r));
     return out;
   }
-  function dropCooldown() { return lerp(DROP_COOLDOWN, 0.31, rampT()); }
+  function dropCooldown() { return lerp(DROP_COOLDOWN, 0.27, rampT()); }
   function dangerY() { return lerp(DANGER_Y, DANGER_Y_MIN, rampT()); }
   function dangerLimit() { return lerp(DANGER_LIMIT, DANGER_LIMIT_MIN, rampT()); }
   const MERGE_SCORE = [2, 6, 12, 20, 30, 42, 56, 72, 90, 110]; // tier t -> t+1

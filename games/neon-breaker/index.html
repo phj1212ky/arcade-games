@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NEON BREAKER — 하이퍼 벽돌깨기 | 아케이드 HTML5 웹게임</title>
+  <meta name="description" content="드래그로 패들을 움직이고 탭해서 공을 발사하는 무료 HTML5 벽돌깨기 아케이드 게임. 멀티볼·와이드·레이저·파이어볼·슬로우 파워업 캡슐 5종, 내구도 2~4 블록, 연쇄 폭발 TNT, 이동 블록, 스테이지 3·6 코어 보스 블록까지. 최고 점수는 브라우저에 저장되며 PC와 모바일에서 설치·회원가입 없이 바로 플레이.">
+  <meta name="keywords" content="NEON BREAKER, 네온 브레이커, 벽돌깨기, 브릭 브레이커, 아케이드 게임, HTML5 게임, 무료 웹게임, 킬링타임, 모바일 게임, 파워업, TNT 벽돌, 코어 보스">
+  <meta name="theme-color" content="#06031a">
+  <link rel="canonical" href="https://playjoydrop.netlify.app/games/neon-breaker/">
+  <meta property="og:url" content="https://playjoydrop.netlify.app/games/neon-breaker/">
+  <meta property="og:image" content="https://playjoydrop.netlify.app/assets/og-neon-breaker.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="NEON BREAKER — 하이퍼 벽돌깨기">
+  <meta property="og:description" content="파워업 캡슐 5종·TNT 연쇄 폭발·코어 보스 블록이 있는 무료 HTML5 벽돌깨기. 드래그하고 탭해서 벽돌을 깨세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON BREAKER — 하이퍼 벽돌깨기">
+  <meta name="twitter:description" content="파워업 캡슐 5종·TNT 연쇄 폭발·코어 보스 블록이 있는 무료 HTML5 벽돌깨기.">
+  <meta name="twitter:image" content="https://playjoydrop.netlify.app/assets/og-neon-breaker.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2306031a'/%3E%3Crect x='9' y='11' width='20' height='11' rx='3' fill='%235ff3ff'/%3E%3Crect x='33' y='11' width='22' height='11' rx='3' fill='%23ff5fe0'/%3E%3Crect x='9' y='26' width='24' height='11' rx='3' fill='%23ffd24a'/%3E%3Crect x='37' y='26' width='18' height='11' rx='3' fill='%23b39bff'/%3E%3Ccircle cx='32' cy='48' r='6' fill='%23ffffff'/%3E%3Crect x='18' y='55' width='28' height='5' rx='2.5' fill='%235ff3ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-bar.css">
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "NEON BREAKER",
+    "alternateName": "네온 브레이커: 하이퍼 벽돌깨기",
+    "url": "https://playjoydrop.netlify.app/games/neon-breaker/",
+    "description": "파워업 캡슐 5종(멀티볼·와이드 패들·레이저 캐논·파이어볼·슬로우), 내구도 2~4 블록, 연쇄 폭발 TNT 블록, 이동 블록, 스테이지 3·6의 코어 보스 블록을 갖춘 무료 HTML5 벽돌깨기 아케이드 게임.",
+    "genre": ["Arcade", "Brick breaker", "Casual"],
+    "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+    "inLanguage": ["ko", "en"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "JoyDrop", "url": "https://playjoydrop.netlify.app/" }
+  }
+  </script>
+  <script src="../../badge-guard.js"></script>
+</head>
+<body class="game-breaker" data-state="start">
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- JoyDrop arcade bar -->
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+      <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
+    </a>
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+      <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
+      <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
+      <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
+      <span class="jd-chip is-current" aria-current="page">🧱 NEON BREAKER</span>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="540" height="840" aria-label="NEON BREAKER 게임 화면"></canvas>
+
+    <div id="hud-btns">
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="일시정지" title="일시정지 (P)" hidden>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.5"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.5"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.7 0-2.2L9.3 3.6c-.8-.5-1.8.1-1.8 1z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 (M)">
+        <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.2 9.1c1 .8 1.6 1.8 1.6 2.9s-.6 2.1-1.6 2.9"/>
+          <path class="line" d="M17.7 6.7c1.7 1.3 2.8 3.2 2.8 5.3s-1.1 4-2.8 5.3"/>
+        </svg>
+        <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- START -->
+    <section id="screen-start" class="screen">
+      <button id="btn-lang" class="chip" type="button" aria-label="언어 바꾸기">English</button>
+      <div class="screen-inner start-inner">
+        <div class="logo" aria-label="NEON BREAKER">
+          <span class="logo-neon">N E O N</span>
+          <span class="logo-main">BREAKER</span>
+          <span class="logo-sub" data-i18n="logoSub">하이퍼 벽돌깨기</span>
+        </div>
+        <p class="tagline" data-i18n="tagline">드래그로 패들을 움직이고, 탭해서 공을 발사하세요!</p>
+
+        <div class="how" role="list">
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M7 8l-4 4 4 4M17 8l4 4-4 4"/><rect x="8" y="17" width="8" height="3" rx="1.4"/></svg></div>
+            <b data-i18n="how1t">패들 이동</b>
+            <span data-i18n="how1d">드래그 · 마우스 · ← → 키</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.4"/><path d="M12 11v6"/><path d="M8 21h8"/></svg></div>
+            <b data-i18n="how2t">공 발사</b>
+            <span data-i18n="how2d">탭 · 클릭 · Space</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="14" rx="6"/><path d="M6 12h12"/></svg></div>
+            <b data-i18n="how3t">파워업</b>
+            <span data-i18n="how3d">캡슐을 받아 강해지세요</span>
+          </div>
+        </div>
+
+        <div class="caps" role="list" aria-label="파워업 캡슐">
+          <span class="cap-cap" role="listitem"><i class="cap-i cap-multi">M</i><span data-i18n="capM">멀티볼</span></span>
+          <span class="cap-cap" role="listitem"><i class="cap-i cap-wide">W</i><span data-i18n="capW">와이드</span></span>
+          <span class="cap-cap" role="listitem"><i class="cap-i cap-laser">L</i><span data-i18n="capL">레이저</span></span>
+          <span class="cap-cap" role="listitem"><i class="cap-i cap-fire">F</i><span data-i18n="capF">파이어볼</span></span>
+          <span class="cap-cap" role="listitem"><i class="cap-i cap-slow">S</i><span data-i18n="capS">슬로우</span></span>
+        </div>
+
+        <div class="best-line"><span data-i18n="best">최고 점수</span> <strong id="start-best">0</strong><span id="start-best-stage" class="best-rank"></span></div>
+        <div class="start-btns">
+          <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">플레이 시작</button>
+        </div>
+        <p class="keys-hint" data-i18n="keysHint">←→/A·D 이동 · Space 발사 · P 일시정지 · M 소리</p>
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-survivor/">NEON SURVIVOR</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- PAUSE -->
+    <section id="screen-pause" class="screen hidden" aria-live="polite">
+      <div class="screen-inner">
+        <h2 class="heading" data-i18n="paused">일시정지</h2>
+        <p class="pause-note" data-i18n="pauseNote">잠깐 숨을 고르는 중…</p>
+        <div class="start-btns">
+          <button id="btn-resume" class="btn btn-primary" type="button" data-i18n="resume">계속하기</button>
+          <button id="btn-restart-pause" class="btn btn-ghost" type="button" data-i18n="restart">처음부터</button>
+        </div>
+        <button id="btn-menu-pause" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+        <p class="keys-hint" data-i18n="pauseHint">P / Esc 로 계속하기</p>
+      </div>
+    </section>
+
+    <!-- STAGE CLEAR -->
+    <section id="screen-clear" class="screen hidden" aria-live="polite">
+      <div class="screen-inner clear-inner">
+        <div class="clear-kicker">STAGE CLEAR!</div>
+        <h2 class="heading" id="clear-stage">스테이지 1 클리어</h2>
+        <div class="bonus-card">
+          <span data-i18n="clearBonus">클리어 보너스</span>
+          <strong id="clear-bonus">+0</strong>
+        </div>
+        <div class="result">
+          <div class="result-col"><span data-i18n="clearScore">누적 점수</span><strong id="clear-score">0</strong></div>
+        </div>
+        <div class="start-btns">
+          <button id="btn-next" class="btn btn-primary" type="button" data-i18n="next">다음 스테이지 ▶</button>
+        </div>
+        <p class="keys-hint" data-i18n="nextHint">Enter / Space 로 계속</p>
+      </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="screen-over" class="screen hidden" aria-live="polite">
+      <div class="screen-inner over-inner">
+        <div id="new-best" class="badge hidden" data-i18n="newBest">신기록!</div>
+        <h2 class="heading" data-i18n="gameOver">GAME OVER</h2>
+        <div class="result">
+          <div class="result-col"><span data-i18n="finalScore">최종 점수</span><strong id="final-score">0</strong></div>
+          <div class="result-col"><span data-i18n="bestScore">최고 점수</span><strong id="final-best">0</strong></div>
+        </div>
+        <div class="stats">
+          <div><span data-i18n="overStage">도달 스테이지</span><b id="over-stage">1</b></div>
+          <div><span data-i18n="overBricks">깬 벽돌</span><b id="over-bricks">0</b></div>
+          <div><span data-i18n="overCombo">최고 콤보</span><b id="over-combo">0</b></div>
+        </div>
+        <div class="start-btns">
+          <button id="btn-retry" class="btn btn-primary" type="button" data-i18n="retry">한 판 더!</button>
+        </div>
+        <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-survivor/">NEON SURVIVOR</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p style="color:#fff;text-align:center;padding:2em">NEON BREAKER는 JavaScript가 켜져 있어야 실행됩니다.</p></noscript>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
