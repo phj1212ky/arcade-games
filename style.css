@@ -307,6 +307,9 @@ button, input { font-family: inherit; }
 .card-runner { --accent: #ff7ae0; --accent2: #3fe6ff; }
 .card-survivor { --accent: #b39bff; --accent2: #ff5c7a; }
 .card-breaker { --accent: #5ff3ff; --accent2: #ff5fe0; }
+.card-stack { --accent: #ffd24a; --accent2: #ff5fe0; }
+.card-2048 { --accent: #7dffb0; --accent2: #5ff3ff; }
+.card-dodge { --accent: #ff8adf; --accent2: #b39bff; }
 
 .card-media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0a0d1e; }
 .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }

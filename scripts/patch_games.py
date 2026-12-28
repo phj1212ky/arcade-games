@@ -62,8 +62,26 @@ GAME_META = {
         "icon": "🧱",
         "og": "og-neon-breaker.png",
     },
+    "neon-stack": {
+        "cls": "game-stack",
+        "name": "NEON TOWER STACK",
+        "icon": "🗼",
+        "og": "og-neon-stack.png",
+    },
+    "neon-2048": {
+        "cls": "game-2048",
+        "name": "NEON BLOCK 2048",
+        "icon": "🔢",
+        "og": "og-neon-2048.png",
+    },
+    "neon-dodge": {
+        "cls": "game-dodge",
+        "name": "NEON DODGE",
+        "icon": "🌀",
+        "og": "og-neon-dodge.png",
+    },
 }
-ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run", "neon-survivor", "neon-breaker"]
+ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run", "neon-survivor", "neon-breaker", "neon-stack", "neon-2048", "neon-dodge"]
 
 
 def bar_html(current: str) -> str:
@@ -114,8 +132,8 @@ def patch(slug: str):
         s = once(s, '<body data-state="start">', '<body class="game-runner" data-state="start">', 1, f"{slug} body")
     elif slug == "neon-survivor":
         s = once(s, '<body data-state="start">', '<body class="game-survivor" data-state="start">', 1, f"{slug} body")
-    elif slug == "neon-breaker":
-        s = once(s, '<body data-state="start">', '<body class="game-breaker" data-state="start">', 1, f"{slug} body")
+    elif slug in ("neon-breaker", "neon-stack", "neon-2048", "neon-dodge"):
+        s = once(s, '<body data-state="start">', f'<body class="{meta["cls"]}" data-state="start">', 1, f"{slug} body")
     else:
         s = once(s, "<body>", f'<body class="{meta["cls"]}">', 1, f"{slug} body")
 
@@ -484,6 +502,84 @@ def patch(slug: str):
             '        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>\n',
             '        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>' + more + "\n",
             1, "breaker over more",
+        )
+
+    elif slug in ("neon-stack", "neon-2048", "neon-dodge"):
+        # all three share the same head skeleton as neon-breaker: a deploy-domain
+        # comment, a theme-color meta, an alternateName JSON-LD line and the
+        # coherence "성하송" publisher; only the strings differ per game.
+        SPEC = {
+            "neon-stack": {
+                "theme": '#06031a',
+                "alt": '"alternateName": "네온 타워 쌓기",',
+                "tw": '  <meta name="twitter:description" content="한 번의 탭, 완벽한 타이밍. 네온 블록을 쌓아 우주 끝까지! PERFECT 콤보·5콤보 폭 확장 무료 HTML5 게임.">\n',
+                "keys": '        <p class="keys-hint" data-i18n="keysHint">클릭 / 터치 / Space 쌓기 · P 일시정지 · M 소리</p>\n',
+            },
+            "neon-2048": {
+                "theme": '#05041a',
+                "alt": '"alternateName": "네온 블록 2048: 무한 네온 퍼즐",',
+                "tw": '  <meta name="twitter:description" content="75초 타임어택 · 콤보 · 잠긴 장애물 · 카운트다운 폭탄 타일이 있는 하드코어 네온 2048 퍼즐.">\n',
+                "keys": '        <p class="keys-hint" data-i18n="keysHint">←→↑↓/WASD 또는 스와이프 이동 · P 일시정지 · M 소리 · Enter 시작</p>\n',
+            },
+            "neon-dodge": {
+                "theme": '#05031a',
+                "alt": '"alternateName": "네온 닷지: 네온 탄막 회피 챌린지",',
+                "tw": '  <meta name="twitter:description" content="스치듯 피하고, 피버로 쓸어라! 무료 HTML5 탄막 회피 아케이드 게임.">\n',
+                "keys": '        <p class="keys-hint" data-i18n="keysHint">드래그/마우스/WASD 이동 · P 일시정지 · M 소리</p>\n',
+            },
+        }[slug]
+        s = once(
+            s,
+            '  <!-- 배포 도메인이 정해지면 <link rel="canonical"> 과 og:url / og:image 절대 주소를 이 페이지로 맞춰 넣는다. -->\n',
+            '', 1, f"{slug} comment",
+        )
+        s = once(
+            s,
+            f'  <meta name="theme-color" content="{SPEC["theme"]}">\n',
+            f'  <meta name="theme-color" content="{SPEC["theme"]}">\n'
+            f'  <link rel="canonical" href="{BASE}/games/{slug}/">\n'
+            f'  <meta property="og:url" content="{BASE}/games/{slug}/">\n'
+            f'  <meta property="og:image" content="{BASE}/assets/{meta["og"]}">\n'
+            '  <meta property="og:image:width" content="1200">\n'
+            '  <meta property="og:image:height" content="630">\n',
+            1, f"{slug} og",
+        )
+        s = once(
+            s,
+            SPEC["tw"],
+            SPEC["tw"] + f'  <meta name="twitter:image" content="{BASE}/assets/{meta["og"]}">\n',
+            1, f"{slug} tw:image",
+        )
+        s = once(
+            s,
+            SPEC["alt"] + '\n',
+            SPEC["alt"] + f'\n    "url": "{BASE}/games/{slug}/",\n',
+            1, f"{slug} ld url",
+        )
+        s = once(
+            s,
+            '"publisher": { "@type": "Organization", "name": "성하송" }',
+            f'"publisher": {{ "@type": "Organization", "name": "JoyDrop", "url": "{BASE}/" }}',
+            1, f"{slug} ld publisher",
+        )
+        more = (
+            '\n        <nav class="jd-more" aria-label="다른 게임 바로 해보기">'
+            '<a href="../neon-merge/">NEON MERGE</a><span aria-hidden="true">·</span>'
+            '<a href="../hoho-bungeoppang/">호호 붕어빵</a><span aria-hidden="true">·</span>'
+            '<a href="../gate-rush/">GATE RUSH</a><span aria-hidden="true">·</span>'
+            '<a href="../../">아케이드 홈</a></nav>'
+        )
+        s = once(
+            s,
+            SPEC["keys"],
+            SPEC["keys"] + more + "\n",
+            1, f"{slug} start more",
+        )
+        s = once(
+            s,
+            '        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>\n',
+            '        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>' + more + "\n",
+            1, f"{slug} over more",
         )
 
     # 5) forbidden leftovers

@@ -5,15 +5,20 @@
 
 - **라이브 주소**: https://playjoydrop.netlify.app/ (Netlify 사이트 `playjoydrop`)
 - **저장소**: `phj1212ky/arcade-games` (public) → Netlify GitHub 연동 (main 푸시 시 자동 배포)
-- **게임 6종**
+- **게임 9종**
   - 🧩 **NEON MERGE** (퍼즐) — `/games/neon-merge/`
   - 🐟 **호호 붕어빵** (타이쿤) — `/games/hoho-bungeoppang/`
   - 🔫 **GATE RUSH: Squad Shooter** (슈팅) — `/games/gate-rush/`
   - 🏃 **NEON ROOFTOP RUN** (러너) — `/games/neon-rooftop-run/`
   - 💥 **NEON SURVIVOR** (서바이벌 · 무한 탄막 서바이벌) — `/games/neon-survivor/`
   - 🧱 **NEON BREAKER** (퍼즐 · 하이퍼 벽돌깨기, v1.1.0 하드코어) — `/games/neon-breaker/`
+  - 🗼 **NEON TOWER STACK** (퍼즐 · 하드코어 네온 타워 쌓기) — `/games/neon-stack/`
+  - 🔢 **NEON BLOCK 2048** (퍼즐 · 무한 네온 2048, 75초 타임어택) — `/games/neon-2048/`
+  - 🌀 **NEON DODGE** (서바이벌 · 네온 탄막 회피 챌린지) — `/games/neon-dodge/`
+- **카테고리 집계**: 전체 9 · 퍼즐 4 · 슈팅 1 · 서바이벌 2 · 타이쿤 1 · 러너 1
 - **광고**: Google AdSense 게시자 `ca-pub-4272237842586103` — 모든 페이지 `<head>` 스니펫 + 루트 `ads.txt` 포함
-- **버전**: 2026-12-28 (디자인 리뉴얼 · 카테고리 필터/검색/정렬 · 5종 난이도·퀄리티 업그레이드 · 6호 NEON BREAKER 편입 · 하드코어 2차 밸런스 · Netlify 배지 가드)
+- **버전**: 2026-12-28 (7·8·9호 NEON TOWER STACK · NEON BLOCK 2048 · NEON DODGE 일괄 편입 — 9종 라인업)
+- **이전 버전**: 2026-12-28 (디자인 리뉴얼 · 카테고리 필터/검색/정렬 · 5종 난이도·퀄리티 업그레이드 · 6호 NEON BREAKER 편입 · 하드코어 2차 밸런스 · Netlify 배지 가드)
 
 ---
 
@@ -21,7 +26,7 @@
 
 ```
 arcade-site/
-├─ index.html              랜딩 허브 — 히어로 + 장르 필터 + 게임 카드 6종 + "다음 게임 준비 중" + 특징 4종
+├─ index.html              랜딩 허브 — 히어로 + 장르 필터 + 게임 카드 9종 + "다음 게임 준비 중" + 특징 4종
 ├─ badge-guard.js          ★ Netlify 무료 플랜이 자동 주입하는 "Powered by Netlify" HUD 배지 제거 가드 (전 페이지 <head> 로드)
 ├─ style.css               허브·소개·약관 공용 스타일 (다크 네온 테마, 반응형)
 ├─ 404.html                커스텀 404 (게임 목록으로 유도)
@@ -30,9 +35,9 @@ arcade-site/
 ├─ robots.txt / sitemap.xml
 ├─ about/ privacy/ terms/  소개 · 개인정보처리방침 · 이용약관 (모두 AdSense 스니펫 포함)
 ├─ assets/
-│   ├─ card-*.jpg          게임 카드 썸네일 6종 (800px)
+│   ├─ card-*.jpg          게임 카드 썸네일 9종 (800px)
 │   ├─ og-joydrop.png      허브 OG 이미지 1200×630
-│   └─ og-*.png            게임별 OG 이미지 1200×630 (og-neon-breaker.png 포함)
+│   └─ og-*.png            게임별 OG 이미지 1200×630 (og-neon-stack / og-neon-2048 / og-neon-dodge 포함)
 ├─ games/
 │   ├─ arcade-bar.css      ★ 전 게임 공용 — 상단 JoyDrop 바 + "다른 게임 바로 해보기" 링크 스타일,
 │   │                        게임별 #stage 여백 계산 (body.game-neon / .game-hoho / .game-gate / .game-runner / .game-survivor)
@@ -42,11 +47,14 @@ arcade-site/
 │   ├─ neon-rooftop-run/   ← work/side-hustle/html5-runner/ 복사 + 아케이드 패치
 │   ├─ neon-survivor/      ← work/side-hustle/html5-survivor/ 복사 + 아케이드 패치
 │   └─ neon-breaker/       ← work/side-hustle/html5-brick/ 복사 + 아케이드 패치 (v1.1.0 하드코어)
+│   ├─ neon-stack/         ← work/side-hustle/html5-stack/ 복사 + 아케이드 패치 (7호)
+│   ├─ neon-2048/          ← work/side-hustle/html5-2048/ 복사 + 아케이드 패치 (8호)
+│   └─ neon-dodge/         ← work/side-hustle/html5-dodge/ 복사 + 아케이드 패치 (9호)
 ├─ scripts/
 │   ├─ patch_games.py      게임 index.html 패치(캐노니컬·OG·AdSense·상단 바·게임 간 링크·모아툴 제거)
 │   ├─ refresh_bars.py     기존 게임들의 상단 바·화면 내 "다른 게임" 링크를 현재 ORDER 기준으로 다시 채움
 │   ├─ make_assets.py      카드·OG 이미지 재생성 (Pillow)
-│   └─ verify.py           Playwright 헤드리스 검증 131체크 (허브·필터·기록·6게임·모바일·ads.txt·배지 가드)
+│   └─ verify.py           Playwright 헤드리스 검증 182체크 (허브·필터·기록·9게임·모바일·ads.txt·배지 가드)
 └─ test/
     ├─ report.json         verify.py 결과
     └─ shots/              허브·게임 스크린샷 (데스크톱/모바일)
@@ -90,6 +98,18 @@ arcade-site/
   - NEON SURVIVOR: 15초 유예 삭제 → 스폰 간격 0.58→0.09초, 배치 2기부터(최대 11), 적 체력 1.35+곡선(now/34)^1.2, 엘리트 25초부터, 첫 보스 90→**60초**·이후 60초마다, 보스 HP 340부터.
 - **Netlify "Powered by Netlify" 배지 제거**: Netlify 무료 플랜이 발행 HTML에 `/.netlify/scripts/hud?variant=public` 스크립트를 서버 측에서 덧붙이고, 그 스크립트가 `iframe#nl-badge-frame`(고정, 우하단, z-index 2147483645)을 주입합니다(무료 플랜은 닫기 불가). `badge-guard.js`가 주입 스크립트 태그와 배지 iframe을 나타나는 즉시 제거하고, `style.css`·`games/arcade-bar.css`의 CSS(`#nl-badge-frame { display:none !important }`)가 2차 안전망으로 숨깁니다. 전 페이지 `<head>`에 `<script src=".../badge-guard.js"></script>` 포함.
 
+## 2-3. 7·8·9호 일괄 편입 (2026-12-28)
+
+| 슬러그 | 게임 | 장르 | 원본 | 최고 기록 키 · 허브 표시 |
+|---|---|---|---|---|
+| `neon-stack` | 🗼 **NEON TOWER STACK** (네온 타워 쌓기) | 퍼즐 | `work/side-hustle/html5-stack/` | `neonstack.save.v1` → `bestScore` → `최고 N점` |
+| `neon-2048` | 🔢 **NEON BLOCK 2048** (무한 네온 2048 · 75초 타임어택) | 퍼즐 | `work/side-hustle/html5-2048/` | `neonblock2048.save.v1` → `bestTime` → `최고 N점` |
+| `neon-dodge` | 🌀 **NEON DODGE** (네온 탄막 회피 챌린지) | 서바이벌 | `work/side-hustle/html5-dodge/` | `neondodge.save.v1` → `bestTime` → `최고 생존 N.N초` |
+
+- 전 게임 `badge-guard.js`·`arcade-bar.css`(540:840 `#stage` 규칙 공유)`·refresh_bars.py`로 9종 상단 바·게임 간 링크 반영(카테고리 자동 집계: 전체 9 · 퍼즐 4 · 슈팅 1 · 서바이벌 2 · 타이쿤 1 · 러너 1).
+- `sitemap.xml` · `assets/card-*.jpg` · `assets/og-*.png` · 허브 카드 3장(07·08·09) · `about/` 목록 · `og-joydrop.png`(9종 필) 갱신.
+- 검증 API: `__NEONSTACK__.getState()`(NEON TOWER STACK), `__BLOCK2048__.state`(NEON BLOCK 2048), `__DODGE__.state`(NEON DODGE).
+
 ## 3. 게임 추가하는 법 (다음 게임)
 
 1. 새 게임 폴더를 `work/side-hustle/<새-게임>/`에서 `arcade-site/games/<slug>/`로 복사
@@ -116,12 +136,12 @@ python3 scripts/make_assets.py
 # 게임 페이지 패치 (이미 패치된 페이지는 건너뜀)
 python3 scripts/patch_games.py
 
-# Playwright 검증 (107 체크 → test/report.json, test/shots/*.png)
+# Playwright 검증 (182 체크 → test/report.json, test/shots/*.png)
 LD_LIBRARY_PATH=/workspace/tmp/aptx/root/usr/lib/x86_64-linux-gnu python3 scripts/verify.py
 ```
 
-검증 항목 요약: 전 페이지 200 · AdSense 스니펫 · `phj1212ky`/`모아툴`/`MoaTool` 잔존 0 · 허브 카드 6종·필터·
-localStorage 최고 기록 · 6게임 × 데스크톱/모바일 상단 바·스테이지 배치·가로 넘침 0·PLAY 시작·콘솔 에러 0 ·
+검증 항목 요약: 전 페이지 200 · AdSense 스니펫 · `phj1212ky`/`모아툴`/`MoaTool` 잔존 0 · 허브 카드 9종·필터(퍼즐 4·슈팅 1·서바이벌 2·타이쿤 1·러너 1)·
+localStorage 최고 기록(9게임) · 9게임 × 데스크톱/모바일 상단 바·스테이지 배치·가로 넘침 0·PLAY 시작·콘솔 에러 0 ·
 게임 간 링크 내부 링크 · `ads.txt`/`robots.txt` · Netlify 배지 가드(주입 시뮬레이션 제거 확인).
 
 난이도·업그레이드 동작 확인용 API: `__NEON__.ramp/dangerY/dangerLimit/dropCooldown`(NEON MERGE), `__NEON__.ramp/baseSpeed`(RUNNER),
@@ -131,5 +151,5 @@ localStorage 최고 기록 · 6게임 × 데스크톱/모바일 상단 바·스�
 
 - GitHub `phj1212ky/arcade-games` (public) → Netlify 프로젝트 **`playjoydrop`** → https://playjoydrop.netlify.app
   (Netlify GitHub 연동, main 푸시마다 자동 배포)
-- 배포 후 확인: `/` · `/games/neon-merge/` · `/games/hoho-bungeoppang/` · `/games/gate-rush/` · `/games/neon-rooftop-run/` · `/games/neon-survivor/` · `/games/neon-breaker/` · `/badge-guard.js` · `/ads.txt`
+- 배포 후 확인: `/` · `/games/neon-merge/` · `/games/hoho-bungeoppang/` · `/games/gate-rush/` · `/games/neon-rooftop-run/` · `/games/neon-survivor/` · `/games/neon-breaker/` · `/games/neon-stack/` · `/games/neon-2048/` · `/games/neon-dodge/` · `/badge-guard.js` · `/ads.txt`
 - AdSense: 같은 게시자 계정에서 사이트 `playjoydrop.netlify.app` 추가 + 검토 요청 (`ads.txt` 포함 확인)

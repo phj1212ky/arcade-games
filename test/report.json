@@ -1,8 +1,8 @@
 {
   "summary": {
-    "passed": 131,
+    "passed": 182,
     "failed": 0,
-    "total": 131
+    "total": 182
   },
   "results": [
     {
@@ -206,7 +206,67 @@
       "detail": []
     },
     {
-      "name": "home 6 game cards",
+      "name": "/games/neon-stack/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-stack/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-stack/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-stack/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/games/neon-2048/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-2048/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-2048/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-2048/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/games/neon-dodge/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-dodge/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-dodge/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-dodge/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "home 9 game cards",
       "ok": true,
       "detail": ""
     },
@@ -219,6 +279,8 @@
       "name": "filter 퍼즐 → only puzzle cards",
       "ok": true,
       "detail": [
+        "puzzle",
+        "puzzle",
         "puzzle",
         "puzzle"
       ]
@@ -238,14 +300,15 @@
       ]
     },
     {
-      "name": "filter 서바이벌 → only survival card",
+      "name": "filter 서바이벌 → only survival cards",
       "ok": true,
       "detail": [
+        "survival",
         "survival"
       ]
     },
     {
-      "name": "filter 전체 → 7 cards (6 + coming soon)",
+      "name": "filter 전체 → 10 cards (9 + coming soon)",
       "ok": true,
       "detail": [
         "puzzle",
@@ -254,6 +317,9 @@
         "runner",
         "survival",
         "puzzle",
+        "puzzle",
+        "puzzle",
+        "survival",
         "soon"
       ]
     },
@@ -266,7 +332,10 @@
         "최고 스테이지 3",
         "최고 2,345점",
         "최고 생존 02:34",
-        "최고 3,456점"
+        "최고 3,456점",
+        "최고 2,345점",
+        "최고 3,456점",
+        "최고 생존 45.6초"
       ]
     },
     {
@@ -313,17 +382,26 @@
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -376,17 +454,26 @@
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -434,17 +521,26 @@
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../neon-merge/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -497,17 +593,26 @@
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../neon-merge/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -555,23 +660,35 @@
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -624,23 +741,35 @@
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -688,17 +817,26 @@
         "../gate-rush/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -751,17 +889,26 @@
         "../gate-rush/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-survivor/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -809,17 +956,26 @@
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -872,17 +1028,26 @@
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -930,17 +1095,26 @@
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -993,17 +1167,26 @@
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
         "../neon-survivor/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
         "../../"
       ]
     },
@@ -1014,6 +1197,423 @@
     },
     {
       "name": "neon-breaker [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-stack [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-stack [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 49,
+        "h": 748,
+        "w": 480.8,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-stack [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-stack [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-stack [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-stack [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-stack [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-stack [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-stack [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 146.3,
+        "h": 597.3,
+        "w": 384,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-stack [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-stack [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-stack [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-stack [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-2048 [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-2048 [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 49,
+        "h": 748,
+        "w": 480.8,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-2048 [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-2048 [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-dodge/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-dodge/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-dodge/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-2048 [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-2048 [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-2048 [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-2048 [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-2048 [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 146.3,
+        "h": 597.3,
+        "w": 384,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-2048 [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-2048 [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-dodge/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-dodge/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-dodge/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-2048 [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-2048 [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-dodge [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-dodge [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 49,
+        "h": 748,
+        "w": 480.8,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-dodge [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-dodge [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-dodge [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-dodge [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-dodge [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-dodge [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-dodge [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 146.3,
+        "h": 597.3,
+        "w": 384,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-dodge [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-dodge [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-dodge [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-dodge [mobile] no console errors",
       "ok": true,
       "detail": []
     },

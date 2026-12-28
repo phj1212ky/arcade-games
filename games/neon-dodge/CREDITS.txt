@@ -1,0 +1,44 @@
+NEON DODGE — 네온 탄막 회피 챌린지 (v1.0.0)
+==========================================
+
+An original neon bullet-hell graze survival arcade game for the browser.
+
+Code, game design, the six barrage patterns (aimed shot, ring barrage, X-cross laser,
+wave swarm, homing missiles, spin beam), graze/fever/tier systems, particles, UI and
+sound (synthesized live with the Web Audio API, including the background loop) are
+original work created for this game in December 2026.
+No third-party libraries, fonts, images, characters or audio files are used.
+No names, characters, graphics, sounds or UI of existing games are reproduced.
+
+Engine ............ vanilla JavaScript + Canvas 2D + Web Audio API
+Input ............. relative touch drag on the canvas, mouse hover/move, keyboard
+                    (WASD / Arrow keys). P or Esc pauses, M mutes.
+Saving ............ best time, best score, best combo, best graze count, best tier, runs,
+                    mute and language in localStorage key 'neondodge.save.v1'
+                    (optional; degrades gracefully)
+Text .............. Korean (default) and English
+
+Controls
+  Move .............. drag on the canvas (touch: relative to where the finger went down)
+                      | move the mouse | WASD / Arrow keys
+  Pause ............. pause button | P or Esc
+  Mute .............. speaker button | M
+  Language .......... English / 한국어 chip on the start screen
+  Start / retry ..... 플레이 시작 button | Enter or Space
+
+Rules
+  Hitbox ............ tiny white core (4.5px radius) inside the ship
+  Graze ............. slip a bullet/laser within the 30px graze band around the core
+                      +50 ... +450 pts (grows with combo, resets after 2.4s without graze)
+                      +6 fever gauge per graze, +5 bonus every 10th combo
+  Fever ............. gauge reaches 100% -> 4.0s invincible storm:
+                      every bullet on screen becomes 25 pts, every beam 50 pts,
+                      touching bullets/beams during fever are absorbed for the same points
+  Survival .......... +10 pts per second
+  Tiers ............. 30s BRONZE (+500) · 60s SILVER (+1,500) · 100s GOLD (+4,000)
+  Patterns .......... unlock at 0s aimed shot · 5s ring barrage · 10s X-cross laser ·
+                      14s wave swarm · 17s homing missiles · 22s spin beam
+                      concurrency: 1 track (0-8s) -> 2 tracks (8-18s) -> 3 tracks (18s+)
+                      speed scales 1.25x -> 2.0x, fire rate 1.5x -> 2.6x by 24s
+
+© 2026 성하송 (Seongha Song). All rights reserved.

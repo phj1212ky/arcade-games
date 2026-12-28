@@ -1,0 +1,50 @@
+NEON BLOCK 2048 — 무한 네온 퍼즐 (v1.0.0 · 하드코어 에디션)
+==========================================================
+
+An original neon 2048-style number-merge puzzle for the browser.
+
+Code, game design, board logic, the Time Attack / Classic modes, chain combo multiplier,
+locked obstacle blocks (2 HP), countdown bomb tiles (5 moves, defuse by merging beside
+them, 3x3 blast when the counter hits zero), procedural tile art, particles, UI and sound
+(synthesized live with the Web Audio API, including the background loop) are original work
+created for this game in December 2026.
+No third-party libraries, fonts, images, characters or audio files are used.
+No names, characters, graphics, sounds or UI of existing games are reproduced.
+
+Engine ............ vanilla JavaScript + Canvas 2D + Web Audio API
+Input ............. swipe / drag on the canvas, keyboard (arrow keys / WASD), P / Esc pause,
+                    M mute, Enter / Space start & retry, on-screen buttons
+Saving ............ best Time Attack score, best Classic score, best tiles, plays, mute and
+                    language in localStorage key 'neonblock2048.save.v1' (optional; degrades gracefully)
+Text .............. Korean (default) and English
+
+Modes
+  Time Attack (default) .. 75 seconds on the clock (max 120). Every merge +0.3s; merging into
+                            256 / 512 / 1024 / 2048 adds +3 / +5 / +8 / +15s. Bomb explosion -8s.
+  Classic ................. no clock; ends the moment no move is possible.
+
+Blocking hazards
+  Locked block ........... static, blocks sliding and merging in its row/column. Merge beside it
+                           to crack it (1 HP early, 2 HP after 4 hazards). Smash bonus +150.
+  Countdown bomb ......... static, 5 moves until it explodes. Merge beside it to defuse: +200 and
+                           +3s (Time Attack). At 0 it blasts the surrounding 3x3 (chain-detonating
+                           other bombs), -150 score and -8s (Time Attack).
+  Spawn schedule ......... Time Attack: first after 4 moves, then every 5 moves. Classic: first
+                           after 5 moves, then every 6 moves. At most 6 hazards on the board.
+  New tiles .............. Time Attack weights 2 / 4 / 8 = 70 / 25 / 5 %; Classic 65 / 30 / 5 %.
+
+Scoring
+  Merge .......... merged value x chain multiplier (x1.0, +0.1 per consecutive merging move, max x3.0)
+  Lock smashed ... +150
+  Bomb defused ... +200 (+3s in Time Attack)
+  Bomb exploded .. -150 (-8s in Time Attack)
+  Hazard clear ... no points for tiles destroyed by a bomb
+
+Controls
+  Move .......... swipe on the canvas | Arrow keys or WASD
+  Pause ......... pause button | P or Esc
+  Mute .......... speaker button | M
+  Language ...... English / 한국어 chip on the start screen
+  Start / retry . 플레이 시작 / 한 판 더! button | Enter or Space
+
+© 2026 성하송 (Seongha Song). All rights reserved.

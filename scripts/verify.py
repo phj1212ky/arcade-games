@@ -23,8 +23,19 @@ sys.path.insert(0, "/workspace/.local/lib/python3.12/site-packages")
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 LAUNCH_ARGS = ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--autoplay-policy=no-user-gesture-required"]
-PAGES = ["/", "/about/", "/privacy/", "/terms/", "/games/neon-merge/", "/games/hoho-bungeoppang/", "/games/gate-rush/", "/games/neon-rooftop-run/", "/games/neon-survivor/", "/games/neon-breaker/"]
-GAMES = {"neon-merge": "__NEON__", "hoho-bungeoppang": "__HOHO__", "gate-rush": "__GATE__", "neon-rooftop-run": "__NEON__", "neon-survivor": "__SURV__", "neon-breaker": "__BRICK__"}
+PAGES = ["/", "/about/", "/privacy/", "/terms/", "/games/neon-merge/", "/games/hoho-bungeoppang/", "/games/gate-rush/", "/games/neon-rooftop-run/", "/games/neon-survivor/", "/games/neon-breaker/", "/games/neon-stack/", "/games/neon-2048/", "/games/neon-dodge/"]
+# state expression evaluated in the page after clicking PLAY
+GAMES = {
+    "neon-merge": "window.__NEON__ && (window.__NEON__.state !== undefined ? window.__NEON__.state : null)",
+    "hoho-bungeoppang": "window.__HOHO__ && (window.__HOHO__.state !== undefined ? window.__HOHO__.state : null)",
+    "gate-rush": "window.__GATE__ && window.__GATE__.state",
+    "neon-rooftop-run": "window.__NEON__ && window.__NEON__.state",
+    "neon-survivor": "window.__SURV__ && window.__SURV__.state",
+    "neon-breaker": "window.__BRICK__ && window.__BRICK__.state",
+    "neon-stack": "window.__NEONSTACK__ && window.__NEONSTACK__.getState()",
+    "neon-2048": "window.__BLOCK2048__ && window.__BLOCK2048__.state",
+    "neon-dodge": "window.__DODGE__ && window.__DODGE__.state",
+}
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -75,13 +86,13 @@ def main():
         # ---------- 2. landing hub ----------
         page.goto(url + "/", wait_until="domcontentloaded")
         page.wait_for_timeout(300)
-        check("home 6 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 6)
+        check("home 9 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 9)
         check("home AdSense slot script in head", page.locator("head script[src*='adsbygoogle']").count() == 1)
         page.screenshot(path=os.path.join(SHOTS, "home-desktop.png"), full_page=True)
         # filter
         page.click(".filter[data-filter='puzzle']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 퍼즐 → only puzzle cards", vis == ["puzzle", "puzzle"], vis)
+        check("filter 퍼즐 → only puzzle cards", vis == ["puzzle", "puzzle", "puzzle", "puzzle"], vis)
         page.click(".filter[data-filter='shooter']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
         check("filter 슈팅 → only shooter card", vis == ["shooter"], vis)
@@ -90,10 +101,10 @@ def main():
         check("filter 러너 → only runner card", vis == ["runner"], vis)
         page.click(".filter[data-filter='survival']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 서바이벌 → only survival card", vis == ["survival"], vis)
+        check("filter 서바이벌 → only survival cards", vis == ["survival", "survival"], vis)
         page.click(".filter[data-filter='all']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 전체 → 7 cards (6 + coming soon)", len(vis) == 7, vis)
+        check("filter 전체 → 10 cards (9 + coming soon)", len(vis) == 10, vis)
 
         # best records from localStorage
         page.evaluate("""() => {
@@ -103,11 +114,14 @@ def main():
           localStorage.setItem('neonrunner.save.v1', JSON.stringify({v:1, best:2345, coins:5, earned:5, runs:1, meters:900, upgrades:{magnet:0,lucky:0,shield:0,fever:0}, muted:false, lang:'ko'}));
           localStorage.setItem('neonsurvivor.save.v1', JSON.stringify({v:1, bestTime:154, bestKills:210, coins:40, runs:3, totalKills:500, upgrades:{vit:1,pow:0,spd:0,mag:0,ins:0,rev:0}, muted:false, lang:'ko'}));
           localStorage.setItem('neonbreaker.save.v1', JSON.stringify({v:1, best:3456, bestStage:3, runs:1, totalBricks:0, muted:false, lang:'ko'}));
+          localStorage.setItem('neonstack.save.v1', JSON.stringify({v:1, bestFloor:12, bestScore:2345, bestCombo:5, muted:false, lang:'ko'}));
+          localStorage.setItem('neonblock2048.save.v1', JSON.stringify({v:1, bestTime:3456, bestClassic:0, bestTimeTile:512, bestClassicTile:0, plays:1, muted:false, lang:'ko'}));
+          localStorage.setItem('neondodge.save.v1', JSON.stringify({v:1, bestTime:45.6, bestScore:1234, bestCombo:12, bestGraze:20, bestTier:1, plays:2, muted:false, lang:'ko'}));
         }""")
         page.reload(wait_until="domcontentloaded")
         page.wait_for_timeout(300)
         bests = page.eval_on_selector_all("[data-best]", "els => els.map(e => e.textContent)")
-        check("home shows personal bests", bests == ["최고 1,234점", "최고 판매액 5,600원", "최고 스테이지 3", "최고 2,345점", "최고 생존 02:34", "최고 3,456점"], bests)
+        check("home shows personal bests", bests == ["최고 1,234점", "최고 판매액 5,600원", "최고 스테이지 3", "최고 2,345점", "최고 생존 02:34", "최고 3,456점", "최고 2,345점", "최고 3,456점", "최고 생존 45.6초"], bests)
         # Netlify free-plan badge guard: simulate the injected HUD iframe + tag and confirm removal
         page.evaluate("""() => {
           const f = document.createElement('iframe');
@@ -170,7 +184,7 @@ def main():
                 # start the game with a real click on PLAY
                 pg.click("#btn-play")
                 pg.wait_for_timeout(500)
-                state = pg.evaluate(f"window.{api} && (window.{api}.state !== undefined ? window.{api}.state : (window.{api}.snapshot ? window.{api}.snapshot().state : null))")
+                state = pg.evaluate(f"() => {{ const v = {api}; return v && typeof v === 'object' ? v : v; }}")
                 check(f"{slug} [{label}] PLAY starts the game", state in ("playing", "play", 1, True) or str(state) == "playing", state)
                 pg.screenshot(path=os.path.join(SHOTS, f"{slug}-{label}.png"))
                 real_err = [e for e in errs if "adsbygoogle" not in e.lower() and "pagead2" not in e.lower() and "favicon" not in e.lower()]

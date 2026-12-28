@@ -95,24 +95,24 @@ def og_brand(dst):
     sb = d.textbbox((0, 0), sub, font=f_sub)
     d.text(((W - (sb[2] - sb[0])) // 2 - sb[0], 282), sub, font=f_sub, fill=rgb("#e9eeff"))
 
-    # 4 genre pills, two rows of two
+    # 9 genre pills, three rows of three
     rows = [
-        [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547")],
-        [("슈팅 · GATE RUSH", "#7dffb0"), ("러너 · NEON ROOFTOP RUN", "#ff7ae0")],
-        [("서바이벌 · NEON SURVIVOR", "#b39bff"), ("벽돌깨기 · NEON BREAKER", "#5ff3ff")],
+        [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547"), ("슈팅 · GATE RUSH", "#7dffb0")],
+        [("러너 · ROOFTOP RUN", "#ff7ae0"), ("서바이벌 · SURVIVOR", "#b39bff"), ("벽돌깨기 · BREAKER", "#5ff3ff")],
+        [("퍼즐 · TOWER STACK", "#ffd24a"), ("퍼즐 · BLOCK 2048", "#7dffb0"), ("서바이벌 · DODGE", "#ff8adf")],
     ]
-    gap = 20
-    row_h = 52
+    gap = 16
+    row_h = 50
     y = 336
     for row in rows:
         widths = []
         for label, _ in row:
             b = d.textbbox((0, 0), label, font=f_pill)
-            widths.append(b[2] - b[0] + 52)
+            widths.append(b[2] - b[0] + 40)
         total = sum(widths) + gap * (len(row) - 1)
         x = (W - total) // 2
         for (label, col), pw in zip(row, widths):
-            d.rounded_rectangle((x, y, x + pw, y + row_h), radius=28, fill=rgb("#11152c"), outline=rgb(col), width=3)
+            d.rounded_rectangle((x, y, x + pw, y + row_h), radius=25, fill=rgb("#11152c"), outline=rgb(col), width=3)
             b = d.textbbox((0, 0), label, font=f_pill)
             d.text((x + (pw - (b[2] - b[0])) // 2 - b[0], y + (row_h - (b[3] - b[1])) // 2 - b[1]), label, font=f_pill, fill=rgb("#ffffff"))
             x += pw + gap
@@ -141,3 +141,9 @@ if __name__ == "__main__":
     og_from_screen(SH / "html5-survivor/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-survivor.png")
     card(SH / "html5-brick/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-breaker.jpg")
     og_from_screen(SH / "html5-brick/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-breaker.png")
+    card(SH / "html5-stack/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-stack.jpg")
+    og_from_screen(SH / "html5-stack/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-stack.png")
+    card(SH / "html5-2048/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-2048.jpg")
+    og_from_screen(SH / "html5-2048/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-2048.png")
+    card(SH / "html5-dodge/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-dodge.jpg")
+    og_from_screen(SH / "html5-dodge/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-dodge.png")

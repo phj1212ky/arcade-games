@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NEON DODGE — 네온 탄막 회피 챌린지 | 아케이드 HTML5 웹게임</title>
+  <meta name="description" content="사방에서 날아오는 네온 탄막·레이저·유도탄을 스치듯 피하며 버티는 무료 HTML5 회피 아케이드 게임. 아슬아슬한 GRAZE 콤보로 피버 게이지를 채우면 무적 폭풍으로 화면 탄막이 전부 점수로 변신! 30초·60초·100초 등급 챌린지에 도전하세요.">
+  <meta name="keywords" content="NEON DODGE, 네온 닷지, 탄막 회피, 탄막 피하기, GRAZE, 그레이즈, 피버, bullet hell, 회피 게임, 아케이드 게임, HTML5 게임, 무료 웹게임, 킬링타임, 모바일 게임">
+  <meta name="theme-color" content="#05031a">
+  <link rel="canonical" href="https://playjoydrop.netlify.app/games/neon-dodge/">
+  <meta property="og:url" content="https://playjoydrop.netlify.app/games/neon-dodge/">
+  <meta property="og:image" content="https://playjoydrop.netlify.app/assets/og-neon-dodge.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="NEON DODGE — 네온 탄막 회피 챌린지">
+  <meta property="og:description" content="스치듯 피하고, 피버로 쓸어라! 원형 탄막·X자 레이저·회전 빔·웨이브 스웜·유도탄을 피하는 무료 HTML5 회피 아케이드.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON DODGE — 네온 탄막 회피 챌린지">
+  <meta name="twitter:description" content="스치듯 피하고, 피버로 쓸어라! 무료 HTML5 탄막 회피 아케이드 게임.">
+  <meta name="twitter:image" content="https://playjoydrop.netlify.app/assets/og-neon-dodge.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2305031a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%235ff3ff' stroke-width='3' stroke-dasharray='4 5'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%235ff3ff'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23ffffff'/%3E%3Ccircle cx='12' cy='16' r='3.5' fill='%23ff5fe0'/%3E%3Ccircle cx='53' cy='47' r='4' fill='%23b39bff'/%3E%3Ccircle cx='50' cy='15' r='3' fill='%23ffd24a'/%3E%3Ccircle cx='15' cy='50' r='3.5' fill='%237dffb0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-bar.css">
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "NEON DODGE",
+    "alternateName": "네온 닷지: 네온 탄막 회피 챌린지",
+    "url": "https://playjoydrop.netlify.app/games/neon-dodge/",
+    "description": "사방에서 날아오는 네온 탄막·레이저·유도탄을 스치듯 피하며 생존 시간을 늘리는 무료 HTML5 회피 아케이드 게임. GRAZE 보너스와 피버 폭풍, 10초마다 해금되는 원형 탄막·X자 레이저·회전 빔·웨이브 스웜·유도탄 패턴, 30초·60초·100초 등급 챌린지.",
+    "genre": ["Arcade", "Bullet hell", "Casual"],
+    "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+    "inLanguage": ["ko", "en"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "JoyDrop", "url": "https://playjoydrop.netlify.app/" }
+  }
+  </script>
+  <script src="../../badge-guard.js"></script>
+</head>
+<body class="game-dodge" data-state="start">
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- JoyDrop arcade bar -->
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+      <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
+    </a>
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+      <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
+      <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
+      <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
+      <a class="jd-chip is-next" href="../neon-breaker/">🧱 NEON BREAKER</a>
+      <a class="jd-chip is-next" href="../neon-stack/">🗼 NEON TOWER STACK</a>
+      <a class="jd-chip is-next" href="../neon-2048/">🔢 NEON BLOCK 2048</a>
+      <span class="jd-chip is-current" aria-current="page">🌀 NEON DODGE</span>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="540" height="840" aria-label="NEON DODGE 게임 화면"></canvas>
+
+    <div id="hud-btns">
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="일시정지" title="일시정지 (P)" hidden>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.5"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.5"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.7 0-2.2L9.3 3.6c-.8-.5-1.8.1-1.8 1z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 (M)">
+        <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.2 9.1c1 .8 1.6 1.8 1.6 2.9s-.6 2.1-1.6 2.9"/>
+          <path class="line" d="M17.7 6.7c1.7 1.3 2.8 3.2 2.8 5.3s-1.1 4-2.8 5.3"/>
+        </svg>
+        <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- START -->
+    <section id="screen-start" class="screen">
+      <button id="btn-lang" class="chip" type="button" aria-label="언어 바꾸기">English</button>
+      <div class="screen-inner start-inner">
+        <div class="logo" aria-label="NEON DODGE">
+          <span class="logo-neon">N E O N</span>
+          <span class="logo-main">DODGE</span>
+          <span class="logo-sub" data-i18n="logoSub">탄막 회피 챌린지</span>
+        </div>
+        <p class="tagline" data-i18n="tagline">스치듯 피하고, 피버로 쓸어라! 탄막을 아슬아슬하게 회피하세요.</p>
+
+        <div class="how" role="list">
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="8.5" stroke-dasharray="3 4"/></svg></div>
+            <b data-i18n="how1t">생존 이동</b>
+            <span data-i18n="how1d">드래그 · 마우스 · WASD/방향키</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18c4-1 6-3 8-7s4-6 8-7"/><circle cx="14.5" cy="10.5" r="2"/><path d="M18 4l2-1-1 2M6 20l-2 1 1-2"/></svg></div>
+            <b data-i18n="how2t">GRAZE</b>
+            <span data-i18n="how2d">탄막을 아슬아슬하게 스치면 콤보·피버 상승</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+            <b data-i18n="how3t">FEVER</b>
+            <span data-i18n="how3d">게이지 100% → 무적 폭풍, 탄막 전부 점수!</span>
+          </div>
+        </div>
+
+        <div class="tiers-row" role="list" aria-label="등급 챌린지">
+          <span class="tier-chip tier-bronze" role="listitem"><b>30s</b><span data-i18n="tier_bronze">브론즈</span></span>
+          <span class="tier-chip tier-silver" role="listitem"><b>60s</b><span data-i18n="tier_silver">실버</span></span>
+          <span class="tier-chip tier-gold" role="listitem"><b>100s</b><span data-i18n="tier_gold">골드</span></span>
+        </div>
+
+        <div class="best-line">
+          <span data-i18n="bestTime">최고 생존 시간</span> <strong id="start-best-time">0.0초</strong>
+          <span class="sep">·</span>
+          <span data-i18n="bestScore">최고 점수</span> <strong id="start-best-score">0</strong>
+          <span id="start-best-tier" class="tier-pill tier-none hidden">등급 없음</span>
+        </div>
+        <div class="start-btns">
+          <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">플레이 시작</button>
+        </div>
+        <p class="keys-hint" data-i18n="keysHint">드래그/마우스/WASD 이동 · P 일시정지 · M 소리</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-survivor/">NEON SURVIVOR</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-breaker/">NEON BREAKER</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-stack/">NEON TOWER STACK</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-2048/">NEON BLOCK 2048</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- PAUSE -->
+    <section id="screen-pause" class="screen hidden" aria-live="polite">
+      <div class="screen-inner">
+        <h2 class="heading" data-i18n="paused">일시정지</h2>
+        <p class="pause-note" data-i18n="pauseNote">잠깐 숨을 고르는 중…</p>
+        <div class="start-btns">
+          <button id="btn-resume" class="btn btn-primary" type="button" data-i18n="resume">계속하기</button>
+          <button id="btn-restart-pause" class="btn btn-ghost" type="button" data-i18n="restart">처음부터</button>
+        </div>
+        <button id="btn-menu-pause" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+        <p class="keys-hint" data-i18n="pauseHint">P / Esc 로 계속하기</p>
+      </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="screen-over" class="screen hidden" aria-live="polite">
+      <div class="screen-inner over-inner">
+        <div id="new-best" class="badge hidden" data-i18n="newBest">신기록!</div>
+        <h2 class="heading" data-i18n="gameOver">GAME OVER</h2>
+        <div class="result">
+          <div class="result-col"><span data-i18n="finalTime">생존 시간</span><strong id="final-time">0.0초</strong></div>
+          <div class="result-col"><span data-i18n="finalScore">최종 점수</span><strong id="final-score">0</strong></div>
+        </div>
+        <div class="tier-line"><span data-i18n="tierLabel">생존 등급</span><span id="over-tier" class="tier-pill tier-none">등급 없음</span></div>
+        <div class="stats">
+          <div><span data-i18n="overCombo">최고 콤보</span><b id="over-combo">0</b></div>
+          <div><span data-i18n="overGraze">총 GRAZE</span><b id="over-graze">0</b></div>
+          <div><span data-i18n="overFever">피버 발동</span><b id="over-fever">0</b></div>
+        </div>
+        <div class="best-line">
+          <span data-i18n="bestTimeLbl">최고 시간</span> <strong id="best-time">0.0초</strong>
+          <span class="sep">·</span>
+          <span data-i18n="bestScoreLbl">최고 점수</span> <strong id="best-score">0</strong>
+        </div>
+        <div class="start-btns">
+          <button id="btn-retry" class="btn btn-primary" type="button" data-i18n="retry">한 판 더!</button>
+        </div>
+        <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-survivor/">NEON SURVIVOR</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-breaker/">NEON BREAKER</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-stack/">NEON TOWER STACK</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-2048/">NEON BLOCK 2048</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p style="color:#fff;text-align:center;padding:2em">NEON DODGE는 JavaScript가 켜져 있어야 실행됩니다.</p></noscript>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

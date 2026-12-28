@@ -1,0 +1,27 @@
+NEON TOWER STACK (네온 타워 쌓기) v1.0.0
+==========================================
+
+An original one-touch neon tower-stacking arcade game for the browser.
+
+Code, game design, all visuals (the 2.5D neon blocks, retro striped sun, neon skyline,
+ringed planet, star field, particles, rings, HUD — drawn procedurally on Canvas 2D) and
+every sound (synthesized live with the Web Audio API — ascending pentatonic stack notes,
+PERFECT chimes, NEON SURGE arpeggio, slice thuds, game-over fall and the low space drone)
+are original work created for this game in December 2026.
+No third-party libraries, fonts, images, characters or audio files are used.
+No names, characters, graphics, sounds or UI of existing games are reproduced.
+
+Engine ............ vanilla JavaScript + Canvas 2D + Web Audio API
+Input ............. click / tap / Space (drop the moving block), P / Esc (pause), M (mute)
+Saving ............ best floor / score / combo, mute and language in localStorage
+                    (neonstack.save.v1; optional, degrades gracefully)
+Text .............. Korean (default) and English
+
+Difficulty
+  Base speed 250 px/s, +14 px/s per floor (8F = 362 px/s, 20F = 530 px/s, 30F = 670 px/s, cap 680).
+  PERFECT window: |center diff| <= 4 px — anything sloppier slices the overhang off.
+  From floor 20 the sliding block wobbles in speed mid-travel; from floor 30 the feint is stronger.
+  5 consecutive PERFECTs = NEON SURGE: the next block grows +12 px (max 270 px).
+  Remaining block under 16 px (or a complete miss) collapses the tower.
+
+© 2026 성하송 (Seongha Song). All rights reserved.

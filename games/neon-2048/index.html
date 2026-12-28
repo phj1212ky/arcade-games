@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NEON BLOCK 2048 — 무한 네온 퍼즐 | 아케이드 HTML5 웹게임</title>
+  <meta name="description" content="스와이프·방향키로 숫자 블록을 합치고 콤보를 잇는 하드코어 네온 퍼즐 2048. 기본 모드는 75초 타임어택 — 합칠수록 시간이 늘고, 5~6턴마다 잠긴 장애물 블록과 5턴 카운트다운 폭탄 타일이 보드를 압박합니다. 폭탄은 옆에서 합쳐 해제하고, 잠긴 블록은 옆에서 합쳐 부수세요. 최고 점수는 브라우저에 저장되며 PC와 모바일에서 설치·회원가입 없이 바로 플레이.">
+  <meta name="keywords" content="NEON BLOCK 2048, 네온 블록 2048, 2048, 숫자 합치기 퍼즐, 네온 퍼즐, 타임어택, 아케이드 게임, HTML5 게임, 무료 웹게임, 킬링타임, 모바일 게임, 폭탄 타일, 콤보">
+  <meta name="theme-color" content="#05041a">
+  <link rel="canonical" href="https://playjoydrop.netlify.app/games/neon-2048/">
+  <meta property="og:url" content="https://playjoydrop.netlify.app/games/neon-2048/">
+  <meta property="og:image" content="https://playjoydrop.netlify.app/assets/og-neon-2048.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="NEON BLOCK 2048 — 무한 네온 퍼즐">
+  <meta property="og:description" content="75초 타임어택 · 콤보 · 잠긴 장애물 · 카운트다운 폭탄 타일이 있는 하드코어 네온 2048 퍼즐. 스와이프로 합치고 폭탄을 해제하세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON BLOCK 2048 — 무한 네온 퍼즐">
+  <meta name="twitter:description" content="75초 타임어택 · 콤보 · 잠긴 장애물 · 카운트다운 폭탄 타일이 있는 하드코어 네온 2048 퍼즐.">
+  <meta name="twitter:image" content="https://playjoydrop.netlify.app/assets/og-neon-2048.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2306031a'/%3E%3Crect x='7' y='7' width='23' height='23' rx='5' fill='%230b2a4f'/%3E%3Crect x='34' y='7' width='23' height='23' rx='5' fill='%230b2a4f'/%3E%3Crect x='7' y='34' width='23' height='23' rx='5' fill='%230b2a4f'/%3E%3Crect x='34' y='34' width='23' height='23' rx='5' fill='%23ff5fe0'/%3E%3Ctext x='45.5' y='51' font-family='Arial' font-size='16' font-weight='900' fill='%23fff' text-anchor='middle'%3E2%3C/text%3E%3Ctext x='18.5' y='23' font-family='Arial' font-size='16' font-weight='900' fill='%235ff3ff' text-anchor='middle'%3E4%3C/text%3E%3Ctext x='45.5' y='23' font-family='Arial' font-size='16' font-weight='900' fill='%237dffb0' text-anchor='middle'%3E8%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-bar.css">
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "NEON BLOCK 2048",
+    "alternateName": "네온 블록 2048: 무한 네온 퍼즐",
+    "url": "https://playjoydrop.netlify.app/games/neon-2048/",
+    "description": "75초 타임어택 기본 모드와 클래식 모드를 갖춘 하드코어 네온 2048 숫자 합치기 퍼즐. 콤보 배수, 잠긴 장애물 블록, 5턴 카운트다운 폭탄 타일이 보드를 압박하며, 폭탄은 옆에서 합쳐 해제하고 잠긴 블록은 옆에서 합쳐 부수는 무료 HTML5 웹게임.",
+    "genre": ["Arcade", "Puzzle", "2048"],
+    "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+    "inLanguage": ["ko", "en"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "JoyDrop", "url": "https://playjoydrop.netlify.app/" }
+  }
+  </script>
+  <script src="../../badge-guard.js"></script>
+</head>
+<body class="game-2048" data-state="start">
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- JoyDrop arcade bar -->
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+      <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
+    </a>
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+      <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
+      <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
+      <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
+      <a class="jd-chip is-next" href="../neon-breaker/">🧱 NEON BREAKER</a>
+      <a class="jd-chip is-next" href="../neon-stack/">🗼 NEON TOWER STACK</a>
+      <span class="jd-chip is-current" aria-current="page">🔢 NEON BLOCK 2048</span>
+      <a class="jd-chip is-next" href="../neon-dodge/">🌀 NEON DODGE</a>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="540" height="840" aria-label="NEON BLOCK 2048 게임 화면"></canvas>
+
+    <div id="hud-btns">
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="일시정지" title="일시정지 (P)" hidden>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.5"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.5"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.7 0-2.2L9.3 3.6c-.8-.5-1.8.1-1.8 1z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 (M)">
+        <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.2 9.1c1 .8 1.6 1.8 1.6 2.9s-.6 2.1-1.6 2.9"/>
+          <path class="line" d="M17.7 6.7c1.7 1.3 2.8 3.2 2.8 5.3s-1.1 4-2.8 5.3"/>
+        </svg>
+        <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- START -->
+    <section id="screen-start" class="screen">
+      <button id="btn-lang" class="chip" type="button" aria-label="언어 바꾸기">English</button>
+      <div class="screen-inner start-inner">
+        <div class="logo" aria-label="NEON BLOCK 2048">
+          <span class="logo-neon">N E O N</span>
+          <span class="logo-main">2048</span>
+          <span class="logo-sub" data-i18n="logoSub">무한 네온 퍼즐</span>
+        </div>
+        <p class="tagline" data-i18n="tagline">스와이프로 합치고, 폭탄을 해제하라! 75초 타임어택.</p>
+
+        <div class="modes" role="group" aria-label="게임 모드">
+          <button id="btn-mode-time" class="mode-card is-on" type="button" data-mode="time" aria-pressed="true">
+            <span class="mode-badge" data-i18n="modeTimeBadge">기본 · 추천</span>
+            <b data-i18n="modeTimeTitle">타임어택 75초</b>
+            <span data-i18n="modeTimeDesc">합칠수록 시간이 늘고, 시간이 0이 되면 끝!</span>
+          </button>
+          <button id="btn-mode-classic" class="mode-card" type="button" data-mode="classic" aria-pressed="false">
+            <span class="mode-badge alt" data-i18n="modeClassicBadge">무한 도전</span>
+            <b data-i18n="modeClassicTitle">클래식</b>
+            <span data-i18n="modeClassicDesc">시간 제한 없음 — 이동 불가가 되는 순간 끝!</span>
+          </button>
+        </div>
+
+        <div class="how" role="list">
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h18"/><path d="M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg></div>
+            <b data-i18n="how1t">밀고 합치기</b>
+            <span data-i18n="how1d">스와이프 · ←→↑↓ / WASD</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15l4-7 4 5 3-4 5 6"/><path d="M4 19h16"/></svg></div>
+            <b data-i18n="how2t">콤보</b>
+            <span data-i18n="how2d">연속 합치기로 배수 최대 ×3</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="6"/><path d="M12 4v3M9 3l2 2 2-2"/></svg></div>
+            <b data-i18n="how3t">폭탄·잠금</b>
+            <span data-i18n="how3d">옆에서 합쳐 해제·파괴!</span>
+          </div>
+        </div>
+
+        <div class="hazards" role="list" aria-label="장애물 규칙">
+          <span class="hz-chip" role="listitem"><i class="hz-i hz-lock">🔒</i><span data-i18n="hzLock">잠긴 블록: 옆에서 합치면 부숴짐 (+150)</span></span>
+          <span class="hz-chip" role="listitem"><i class="hz-i hz-bomb">5</i><span data-i18n="hzBomb">폭탄: 5턴 안에 옆에서 합쳐 해제 (+200) — 0이 되면 주변 폭발!</span></span>
+        </div>
+
+        <div class="best-line">
+          <span><span data-i18n="bestTime">타임어택 최고</span> <strong id="start-best-time">0</strong></span>
+          <span class="best-sep" aria-hidden="true">·</span>
+          <span><span data-i18n="bestClassic">클래식 최고</span> <strong id="start-best-classic">0</strong></span>
+        </div>
+        <div class="start-btns">
+          <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">플레이 시작</button>
+        </div>
+        <p class="keys-hint" data-i18n="keysHint">←→↑↓/WASD 또는 스와이프 이동 · P 일시정지 · M 소리 · Enter 시작</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-survivor/">NEON SURVIVOR</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-breaker/">NEON BREAKER</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-stack/">NEON TOWER STACK</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-dodge/">NEON DODGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- PAUSE -->
+    <section id="screen-pause" class="screen hidden" aria-live="polite">
+      <div class="screen-inner">
+        <h2 class="heading" data-i18n="paused">일시정지</h2>
+        <p class="pause-note" data-i18n="pauseNote">잠깐 숨을 고르는 중…</p>
+        <div class="start-btns">
+          <button id="btn-resume" class="btn btn-primary" type="button" data-i18n="resume">계속하기</button>
+          <button id="btn-restart-pause" class="btn btn-ghost" type="button" data-i18n="restart">처음부터</button>
+        </div>
+        <button id="btn-menu-pause" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+        <p class="keys-hint" data-i18n="pauseHint">P / Esc 로 계속하기</p>
+      </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="screen-over" class="screen hidden" aria-live="polite">
+      <div class="screen-inner over-inner">
+        <div id="new-best" class="badge hidden" data-i18n="newBest">신기록!</div>
+        <h2 class="heading" id="over-title" data-i18n="gameOver">GAME OVER</h2>
+        <div class="result">
+          <div class="result-col"><span data-i18n="finalScore">최종 점수</span><strong id="final-score">0</strong></div>
+          <div class="result-col"><span data-i18n="bestScore">최고 점수</span><strong id="final-best">0</strong></div>
+        </div>
+        <div class="stats">
+          <div><span data-i18n="overTile">최대 타일</span><b id="over-tile">2</b></div>
+          <div><span data-i18n="overMerges">합친 횟수</span><b id="over-merges">0</b></div>
+          <div><span data-i18n="overCombo">최고 콤보</span><b id="over-combo">0</b></div>
+          <div><span data-i18n="overTurns">이동 횟수</span><b id="over-turns">0</b></div>
+        </div>
+        <div class="start-btns">
+          <button id="btn-retry" class="btn btn-primary" type="button" data-i18n="retry">한 판 더!</button>
+        </div>
+        <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-survivor/">NEON SURVIVOR</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-breaker/">NEON BREAKER</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-stack/">NEON TOWER STACK</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-dodge/">NEON DODGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p style="color:#fff;text-align:center;padding:2em">NEON BLOCK 2048는 JavaScript가 켜져 있어야 실행됩니다.</p></noscript>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
