@@ -4,14 +4,19 @@
 Covers the 15-game hub, filters/search/sorts, personal bests, global click-based
 popularity (live Function mocked / static popular.json / localStorage fallback),
 the next-game recommendation banner on every game page, PLAY start, stage layout,
-badge guard, and API/seo hygiene.
+badge guard, JoyScoreCard challenge cards (PNG + built-in QR decode) / challenge
+link copy / ?target= badge, and API/seo hygiene.
 """
+import base64
 import functools
 import http.server
 import json
 import os
 import sys
 import threading
+
+import cv2
+import numpy as np
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, "test", "shots")
@@ -361,7 +366,19 @@ def main():
                 check(f"{slug} [{label}] next-game banner: 2 cross links (lobby + game over)", ok_start and ok_over,
                       {"start": start_cards, "over": over_cards})
                 check(f"{slug} [{label}] engagement assets loaded",
-                      pg.locator("script[src*='assets/next-game.js']").count() == 1 and pg.locator("script[src*='assets/count.js']").count() == 1)
+                      pg.locator("script[src*='assets/next-game.js']").count() == 1
+                      and pg.locator("script[src*='assets/count.js']").count() == 1
+                      and pg.locator("script[src*='assets/score-card.js']").count() == 1)
+
+                if label == "desktop":
+                    sc_over = pg.eval_on_selector_all("#screen-over [data-score-card] button[data-sc-action]",
+                                                      "els => els.map(e => e.dataset.scAction)")
+                    ok_sc = sc_over == ["card", "link"]
+                    if pg.locator("#screen-clear").count() > 0:
+                        sc_clear = pg.eval_on_selector_all("#screen-clear [data-score-card] button[data-sc-action]",
+                                                           "els => els.map(e => e.dataset.scAction)")
+                        ok_sc = ok_sc and sc_clear == ["card", "link"]
+                    check(f"{slug} [desktop] score-card buttons (over/clear): card + link", ok_sc, sc_over)
 
                 if label == "desktop":
                     pg.evaluate("""() => {
@@ -384,6 +401,143 @@ def main():
                 real_err = [e for e in errs if not is_expected_console_noise(e)]
                 check(f"{slug} [{label}] no console errors", not real_err, real_err[:2])
                 c.close()
+
+        # ---------- 3b. JoyScoreCard: challenge card PNG + QR + link copy + ?target badge ----------
+        qctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        qctx.grant_permissions(["clipboard-read", "clipboard-write"])
+        install_popular_route(qctx)
+        qp = qctx.new_page()
+        qerrs = []
+        qp.on("pageerror", lambda e: qerrs.append(str(e)))
+        qp.on("console", lambda m: qerrs.append(m.text) if m.type == "error" else None)
+        qp.goto(url + "/games/neon-merge/", wait_until="load")
+        qp.wait_for_timeout(500)
+
+        CARD_SCORES = {
+            "neon-merge": 12340, "hoho-bungeoppang": 98765, "gate-rush": 7, "neon-rooftop-run": 987654,
+            "neon-survivor": 143, "neon-breaker": 4321, "neon-stack": 55, "neon-2048": 2048,
+            "neon-dodge": 999, "neon-snake": 321, "neon-striker": 7777, "neon-slug": 8888,
+            "neon-smash": 11, "neon-pop": 2468, "neon-qix": 54321,
+        }
+        for cslug, cscore in CARD_SCORES.items():
+            card = qp.evaluate("""([slug, score]) => {
+              const SC = window.JoyScoreCard;
+              const fv = SC.formatValue(slug, score);
+              const c = SC.createCanvas({ slug, name: slug.toUpperCase(), genre: '퍼즐', diff: '★★★☆☆',
+                score, scoreText: fv.text, unit: fv.unit, unitPrefix: fv.prefix, isRecord: score % 2 === 0 });
+              return { w: c.width, h: c.height, png: c.toDataURL('image/png').split(',')[1], url: SC.challengeUrl(slug, score) };
+            }""", [cslug, cscore])
+            raw = np.frombuffer(base64.b64decode(card["png"]), np.uint8)
+            img = cv2.imdecode(raw, cv2.IMREAD_COLOR)
+            val, _, _ = cv2.QRCodeDetector().detectAndDecode(img)
+            check(f"score-card {cslug}: 1080×1350 PNG + QR decodes to challenge URL",
+                  card["w"] == 1080 and card["h"] == 1350 and val == card["url"],
+                  {"w": card["w"], "h": card["h"], "qr": val})
+            if cslug in ("neon-merge", "neon-qix"):
+                with open(os.path.join(SHOTS, f"scorecard-{cslug}.png"), "wb") as f:
+                    f.write(base64.b64decode(card["png"]))
+
+        sq = qp.evaluate("""() => {
+          const c = window.JoyScoreCard.createCanvas({slug:'neon-merge', name:'NEON MERGE', score:12340, isRecord:true}, {layout:'square'});
+          return {w:c.width, h:c.height};
+        }""")
+        check("score-card square option 1080×1080", sq["w"] == 1080 and sq["h"] == 1080, sq)
+
+        # click: card PNG download on game-over screen (score read from DOM + new-best badge)
+        qp.evaluate("""() => {
+          document.getElementById('screen-start').classList.add('hidden');
+          document.getElementById('screen-over').classList.remove('hidden');
+          document.getElementById('final-score').textContent = '12,340';
+          document.getElementById('new-best').classList.remove('hidden');
+        }""")
+        qp.wait_for_timeout(150)
+        with qp.expect_download() as dl_info:
+            qp.click("#screen-over [data-sc-action='card']")
+        dl = dl_info.value
+        dpath = os.path.join(SHOTS, "scorecard-download-neon-merge.png")
+        dl.save_as(dpath)
+        qp.wait_for_timeout(150)
+        dimg = cv2.imread(dpath)
+        dval, _, _ = cv2.QRCodeDetector().detectAndDecode(dimg)
+        check("score-card download filename joydrop-challenge-neon-merge-12340.png",
+              dl.suggested_filename == "joydrop-challenge-neon-merge-12340.png", dl.suggested_filename)
+        check("score-card downloaded PNG 1080×1350 + QR → /games/neon-merge/?target=12340",
+              dimg is not None and dimg.shape[1] == 1080 and dimg.shape[0] == 1350
+              and dval == "https://playjoydrop.netlify.app/games/neon-merge/?target=12340", dval)
+        check("score-card button shows saved state",
+              "카드 저장됨" in (qp.locator("#screen-over [data-sc-action='card']").text_content() or ""),
+              qp.locator("#screen-over [data-sc-action='card']").text_content())
+
+        # click: challenge link copy
+        qp.click("#screen-over [data-sc-action='link']")
+        qp.wait_for_timeout(250)
+        clip = qp.evaluate("navigator.clipboard.readText()")
+        check("score-card link copy → https://playjoydrop.netlify.app/games/neon-merge/?target=12340",
+              clip == "https://playjoydrop.netlify.app/games/neon-merge/?target=12340", clip)
+        links = qp.evaluate("""async () => {
+          const SC = window.JoyScoreCard;
+          return {
+            surv: (await SC.copyLink('neon-survivor', 143)).url,
+            gate: (await SC.copyLink('gate-rush', 7)).url,
+            hoho: (await SC.copyLink('hoho-bungeoppang', 98765)).url
+          };
+        }""")
+        check("challenge links keep per-game metrics (time/stage/sales)",
+              links["surv"].endswith("/games/neon-survivor/?target=143")
+              and links["gate"].endswith("/games/gate-rush/?target=7")
+              and links["hoho"].endswith("/games/hoho-bungeoppang/?target=98765"), links)
+        units = qp.evaluate("""() => {
+          const SC = window.JoyScoreCard;
+          return {
+            hoho: SC.parseScoreText('98,765원', 'hoho-bungeoppang'),
+            surv: SC.parseScoreText('02:23', 'neon-survivor'),
+            gate: SC.parseScoreText('7', 'gate-rush'),
+            merge: SC.parseScoreText('12,340', 'neon-merge'),
+            badge: SC.targetBadgeMessage('neon-merge', 12340)
+          };
+        }""")
+        check("score parsing per game (원 / mm:ss / stage / 점)",
+              units["hoho"]["value"] == 98765 and units["surv"]["value"] == 143
+              and units["surv"]["text"] == "02:23" and units["gate"]["value"] == 7
+              and units["merge"]["value"] == 12340
+              and units["badge"] == "🔥 친구 기록 12,340점 도전 중!", units)
+
+        # ?target= badge on friend's visit
+        for tpath, expect in (
+            ("/games/neon-merge/?target=12340", "🔥 친구 기록 12,340점 도전 중!"),
+            ("/games/neon-survivor/?target=143", "🔥 친구 기록 02:23 도전 중!"),
+            ("/games/gate-rush/?target=7", "🔥 친구 기록 스테이지 7 도전 중!"),
+            ("/games/hoho-bungeoppang/?target=98765", "🔥 친구 기록 98,765원 도전 중!"),
+        ):
+            qp.goto(url + tpath, wait_until="load")
+            qp.wait_for_timeout(600)
+            badge = qp.locator("#jd-target-badge .jd-tb-txt")
+            btxt = badge.text_content() if badge.count() else ""
+            check(f"target badge {tpath}", btxt == expect, btxt)
+        qp.goto(url + "/games/neon-merge/?target=abc", wait_until="load")
+        qp.wait_for_timeout(500)
+        check("invalid ?target=abc shows no badge", qp.locator("#jd-target-badge").count() == 0)
+        qp.goto(url + "/games/neon-merge/?target=12340", wait_until="load")
+        qp.wait_for_timeout(500)
+        qp.click("#jd-target-badge .jd-tb-x")
+        qp.wait_for_timeout(100)
+        check("target badge close button dismisses it", qp.locator("#jd-target-badge").count() == 0)
+        real_qerr = [e for e in qerrs if not is_expected_console_noise(e)]
+        check("score-card suite: no console/page errors", not real_qerr, real_qerr[:2])
+        qctx.close()
+
+        # mobile ?target badge fits viewport without horizontal overflow
+        mctx = browser.new_context(viewport={"width": 390, "height": 844})
+        install_popular_route(mctx)
+        mp = mctx.new_page()
+        mp.goto(url + "/games/neon-merge/?target=12340", wait_until="load")
+        mp.wait_for_timeout(600)
+        mbox = mp.locator("#jd-target-badge").bounding_box()
+        mover = mp.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        check("target badge fits mobile 390px viewport",
+              mbox is not None and mbox["x"] >= 0 and mbox["x"] + mbox["width"] <= 390 and mover <= 1,
+              {"box": mbox, "overflow": mover})
+        mctx.close()
 
         # ---------- 4. files, ranking core, ads.txt, robots, sitemap ----------
         sctx = browser.new_context(viewport={"width": 1280, "height": 900})

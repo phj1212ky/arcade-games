@@ -1,8 +1,8 @@
 {
   "summary": {
-    "passed": 392,
+    "passed": 437,
     "failed": 0,
-    "total": 392
+    "total": 437
   },
   "results": [
     {
@@ -605,7 +605,7 @@
     {
       "name": "live snapshot cached in localStorage (10-min TTL)",
       "ok": true,
-      "detail": "{\"ts\":1798439660884,\"data\":{\"v\":1,\"updatedAt\":\"2026-12-28T06:10:00Z\",\"scores\":{\""
+      "detail": "{\"ts\":1798441661103,\"data\":{\"v\":1,\"updatedAt\":\"2026-12-28T06:10:00Z\",\"scores\":{\""
     },
     {
       "name": "localStorage cache fallback keeps last live order when fetch fails",
@@ -692,6 +692,14 @@
       "name": "neon-merge [desktop] engagement assets loaded",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "neon-merge [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
     },
     {
       "name": "neon-merge [desktop] Netlify badge guard removes injected frame",
@@ -851,6 +859,14 @@
       "detail": ""
     },
     {
+      "name": "hoho-bungeoppang [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
+    },
+    {
       "name": "hoho-bungeoppang [desktop] Netlify badge guard removes injected frame",
       "ok": true,
       "detail": 0
@@ -1006,6 +1022,14 @@
       "name": "gate-rush [desktop] engagement assets loaded",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "gate-rush [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
     },
     {
       "name": "gate-rush [desktop] Netlify badge guard removes injected frame",
@@ -1165,6 +1189,14 @@
       "detail": ""
     },
     {
+      "name": "neon-rooftop-run [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
+    },
+    {
       "name": "neon-rooftop-run [desktop] Netlify badge guard removes injected frame",
       "ok": true,
       "detail": 0
@@ -1320,6 +1352,14 @@
       "name": "neon-survivor [desktop] engagement assets loaded",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "neon-survivor [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
     },
     {
       "name": "neon-survivor [desktop] Netlify badge guard removes injected frame",
@@ -1479,6 +1519,14 @@
       "detail": ""
     },
     {
+      "name": "neon-breaker [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
+    },
+    {
       "name": "neon-breaker [desktop] Netlify badge guard removes injected frame",
       "ok": true,
       "detail": 0
@@ -1634,6 +1682,14 @@
       "name": "neon-stack [desktop] engagement assets loaded",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "neon-stack [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
     },
     {
       "name": "neon-stack [desktop] Netlify badge guard removes injected frame",
@@ -1793,6 +1849,14 @@
       "detail": ""
     },
     {
+      "name": "neon-2048 [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
+    },
+    {
       "name": "neon-2048 [desktop] Netlify badge guard removes injected frame",
       "ok": true,
       "detail": 0
@@ -1948,6 +2012,14 @@
       "name": "neon-dodge [desktop] engagement assets loaded",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "neon-dodge [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
     },
     {
       "name": "neon-dodge [desktop] Netlify badge guard removes injected frame",
@@ -2107,6 +2179,14 @@
       "detail": ""
     },
     {
+      "name": "neon-snake [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
+    },
+    {
       "name": "neon-snake [desktop] Netlify badge guard removes injected frame",
       "ok": true,
       "detail": 0
@@ -2262,6 +2342,14 @@
       "name": "neon-striker [desktop] engagement assets loaded",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "neon-striker [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
     },
     {
       "name": "neon-striker [desktop] Netlify badge guard removes injected frame",
@@ -2421,6 +2509,14 @@
       "detail": ""
     },
     {
+      "name": "neon-slug [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
+    },
+    {
       "name": "neon-slug [desktop] Netlify badge guard removes injected frame",
       "ok": true,
       "detail": 0
@@ -2576,6 +2672,14 @@
       "name": "neon-smash [desktop] engagement assets loaded",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "neon-smash [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
     },
     {
       "name": "neon-smash [desktop] Netlify badge guard removes injected frame",
@@ -2735,6 +2839,14 @@
       "detail": ""
     },
     {
+      "name": "neon-pop [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
+    },
+    {
       "name": "neon-pop [desktop] Netlify badge guard removes injected frame",
       "ok": true,
       "detail": 0
@@ -2892,6 +3004,14 @@
       "detail": ""
     },
     {
+      "name": "neon-qix [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
+    },
+    {
       "name": "neon-qix [desktop] Netlify badge guard removes injected frame",
       "ok": true,
       "detail": 0
@@ -2986,6 +3106,249 @@
       "name": "neon-qix [mobile] no console errors",
       "ok": true,
       "detail": []
+    },
+    {
+      "name": "score-card neon-merge: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-merge/?target=12340"
+      }
+    },
+    {
+      "name": "score-card hoho-bungeoppang: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/hoho-bungeoppang/?target=98765"
+      }
+    },
+    {
+      "name": "score-card gate-rush: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/gate-rush/?target=7"
+      }
+    },
+    {
+      "name": "score-card neon-rooftop-run: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-rooftop-run/?target=987654"
+      }
+    },
+    {
+      "name": "score-card neon-survivor: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-survivor/?target=143"
+      }
+    },
+    {
+      "name": "score-card neon-breaker: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-breaker/?target=4321"
+      }
+    },
+    {
+      "name": "score-card neon-stack: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-stack/?target=55"
+      }
+    },
+    {
+      "name": "score-card neon-2048: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-2048/?target=2048"
+      }
+    },
+    {
+      "name": "score-card neon-dodge: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-dodge/?target=999"
+      }
+    },
+    {
+      "name": "score-card neon-snake: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-snake/?target=321"
+      }
+    },
+    {
+      "name": "score-card neon-striker: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-striker/?target=7777"
+      }
+    },
+    {
+      "name": "score-card neon-slug: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-slug/?target=8888"
+      }
+    },
+    {
+      "name": "score-card neon-smash: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-smash/?target=11"
+      }
+    },
+    {
+      "name": "score-card neon-pop: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-pop/?target=2468"
+      }
+    },
+    {
+      "name": "score-card neon-qix: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-qix/?target=54321"
+      }
+    },
+    {
+      "name": "score-card square option 1080×1080",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1080
+      }
+    },
+    {
+      "name": "score-card download filename joydrop-challenge-neon-merge-12340.png",
+      "ok": true,
+      "detail": "joydrop-challenge-neon-merge-12340.png"
+    },
+    {
+      "name": "score-card downloaded PNG 1080×1350 + QR → /games/neon-merge/?target=12340",
+      "ok": true,
+      "detail": "https://playjoydrop.netlify.app/games/neon-merge/?target=12340"
+    },
+    {
+      "name": "score-card button shows saved state",
+      "ok": true,
+      "detail": "카드 저장됨 ✓"
+    },
+    {
+      "name": "score-card link copy → https://playjoydrop.netlify.app/games/neon-merge/?target=12340",
+      "ok": true,
+      "detail": "https://playjoydrop.netlify.app/games/neon-merge/?target=12340"
+    },
+    {
+      "name": "challenge links keep per-game metrics (time/stage/sales)",
+      "ok": true,
+      "detail": {
+        "surv": "https://playjoydrop.netlify.app/games/neon-survivor/?target=143",
+        "gate": "https://playjoydrop.netlify.app/games/gate-rush/?target=7",
+        "hoho": "https://playjoydrop.netlify.app/games/hoho-bungeoppang/?target=98765"
+      }
+    },
+    {
+      "name": "score parsing per game (원 / mm:ss / stage / 점)",
+      "ok": true,
+      "detail": {
+        "hoho": {
+          "value": 98765,
+          "text": "98,765"
+        },
+        "surv": {
+          "value": 143,
+          "text": "02:23"
+        },
+        "gate": {
+          "value": 7,
+          "text": "7"
+        },
+        "merge": {
+          "value": 12340,
+          "text": "12,340"
+        },
+        "badge": "🔥 친구 기록 12,340점 도전 중!"
+      }
+    },
+    {
+      "name": "target badge /games/neon-merge/?target=12340",
+      "ok": true,
+      "detail": "🔥 친구 기록 12,340점 도전 중!"
+    },
+    {
+      "name": "target badge /games/neon-survivor/?target=143",
+      "ok": true,
+      "detail": "🔥 친구 기록 02:23 도전 중!"
+    },
+    {
+      "name": "target badge /games/gate-rush/?target=7",
+      "ok": true,
+      "detail": "🔥 친구 기록 스테이지 7 도전 중!"
+    },
+    {
+      "name": "target badge /games/hoho-bungeoppang/?target=98765",
+      "ok": true,
+      "detail": "🔥 친구 기록 98,765원 도전 중!"
+    },
+    {
+      "name": "invalid ?target=abc shows no badge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "target badge close button dismisses it",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "score-card suite: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "target badge fits mobile 390px viewport",
+      "ok": true,
+      "detail": {
+        "box": {
+          "x": 94.5,
+          "y": 54,
+          "width": 201,
+          "height": 32
+        },
+        "overflow": 0
+      }
     },
     {
       "name": "ads.txt 200 + publisher line",

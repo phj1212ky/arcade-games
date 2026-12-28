@@ -23,8 +23,8 @@
   - 🗺️ **NEON QIX** (액션 · 사이버 영역 쟁탈전) — `/games/neon-qix/`
 - **카테고리 집계**: 전체 15 · 퍼즐 5 · 슈팅 3 · 서바이벌 3 · 타이쿤 1 · 러너 1 · 액션 2
 - **광고**: Google AdSense 게시자 `ca-pub-4272237842586103` — 모든 페이지 `<head>` 스니펫 + 루트 `ads.txt`
-- **버전**: 2026-12-28 (14·15호 `NEON POP` · `NEON QIX` 편입 → 15종 라인업)
-- **이전 버전**: 2026-12-28 (12·13호 `NEON SLUG` · `NEON SMASH` 편입 → 13종 라인업 · 전역 클릭 인기순 L1 · 게임오버/로비 다음 게임 추천 바 / 10·11호 `NEON SNAKE DX` · `NEON STRIKER 1999` 편입 → 11종 · 개인 클릭 인기순 / 7·8·9호 편입 → 9종 / 디자인 리뉴얼 · 필터·검색·정렬 / 하드코어 밸런스 · Netlify 배지 가드)
+- **버전**: 2026-12-28 (15종 라인업 + **기록 도전장 카드·도전 링크·?target= 친구 기록 배지**)
+- **이전 버전**: 2026-12-28 (15종 라인업 · 전역 클릭 인기순 L1 · 게임오버/로비 다음 게임 추천 바 · 하드코어 밸런스 · 디자인 리뉴얼)
 
 ---
 
@@ -45,8 +45,9 @@ arcade-site/
 ├─ assets/
 │   ├─ hub.js              허브 필터·검색·정렬·개인 최고기록·전역 인기순 로딩 (10분 localStorage 캐시)
 │   ├─ popular.json        전역 인기순 정적 폴백 스냅샷 (15종, 0클릭 초기값)
-│   ├─ next-game.js        게임 로비/게임오버/클리어 화면의 "다음 도전 추천" 카드 2장 + 추천 클릭 계측
-│   ├─ next-game.css       추천 배너 스타일 (게임별 CSS와 독립)
+│   ├─ next-game.js        게임 로비/게임오버/클리어 화면의 "다음 도전 추천" 카드 2장 + 추천 클릭 계측 + 도전장 버튼 부착
+│   ├─ next-game.css       추천 배너 · 도전장 버튼 · ?target= 배지 스타일 (게임별 CSS와 독립)
+│   ├─ score-card.js       JoyScoreCard — 기록 도전장 카드 PNG(1080×1350, 내장 QR) + 도전 링크 복사 + ?target= 배지
 │   ├─ count.js            게임 첫 입력 시 직접 플레이 1회 비콘 (세션 중복 방지)
 │   ├─ card-*.jpg          게임 카드 썸네일 15종 (800px)
 │   ├─ og-joydrop.png      허브 OG 이미지 1200×630 (15종 필)
@@ -71,10 +72,10 @@ arcade-site/
 ├─ scripts/
 │   ├─ patch_games.py      게임 index.html 패치(캐노니컬·OG·AdSense·배지가드·상단 바·게임 간 링크)
 │   ├─ refresh_bars.py     기존 게임의 상단 칩 15개 + 화면 내 "다른 게임" 링크(4종+홈) 갱신
-│   ├─ patch_engagement.py 전 게임에 next-game CSS/JS · count.js 부착 (멱등)
+│   ├─ patch_engagement.py 전 게임에 next-game CSS/JS · count.js · score-card.js 부착 (멱등)
 │   ├─ make_assets.py      카드·OG 이미지 재생성 (Pillow, work/side-hustle 원본 사용)
 │   ├─ make_popular_json.py 정적 폴백 assets/popular.json 생성
-│   └─ verify.py           Playwright 헤드리스 검증 **392/392 체크**
+│   └─ verify.py           Playwright 헤드리스 검증 **437/437 체크**
 └─ test/
     ├─ report.json         verify.py 결과
     └─ shots/              허브·게임 스크린샷 (데스크톱/모바일)
@@ -143,6 +144,15 @@ seed(slug)  = data-base / 20
 - 추천 클릭은 `recommend` 비콘으로 집계되며, 대상 게임의 첫 입력(`count.js`)과 이중 집계되지 않습니다.
 - 일시정지 화면에는 배너를 넣지 않습니다.
 
+### 기록 도전장 카드 · 도전 링크 (`assets/score-card.js` + `next-game.js`)
+
+- 모든 게임의 **게임오버 화면**(15종)과 **스테이지 클리어 화면**(gate-rush · neon-breaker · neon-slug · neon-qix)에 `🏆 기록 도전장 카드` / `🔗 도전 링크 복사` 버튼 2개가 자동으로 붙습니다 (`[data-score-card]`).
+- **도전장 카드 PNG**: 1080×1350(옵션 `layout:'square'` → 1080×1080) JoyDrop 네온 다크 테마 — 게임 아이콘·이름·장르·난이도, 내 기록(또는 `🏆 NEW RECORD!` 배지), "이 점수 깰 수 있어?", 내장 QR(ECC M, 버전 1~10) + `playjoydrop.netlify.app` URL/도전 경로 워터마크. 파일명 `joydrop-challenge-<slug>-<점수>.png`.
+- **도전 링크**: `https://playjoydrop.netlify.app/games/<slug>/?target=<점수>` — 친구가 이 링크로 들어오면 상단에 `🔥 친구 기록 N점 도전 중!` 배지(`#jd-target-badge`, 12초 뒤 자동 사라짐·×로 닫기)가 뜹니다.
+- **게임별 기록 단위**: 기본 `점` · 호호 붕어빵 `원` · GATE RUSH `스테이지`(도달 스테이지) · NEON SURVIVOR `mm:ss`(생존 시간, 링크 `target`은 초).
+- 신기록 배지는 `#new-best`(또는 GATE RUSH `#over-badge`)가 보일 때 카드에 자동 반영됩니다.
+- 검증: 15종 카드 PNG 생성 + QR 디코드가 도전 링크와 일치 · 다운로드 파일명/크기 · 클립보드 복사 · `?target=` 배지 4종(점/시간/스테이지/원) · 모바일 390px 배지 fit · 무효 target 무시.
+
 ## 5. 게임 추가하는 법 (다음 게임)
 
 1. 새 게임 폴더를 `work/side-hustle/<새-게임>/`에서 `arcade-site/games/<slug>/`로 복사 (`index.html`, `style.css`, `js/`, `CREDITS.txt`).
@@ -167,16 +177,16 @@ python3 scripts/patch_games.py
 python3 scripts/refresh_bars.py
 python3 scripts/patch_engagement.py
 
-# Playwright 검증 (392 체크 → test/report.json, test/shots/*.png)
+# Playwright 검증 (437 체크 → test/report.json, test/shots/*.png)
 LD_LIBRARY_PATH=/workspace/tmp/aptx/root/usr/lib/x86_64-linux-gnu python3 scripts/verify.py
 ```
 
-검증 항목 요약: 전 페이지 200 · AdSense · `phj1212ky`/`모아툴` 잔존 0 · 허브 15종·필터 7개(15/5/3/3/1/1/2)·개인 최고기록 15종 · 정적 `popular.json` 폴백 순서 · 라이브 `/api/popular` 모의 응답 재정렬 · localStorage 10분 캐시 폴백 · 허브 클릭 `sendBeacon`(hub) · 직접 플레이 비콘(play) · 추천 클릭(recommend) 및 이중 집계 방지 · 15게임 × 데스크톱/모바일 상단 바·스테이지 배치·추천 카드 2장·PLAY 시작·콘솔 에러 0 · `popular-core.mjs` 7일 반감기 계산 · Netlify Function/package/정적 파일 · privacy 고지.
+검증 항목 요약: 전 페이지 200 · AdSense · `phj1212ky`/`모아툴` 잔존 0 · 허브 15종·필터 7개(15/5/3/3/1/1/2)·개인 최고기록 15종 · 정적 `popular.json` 폴백 순서 · 라이브 `/api/popular` 모의 응답 재정렬 · localStorage 10분 캐시 폴백 · 허브 클릭 `sendBeacon`(hub) · 직접 플레이 비콘(play) · 추천 클릭(recommend) 및 이중 집계 방지 · 15게임 × 데스크톱/모바일 상단 바·스테이지 배치·추천 카드 2장·PLAY 시작·콘솔 에러 0 · **도전장 버튼(over/clear) · 15종 카드 PNG+내장 QR 디코드 · 다운로드/클립보드 · `?target=` 배지** · `popular-core.mjs` 7일 반감기 계산 · Netlify Function/package/정적 파일 · privacy 고지.
 
 ## 7. 배포
 
 - GitHub `phj1212ky/arcade-games` (public) → Netlify 프로젝트 **`playjoydrop`** → https://playjoydrop.netlify.app
   - Netlify 사이트 설정: **Build command 없음, Publish directory `.`**, Functions directory `netlify/functions`(기본 자동 감지), `package.json`으로 `@netlify/blobs` 자동 설치.
-  - main 푸시 시 자동 배포. 배포 후 `/`, `/games/neon-pop/`, `/games/neon-qix/`, `/api/popular`, `/assets/popular.json`, `/assets/next-game.js`, `/assets/count.js` HTTP 200 확인.
+  - main 푸시 시 자동 배포. 배포 후 `/`, `/games/neon-pop/`, `/games/neon-qix/`, `/api/popular`, `/assets/popular.json`, `/assets/next-game.js`, `/assets/score-card.js`, `/assets/count.js` HTTP 200 확인.
 - AdSense: 게시자 계정에서 `playjoydrop.netlify.app` 사이트 검토 요청 상태(2026-12-28 기준 “준비 중”).
 - Blobs store `joydrop-popular`는 첫 POST/GET 시 Functions 런타임이 자동 생성합니다. 별도 키·계정은 필요 없습니다.

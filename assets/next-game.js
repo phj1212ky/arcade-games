@@ -47,6 +47,49 @@
     return parts.length ? parts[parts.length - 1] : '';
   }
 
+  /* 게임오버/클리어 화면에서 기록 숫자를 읽어올 요소 (없으면 기본값) */
+  var SCORE_CFG = {
+    'gate-rush': { over: 'over-stage', clear: 'clear-stage' },
+    'neon-survivor': { over: 'final-time' },
+    'neon-breaker': { over: 'final-score', clear: 'clear-score' },
+    'neon-qix': { over: 'final-score', clear: 'clear-total' },
+    'neon-slug': { over: 'final-score', clear: 'clear-total' },
+    'hoho-bungeoppang': { over: 'final-score' }
+  };
+
+  function readScreenScore(slug, pos) {
+    var SC = window.JoyScoreCard;
+    if (!SC) return null;
+    var cfg = SCORE_CFG[slug] || {};
+    var id = (pos === 'clear' ? cfg.clear : cfg.over) || (pos === 'clear' ? 'clear-total' : 'final-score');
+    var el = document.getElementById(id);
+    if (!el) return null;
+    var parsed = SC.parseScoreText(el.textContent, slug);
+    if (!parsed) return null;
+    var g = GAME[slug] || {};
+    var fv = SC.formatValue(slug, parsed.value);
+    var isRecord = false;
+    if (pos === 'over') {
+      var nb = document.getElementById('new-best');
+      if (nb && !nb.classList.contains('hidden')) isRecord = true;
+      var ob = document.getElementById('over-badge');
+      if (ob && !ob.classList.contains('hidden')) isRecord = true;
+    }
+    return {
+      slug: slug,
+      name: g.name || slug,
+      icon: g.icon || '🎮',
+      genre: g.genre || '',
+      diff: g.diff || '',
+      score: parsed.value,
+      scoreText: parsed.text,
+      unit: fv.unit,
+      unitPrefix: fv.prefix,
+      label: pos === 'clear' ? '클리어 기록' : fv.label,
+      isRecord: isRecord
+    };
+  }
+
   function cardHtml(target, from, pos, hook) {
     var g = GAME[target];
     if (!g) return '';
@@ -119,6 +162,20 @@
       });
       inner.appendChild(section);
     });
+
+    /* 기록 도전장 카드 + 도전 링크 버튼 (게임오버 / 클리어 화면) */
+    var SC = window.JoyScoreCard;
+    if (SC && SC.attachChallenge) {
+      ['screen-over', 'screen-clear'].forEach(function (id) {
+        var screen = document.getElementById(id);
+        if (!screen) return;
+        var pos = id.slice('screen-'.length);
+        SC.attachChallenge(screen, {
+          slug: from,
+          getData: function () { return readScreenScore(from, pos); }
+        });
+      });
+    }
 
     var nb = document.getElementById('new-best');
     if (nb && window.MutationObserver) {

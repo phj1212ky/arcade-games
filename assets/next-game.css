@@ -73,3 +73,97 @@
   .next-game .ng-card { padding: .5em .52em; gap: .38em; }
   .next-game .ng-txt em { display: none; }
 }
+
+/* ============================================================
+   JoyScoreCard — 기록 도전장 카드 / 도전 링크 버튼 (게임오버·클리어 화면)
+   ============================================================ */
+.screen:has(.score-challenge) { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.score-challenge {
+  width: 100%;
+  max-width: 46em;
+  margin: .15em auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45em;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+  font-size: .72em;
+  line-height: 1.2;
+}
+.score-challenge .sc-btn {
+  appearance: none; -webkit-appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: .35em;
+  padding: .58em 1em;
+  border-radius: 999px;
+  border: 1px solid rgba(143, 216, 255, .35);
+  background: linear-gradient(135deg, rgba(125, 233, 255, .14), rgba(179, 155, 255, .12) 55%, rgba(255, 138, 223, .12));
+  color: #eef3ff;
+  font-family: inherit; font-size: 1em; font-weight: 800; line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 .35em 1em -.65em rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .08);
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.score-challenge .sc-btn:hover,
+.score-challenge .sc-btn:focus-visible {
+  transform: translateY(-1px);
+  border-color: rgba(125, 233, 255, .75);
+  box-shadow: 0 .5em 1.2em -.6em rgba(125, 233, 255, .6);
+}
+.score-challenge .sc-btn:active { transform: translateY(0); }
+.score-challenge .sc-btn:disabled { opacity: .72; cursor: default; }
+.score-challenge .sc-btn-card {
+  background: linear-gradient(135deg, #7de9ff, #b39bff 55%, #ff8adf);
+  color: #071024;
+  border-color: transparent;
+  box-shadow: 0 6px 18px -8px rgba(125, 233, 255, .9);
+}
+@media (max-width: 560px) {
+  .score-challenge { font-size: .64em; }
+  .score-challenge .sc-btn { padding: .52em .85em; }
+}
+
+/* ============================================================
+   ?target= 도전 배지 — 친구 기록 링크로 들어왔을 때 상단에 살짝
+   ============================================================ */
+.jd-target-badge {
+  position: fixed;
+  top: calc(var(--jd-bar-h, 46px) + env(safe-area-inset-top, 0px) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 20px);
+  padding: 7px 9px 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 95, 224, .96), rgba(143, 107, 255, .96) 55%, rgba(63, 230, 255, .96));
+  color: #08101f;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px -10px rgba(143, 107, 255, .9), inset 0 0 0 1px rgba(255, 255, 255, .35);
+  animation: jdTbIn .35s ease both;
+  transition: opacity .6s ease;
+}
+.jd-target-badge.is-hiding { opacity: 0; }
+.jd-target-badge .jd-tb-x {
+  flex: none;
+  width: 20px; height: 20px;
+  border: 0; border-radius: 50%;
+  padding: 0;
+  display: grid; place-items: center;
+  background: rgba(8, 16, 31, .18);
+  color: #08101f;
+  font: 900 15px/1 sans-serif;
+  cursor: pointer;
+}
+@keyframes jdTbIn {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+@media (max-width: 420px) {
+  .jd-target-badge { font-size: 12px; padding: 6px 8px 6px 12px; }
+}
