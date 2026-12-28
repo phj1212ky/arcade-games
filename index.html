@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="naver-site-verification" content="22638c3c2f3822eefd97bb551364bdcc16a71732" />
-  <title>JoyDrop — 1분 킬링타임 무료 미니게임 아케이드</title>
-  <meta name="description" content="설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드 JoyDrop. 네온 머지 퍼즐 NEON MERGE, 겨울 포장마차 타이쿤 호호 붕어빵, 인스타 스타일 슈팅 GATE RUSH, 원버튼 러너 NEON ROOFTOP RUN, 무한 탄막 서바이벌 NEON SURVIVOR, 하이퍼 벽돌깨기 NEON BREAKER, 네온 타워 쌓기 NEON TOWER STACK, 하드코어 2048 NEON BLOCK 2048, 탄막 회피 NEON DODGE, 배틀 로얄 스네이크 NEON SNAKE DX, 레트로 탄막 슈팅 NEON STRIKER 1999, 사이버 런앤건 NEON SLUG, 하이퍼 에어하키 NEON SMASH, 동글 버블 슈터 NEON POP, 사이버 땅따먹기 NEON QIX, 방 클리어 액션 NEON BUBBLE TRAP, 하이웨이 레이싱 NEON OVERDRIVE까지 — 무료 미니게임 17종, 한 판 1분, PC와 모바일 모두 OK!">
+  <title data-en="JoyDrop — Free 1-Minute Mini-Game Arcade">JoyDrop — 1분 킬링타임 무료 미니게임 아케이드</title>
+  <meta name="description" content="설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드 JoyDrop. 네온 머지 퍼즐 NEON MERGE, 겨울 포장마차 타이쿤 호호 붕어빵, 인스타 스타일 슈팅 GATE RUSH, 원버튼 러너 NEON ROOFTOP RUN, 무한 탄막 서바이벌 NEON SURVIVOR, 하이퍼 벽돌깨기 NEON BREAKER, 네온 타워 쌓기 NEON TOWER STACK, 하드코어 2048 NEON BLOCK 2048, 탄막 회피 NEON DODGE, 배틀 로얄 스네이크 NEON SNAKE DX, 레트로 탄막 슈팅 NEON STRIKER 1999, 사이버 런앤건 NEON SLUG, 하이퍼 에어하키 NEON SMASH, 동글 버블 슈터 NEON POP, 사이버 땅따먹기 NEON QIX, 방 클리어 액션 NEON BUBBLE TRAP, 하이웨이 레이싱 NEON OVERDRIVE까지 — 무료 미니게임 17종, 한 판 1분, PC와 모바일 모두 OK!" data-en-content="JoyDrop is a free mini-game arcade that plays right in your browser — no installs, no sign-up. 17 original games, one minute a round: NEON MERGE, HOHO BUNGEOBBANG, GATE RUSH, NEON ROOFTOP RUN, NEON SURVIVOR, NEON BREAKER, NEON TOWER STACK, NEON BLOCK 2048, NEON DODGE, NEON SNAKE DX, NEON STRIKER 1999, NEON SLUG, NEON SMASH, NEON POP, NEON QIX, NEON BUBBLE TRAP and NEON OVERDRIVE. One-minute mini games on PC and mobile!">
   <meta name="keywords" content="무료 게임, 미니게임, 웹게임, HTML5 게임, 킬링타임, 퍼즐, 벽돌깨기, 타이쿤, 슈팅, 러너, 서바이벌, 뱀서라이크, 2048, 타워 쌓기, 탄막 회피, 레이싱, 방 클리어, NEON MERGE, 호호 붕어빵, GATE RUSH, NEON ROOFTOP RUN, NEON SURVIVOR, NEON BREAKER, NEON TOWER STACK, NEON BLOCK 2048, NEON DODGE, NEON SNAKE DX, NEON STRIKER 1999, NEON SLUG, NEON SMASH, NEON POP, NEON QIX, NEON BUBBLE TRAP, NEON OVERDRIVE, 에어하키, 런앤건, 버블 슈터, 버블 트랩, 레이서, 하이웨이, JoyDrop">
   <link rel="canonical" href="https://playjoydrop.netlify.app/">
   <meta name="robots" content="index,follow">
@@ -70,22 +70,27 @@
   }
   </script>
   <script src="badge-guard.js"></script>
+  <script src="assets/lang.js"></script>
 </head>
 <body>
-  <a class="skip" href="#games">게임 목록으로 건너뛰기</a>
+  <a class="skip" href="#games" data-en="Skip to game list">게임 목록으로 건너뛰기</a>
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./" aria-label="JoyDrop 홈">
+      <a class="brand" href="./" aria-label="JoyDrop 홈" data-en-aria-label="JoyDrop home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="26" height="26"><use href="#jd-logo"/></svg>
         </span>
         <span class="brand-word">Joy<span>Drop</span></span>
       </a>
-      <nav class="site-nav" aria-label="주요 메뉴">
-        <a href="#games">🎮 게임 목록</a>
-        <a href="about/">소개</a>
+      <nav class="site-nav" aria-label="주요 메뉴" data-en-aria-label="Main menu">
+        <a href="#games" data-en="🎮 Games">🎮 게임 목록</a>
+        <a href="about/" data-en="About">소개</a>
       </nav>
+      <div class="lang-switch" role="group" aria-label="언어 / Language">
+        <button class="lang-btn" type="button" data-lang-set="ko" aria-pressed="true">KO</button>
+        <button class="lang-btn" type="button" data-lang-set="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </header>
 
@@ -112,18 +117,18 @@
       <div class="hero-aura" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>FREE MINI-GAME ARCADE · 1분 킬링타임</p>
-          <h1>한 판에 1분,<br><span class="grad">킬링타임</span>은 여기서.</h1>
-          <p class="lead">퍼즐 · 슈팅 · 서바이벌 · 타이쿤 · 러너 · 액션 · 레이싱까지 — 설치도 회원가입도 없이 브라우저에서 바로 즐기는 무료 미니게임 17종. 장르를 고르고, 한 판만 더!</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-en="FREE MINI-GAME ARCADE · 1-MINUTE FUN">FREE MINI-GAME ARCADE · 1분 킬링타임</span></p>
+          <h1 data-en-html="One minute a round,<br><span class=&quot;grad&quot;>quick fun</span> starts here.">한 판에 1분,<br><span class="grad">킬링타임</span>은 여기서.</h1>
+          <p class="lead" data-en="From puzzle and shooter to survival, tycoon, runner, action and racing — 17 free mini games you can play right in your browser, no install or sign-up. Pick a genre and go for one more round!">퍼즐 · 슈팅 · 서바이벌 · 타이쿤 · 러너 · 액션 · 레이싱까지 — 설치도 회원가입도 없이 브라우저에서 바로 즐기는 무료 미니게임 17종. 장르를 고르고, 한 판만 더!</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#games">🎮 지금 바로 놀기</a>
-            <a class="btn btn-ghost" href="about/">JoyDrop은?</a>
+            <a class="btn btn-primary" href="#games" data-en="🎮 Play now">🎮 지금 바로 놀기</a>
+            <a class="btn btn-ghost" href="about/" data-en="What is JoyDrop?">JoyDrop은?</a>
           </div>
-          <ul class="hero-chips" aria-label="JoyDrop 특징">
-            <li>⏱ 한 판 1분</li>
-            <li>📱 모바일 · PC</li>
-            <li>🚫 설치·가입 없음</li>
-            <li>✨ 100% 오리지널</li>
+          <ul class="hero-chips" aria-label="JoyDrop 특징" data-en-aria-label="JoyDrop features">
+            <li data-en="⏱ 1-minute rounds">⏱ 한 판 1분</li>
+            <li data-en="📱 Mobile &amp; PC">📱 모바일 · PC</li>
+            <li data-en="🚫 No install or sign-up">🚫 설치·가입 없음</li>
+            <li data-en="✨ 100% original">✨ 100% 오리지널</li>
           </ul>
         </div>
         <div class="hero-visual" aria-hidden="true">
@@ -143,32 +148,32 @@
         <div class="section-head games-head">
           <div>
             <p class="section-kicker">GAME LIBRARY</p>
-            <h2>오늘 뭐 하고 놀지?</h2>
-            <p>장르 탭으로 골라서 한 판 — 플레이 기록은 이 브라우저에만 저장돼요.</p>
+            <h2 data-en="What are we playing today?">오늘 뭐 하고 놀지?</h2>
+            <p data-en="Pick a genre tab and play — your records are saved only in this browser.">장르 탭으로 골라서 한 판 — 플레이 기록은 이 브라우저에만 저장돼요.</p>
           </div>
         </div>
 
         <!-- category dock: sticky glass filter bar + search + sort -->
-        <div class="cat-dock" role="navigation" aria-label="카테고리 필터와 검색">
-          <div class="filters" role="group" aria-label="장르 필터">
-            <button class="filter is-on" type="button" data-filter="all" aria-pressed="true"><span class="f-ic" aria-hidden="true">✨</span>전체<span class="f-count" data-count="all">17</span></button>
-            <button class="filter" type="button" data-filter="puzzle" aria-pressed="false"><span class="f-ic" aria-hidden="true">🧩</span>퍼즐<span class="f-count" data-count="puzzle">5</span></button>
-            <button class="filter" type="button" data-filter="shooter" aria-pressed="false"><span class="f-ic" aria-hidden="true">🔫</span>슈팅<span class="f-count" data-count="shooter">3</span></button>
-            <button class="filter" type="button" data-filter="survival" aria-pressed="false"><span class="f-ic" aria-hidden="true">💥</span>서바이벌<span class="f-count" data-count="survival">3</span></button>
-            <button class="filter" type="button" data-filter="cooking" aria-pressed="false"><span class="f-ic" aria-hidden="true">🐟</span>타이쿤<span class="f-count" data-count="cooking">1</span></button>
-            <button class="filter" type="button" data-filter="runner" aria-pressed="false"><span class="f-ic" aria-hidden="true">🏃</span>러너<span class="f-count" data-count="runner">1</span></button>
-            <button class="filter" type="button" data-filter="racing" aria-pressed="false"><span class="f-ic" aria-hidden="true">🏎️</span>레이싱<span class="f-count" data-count="racing">1</span></button>
-            <button class="filter" type="button" data-filter="action" aria-pressed="false"><span class="f-ic" aria-hidden="true">⚡</span>액션<span class="f-count" data-count="action">3</span></button>
+        <div class="cat-dock" role="navigation" aria-label="카테고리 필터와 검색" data-en-aria-label="Category filter and search">
+          <div class="filters" role="group" aria-label="장르 필터" data-en-aria-label="Genre filter">
+            <button class="filter is-on" type="button" data-filter="all" aria-pressed="true"><span class="f-ic" aria-hidden="true">✨</span><span class="f-label" data-en="All">전체</span><span class="f-count" data-count="all">17</span></button>
+            <button class="filter" type="button" data-filter="puzzle" aria-pressed="false"><span class="f-ic" aria-hidden="true">🧩</span><span class="f-label" data-en="Puzzle">퍼즐</span><span class="f-count" data-count="puzzle">5</span></button>
+            <button class="filter" type="button" data-filter="shooter" aria-pressed="false"><span class="f-ic" aria-hidden="true">🔫</span><span class="f-label" data-en="Shooter">슈팅</span><span class="f-count" data-count="shooter">3</span></button>
+            <button class="filter" type="button" data-filter="survival" aria-pressed="false"><span class="f-ic" aria-hidden="true">💥</span><span class="f-label" data-en="Survival">서바이벌</span><span class="f-count" data-count="survival">3</span></button>
+            <button class="filter" type="button" data-filter="cooking" aria-pressed="false"><span class="f-ic" aria-hidden="true">🐟</span><span class="f-label" data-en="Tycoon">타이쿤</span><span class="f-count" data-count="cooking">1</span></button>
+            <button class="filter" type="button" data-filter="runner" aria-pressed="false"><span class="f-ic" aria-hidden="true">🏃</span><span class="f-label" data-en="Runner">러너</span><span class="f-count" data-count="runner">1</span></button>
+            <button class="filter" type="button" data-filter="racing" aria-pressed="false"><span class="f-ic" aria-hidden="true">🏎️</span><span class="f-label" data-en="Racing">레이싱</span><span class="f-count" data-count="racing">1</span></button>
+            <button class="filter" type="button" data-filter="action" aria-pressed="false"><span class="f-ic" aria-hidden="true">⚡</span><span class="f-label" data-en="Action">액션</span><span class="f-count" data-count="action">3</span></button>
           </div>
           <div class="cat-tools">
             <label class="search-box" for="game-search">
               <span class="search-ic" aria-hidden="true">🔍</span>
-              <input id="game-search" type="search" placeholder="게임 이름 · 장르 검색" aria-label="게임 검색" autocomplete="off" spellcheck="false">
+              <input id="game-search" type="search" placeholder="게임 이름 · 장르 검색" aria-label="게임 검색" data-en-placeholder="Search games or genres" data-en-aria-label="Search games" autocomplete="off" spellcheck="false">
             </label>
-            <div class="sort-group" role="group" aria-label="정렬">
-              <button class="sort is-on" type="button" data-sort="popular" aria-pressed="true">인기</button>
-              <button class="sort" type="button" data-sort="pick" aria-pressed="false">추천</button>
-              <button class="sort" type="button" data-sort="new" aria-pressed="false">신작</button>
+            <div class="sort-group" role="group" aria-label="정렬" data-en-aria-label="Sort">
+              <button class="sort is-on" type="button" data-sort="popular" aria-pressed="true" data-en="Popular">인기</button>
+              <button class="sort" type="button" data-sort="pick" aria-pressed="false" data-en="Picks">추천</button>
+              <button class="sort" type="button" data-sort="new" aria-pressed="false" data-en="Newest">신작</button>
             </div>
           </div>
         </div>
@@ -181,12 +186,12 @@
         <div class="cards" id="game-cards">
           <!-- NEON MERGE -->
           <article class="card card-neon" data-slug="neon-merge" data-base="80" data-weight="10" data-genre="puzzle" data-pop="3" data-new="1" data-search="neon merge 네온 물리 머지 퍼즐 고전완구">
-            <a class="card-media" href="games/neon-merge/" aria-label="NEON MERGE 바로 플레이">
-              <img src="assets/card-neon-merge.jpg" alt="NEON MERGE 플레이 화면 — 빛나는 오브가 항아리 안에서 합쳐지는 장면" width="800" height="500">
+            <a class="card-media" href="games/neon-merge/" aria-label="NEON MERGE 바로 플레이" data-en-aria-label="Play NEON MERGE">
+              <img src="assets/card-neon-merge.jpg" alt="NEON MERGE 플레이 화면 — 빛나는 오브가 항아리 안에서 합쳐지는 장면" width="800" height="500" data-en-alt="NEON MERGE gameplay — glowing orbs fusing together inside a jar">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">🧩 퍼즐</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-3" title="난이도 보통">난이도 ★★★☆☆</span>
+              <span class="tag tag-genre" data-en="🧩 Puzzle">🧩 퍼즐</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-3" title="난이도 보통" data-en-title="Medium difficulty" data-en="Difficulty ★★★☆☆">난이도 ★★★☆☆</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -195,60 +200,60 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-merge">0</b></span>
                 <span class="card-no" aria-hidden="true">01</span>
               </div>
-              <p class="card-sub">네온 물리 머지 퍼즐</p>
-              <p class="card-desc">빛나는 오브를 떨어뜨려 똑같은 것끼리 합치고, 콤보를 이어 최고 점수에 도전!</p>
+              <p class="card-sub" data-en="Neon physics merge puzzle">네온 물리 머지 퍼즐</p>
+              <p class="card-desc" data-en="Drop glowing orbs, fuse matching ones and chase the high score with chain combos!">빛나는 오브를 떨어뜨려 똑같은 것끼리 합치고, 콤보를 이어 최고 점수에 도전!</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="neon">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🖱 드래그·탭 · ←→ / Space</li>
-                <li>🔥 시간이 갈수록 큰 오브 &amp; 위험선 압박</li>
+                <li data-en="🖱 Drag / tap · ←→ / Space">🖱 드래그·탭 · ←→ / Space</li>
+                <li data-en="🔥 Bigger orbs &amp; a rising danger line">🔥 시간이 갈수록 큰 오브 &amp; 위험선 압박</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-merge/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-merge/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- 호호 붕어빵 -->
           <article class="card card-hoho" data-slug="hoho-bungeoppang" data-base="70" data-weight="10" data-genre="cooking" data-pop="4" data-new="2" data-search="호호 붕어빵 겨울 포장마차 타이밍 아케이드 타이쿤 요리">
-            <a class="card-media" href="games/hoho-bungeoppang/" aria-label="호호 붕어빵 바로 플레이">
-              <img src="assets/card-hoho-bungeoppang.jpg" alt="호호 붕어빵 플레이 화면 — 겨울밤 포장마차에서 붕어빵을 굽는 장면" width="800" height="538" loading="lazy">
+            <a class="card-media" href="games/hoho-bungeoppang/" aria-label="호호 붕어빵 바로 플레이" data-en-aria-label="Play HOHO BUNGEOBBANG">
+              <img src="assets/card-hoho-bungeoppang.jpg" alt="호호 붕어빵 플레이 화면 — 겨울밤 포장마차에서 붕어빵을 굽는 장면" width="800" height="538" loading="lazy" data-en-alt="HOHO BUNGEOBBANG gameplay — baking fish-shaped pastries at a winter night street stall">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">🐟 타이쿤</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-4" title="난이도 어려움">난이도 ★★★★☆</span>
+              <span class="tag tag-genre" data-en="🐟 Tycoon">🐟 타이쿤</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-4" title="난이도 어려움" data-en-title="Hard difficulty" data-en="Difficulty ★★★★☆">난이도 ★★★★☆</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
               <div class="card-titleline">
-                <h3><a href="games/hoho-bungeoppang/">호호 붕어빵</a></h3>
+                <h3><a href="games/hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a></h3>
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="hoho-bungeoppang">0</b></span>
                 <span class="card-no" aria-hidden="true">02</span>
               </div>
-              <p class="card-sub">겨울 포장마차 타이밍 아케이드</p>
-              <p class="card-desc">반죽을 붓고 황금 구간에서 뒤집어 손님에게 서빙! 콤보와 FEVER로 전국구 맛집에 도전.</p>
+              <p class="card-sub" data-en="Winter street-stall timing arcade">겨울 포장마차 타이밍 아케이드</p>
+              <p class="card-desc" data-en="Pour the batter, flip in the golden zone and serve your customers! Build combos and FEVER for the top stall.">반죽을 붓고 황금 구간에서 뒤집어 손님에게 서빙! 콤보와 FEVER로 전국구 맛집에 도전.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="hoho">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>👆 탭 · 1~6 키 · P 일시정지</li>
-                <li>🔥 2일차부터 굽기 속도·손님 수 급상승</li>
+                <li data-en="👆 Tap · keys 1~6 · P pause">👆 탭 · 1~6 키 · P 일시정지</li>
+                <li data-en="🔥 Faster baking &amp; more customers from Day 2">🔥 2일차부터 굽기 속도·손님 수 급상승</li>
               </ul>
-              <a class="btn btn-play" href="games/hoho-bungeoppang/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/hoho-bungeoppang/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- GATE RUSH -->
           <article class="card card-gate" data-slug="gate-rush" data-base="60" data-weight="10" data-genre="shooter" data-pop="5" data-new="3" data-search="gate rush 게이트 러시 슈팅 슈터 squad shooter">
-            <a class="card-media" href="games/gate-rush/" aria-label="GATE RUSH 바로 플레이">
-              <img src="assets/card-gate-rush.jpg" alt="GATE RUSH 플레이 화면 — 네온 도로 위에서 분대가 총을 쏘는 장면" width="800" height="500" loading="lazy">
+            <a class="card-media" href="games/gate-rush/" aria-label="GATE RUSH 바로 플레이" data-en-aria-label="Play GATE RUSH">
+              <img src="assets/card-gate-rush.jpg" alt="GATE RUSH 플레이 화면 — 네온 도로 위에서 분대가 총을 쏘는 장면" width="800" height="500" loading="lazy" data-en-alt="GATE RUSH gameplay — a squad firing guns on a neon road">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">🔫 슈팅</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-4" title="난이도 어려움">난이도 ★★★★☆</span>
+              <span class="tag tag-genre" data-en="🔫 Shooter">🔫 슈팅</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-4" title="난이도 어려움" data-en-title="Hard difficulty" data-en="Difficulty ★★★★☆">난이도 ★★★★☆</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -257,29 +262,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="gate-rush">0</b></span>
                 <span class="card-no" aria-hidden="true">03</span>
               </div>
-              <p class="card-sub">Squad Shooter · 게이트 슈터</p>
-              <p class="card-desc">좌우로 움직이며 자동 사격! 게이트를 쏘고 통과해 분대를 불리고 보스를 격파하세요.</p>
+              <p class="card-sub" data-en="Squad Shooter · Gate shooter">Squad Shooter · 게이트 슈터</p>
+              <p class="card-desc" data-en="Move left and right with auto-fire! Shoot and pass number gates to grow your squad and take down the boss.">좌우로 움직이며 자동 사격! 게이트를 쏘고 통과해 분대를 불리고 보스를 격파하세요.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="gate">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🕹 드래그 · ←→ / A·D</li>
-                <li>🔥 스테이지 2부터 3방향 탄막 · 미니언 러시</li>
+                <li data-en="🕹 Drag · ←→ / A·D">🕹 드래그 · ←→ / A·D</li>
+                <li data-en="🔥 3-way barrages &amp; minion rush from Stage 2">🔥 스테이지 2부터 3방향 탄막 · 미니언 러시</li>
               </ul>
-              <a class="btn btn-play" href="games/gate-rush/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/gate-rush/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON ROOFTOP RUN -->
           <article class="card card-runner" data-slug="neon-rooftop-run" data-base="90" data-weight="10" data-genre="runner" data-pop="2" data-new="4" data-search="neon rooftop run 네온 루프탑 런 질주 러너 고양이">
-            <a class="card-media" href="games/neon-rooftop-run/" aria-label="NEON ROOFTOP RUN 바로 플레이">
-              <img src="assets/card-neon-rooftop-run.jpg" alt="NEON ROOFTOP RUN 플레이 화면 — 네온 고양이 러너가 지붕 위를 질주하는 장면" width="800" height="500" loading="lazy">
+            <a class="card-media" href="games/neon-rooftop-run/" aria-label="NEON ROOFTOP RUN 바로 플레이" data-en-aria-label="Play NEON ROOFTOP RUN">
+              <img src="assets/card-neon-rooftop-run.jpg" alt="NEON ROOFTOP RUN 플레이 화면 — 네온 고양이 러너가 지붕 위를 질주하는 장면" width="800" height="500" loading="lazy" data-en-alt="NEON ROOFTOP RUN gameplay — a neon cat runner sprinting across rooftops">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">🏃 러너</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-3" title="난이도 보통">난이도 ★★★☆☆</span>
+              <span class="tag tag-genre" data-en="🏃 Runner">🏃 러너</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-3" title="난이도 보통" data-en-title="Medium difficulty" data-en="Difficulty ★★★☆☆">난이도 ★★★☆☆</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -288,29 +293,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-rooftop-run">0</b></span>
                 <span class="card-no" aria-hidden="true">04</span>
               </div>
-              <p class="card-sub">네온 루프탑 질주 · 원버튼 러너</p>
-              <p class="card-desc">한 손으로 점프·2단 점프·슬라이드! 네온 지붕 위를 질주하며 코인과 피버 게이지를 모으세요.</p>
+              <p class="card-sub" data-en="Neon rooftop dash · One-button runner">네온 루프탑 질주 · 원버튼 러너</p>
+              <p class="card-desc" data-en="Jump, double-jump and slide with one hand! Race across neon rooftops and collect coins and fever charge.">한 손으로 점프·2단 점프·슬라이드! 네온 지붕 위를 질주하며 코인과 피버 게이지를 모으세요.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="runner">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>👆 탭 · Space/↑ 점프 · ↓ 슬라이드</li>
-                <li>🔥 이중 장애물 · 거침없는 가속 질주</li>
+                <li data-en="👆 Tap · Space/↑ jump · ↓ slide">👆 탭 · Space/↑ 점프 · ↓ 슬라이드</li>
+                <li data-en="🔥 Double obstacles · relentless acceleration">🔥 이중 장애물 · 거침없는 가속 질주</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-rooftop-run/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-rooftop-run/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON SURVIVOR -->
           <article class="card card-survivor" data-slug="neon-survivor" data-base="100" data-weight="10" data-genre="survival" data-pop="1" data-new="5" data-search="neon survivor 서바이벌 뱀서라이크 탄막 무한 생존">
-            <a class="card-media" href="games/neon-survivor/" aria-label="NEON SURVIVOR 바로 플레이">
-              <img src="assets/card-neon-survivor.jpg" alt="NEON SURVIVOR 플레이 화면 — 네온 적들이 몰려오는 가운데 무기가 자동으로 공격하는 장면" width="800" height="500" loading="lazy">
+            <a class="card-media" href="games/neon-survivor/" aria-label="NEON SURVIVOR 바로 플레이" data-en-aria-label="Play NEON SURVIVOR">
+              <img src="assets/card-neon-survivor.jpg" alt="NEON SURVIVOR 플레이 화면 — 네온 적들이 몰려오는 가운데 무기가 자동으로 공격하는 장면" width="800" height="500" loading="lazy" data-en-alt="NEON SURVIVOR gameplay — weapons firing automatically as neon enemies swarm in">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">💥 서바이벌</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-5" title="난이도 매우 어려움">난이도 ★★★★★</span>
+              <span class="tag tag-genre" data-en="💥 Survival">💥 서바이벌</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-5" title="난이도 매우 어려움" data-en-title="Very hard difficulty" data-en="Difficulty ★★★★★">난이도 ★★★★★</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -319,29 +324,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-survivor">0</b></span>
                 <span class="card-no" aria-hidden="true">05</span>
               </div>
-              <p class="card-sub">무한 탄막 서바이벌 · 뱀서라이크</p>
-              <p class="card-desc">이동만 하세요, 공격은 알아서! 레벨업 3지선다 강화와 90초 웨이브 보스, 끝없이 몰려오는 적을 뚫고 최대한 오래 살아남으세요.</p>
+              <p class="card-sub" data-en="Endless bullet-hell survival · Roguelike">무한 탄막 서바이벌 · 뱀서라이크</p>
+              <p class="card-desc" data-en="Just move — attacks fire on their own! Pick 1 of 3 level-up upgrades, survive 90-second wave bosses and endless swarms.">이동만 하세요, 공격은 알아서! 레벨업 3지선다 강화와 90초 웨이브 보스, 끝없이 몰려오는 적을 뚫고 최대한 오래 살아남으세요.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="survivor">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🕹 드래그 · WASD / 방향키</li>
-                <li>🔥 엘리트 적 · 강화된 보스 탄막</li>
+                <li data-en="🕹 Drag · WASD / arrow keys">🕹 드래그 · WASD / 방향키</li>
+                <li data-en="🔥 Elite enemies · powered-up boss barrages">🔥 엘리트 적 · 강화된 보스 탄막</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-survivor/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-survivor/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON BREAKER -->
           <article class="card card-breaker" data-slug="neon-breaker" data-base="50" data-weight="10" data-genre="puzzle" data-pop="6" data-new="6" data-search="neon breaker 네온 브레이커 벽돌깨기 브릭 브레이커 아케이드 brick breaker">
-            <a class="card-media" href="games/neon-breaker/" aria-label="NEON BREAKER 바로 플레이">
-              <img src="assets/card-neon-breaker.jpg" alt="NEON BREAKER 플레이 화면 — 네온 벽돌을 깨고 TNT가 연쇄 폭발하는 장면" width="800" height="500" loading="lazy">
+            <a class="card-media" href="games/neon-breaker/" aria-label="NEON BREAKER 바로 플레이" data-en-aria-label="Play NEON BREAKER">
+              <img src="assets/card-neon-breaker.jpg" alt="NEON BREAKER 플레이 화면 — 네온 벽돌을 깨고 TNT가 연쇄 폭발하는 장면" width="800" height="500" loading="lazy" data-en-alt="NEON BREAKER gameplay — neon bricks shattering in a chain of TNT explosions">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">🧩 퍼즐</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-3" title="난이도 보통">난이도 ★★★☆☆</span>
+              <span class="tag tag-genre" data-en="🧩 Puzzle">🧩 퍼즐</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-3" title="난이도 보통" data-en-title="Medium difficulty" data-en="Difficulty ★★★☆☆">난이도 ★★★☆☆</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -350,29 +355,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-breaker">0</b></span>
                 <span class="card-no" aria-hidden="true">06</span>
               </div>
-              <p class="card-sub">하이퍼 벽돌깨기 · 아케이드</p>
-              <p class="card-desc">드래그로 패들을 움직이고 탭해서 공을 발사! 파워업 캡슐 5종·TNT 연쇄 폭발·코어 보스 블록을 깨며 스테이지를 돌파하세요.</p>
+              <p class="card-sub" data-en="Hyper brick breaker · Arcade">하이퍼 벽돌깨기 · 아케이드</p>
+              <p class="card-desc" data-en="Drag to move the paddle and tap to launch! Smash through 5 power-up capsules, chain TNT blasts and core boss blocks.">드래그로 패들을 움직이고 탭해서 공을 발사! 파워업 캡슐 5종·TNT 연쇄 폭발·코어 보스 블록을 깨며 스테이지를 돌파하세요.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="breaker">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🖱 드래그 · ←→/A·D · Space 발사</li>
-                <li>🔥 TNT 연쇄 폭발 · 코어 보스 · 파워업 5종</li>
+                <li data-en="🖱 Drag · ←→/A·D · Space launch">🖱 드래그 · ←→/A·D · Space 발사</li>
+                <li data-en="🔥 Chain TNT blasts · core boss · 5 power-ups">🔥 TNT 연쇄 폭발 · 코어 보스 · 파워업 5종</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-breaker/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-breaker/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON TOWER STACK -->
           <article class="card card-stack" data-slug="neon-stack" data-base="40" data-weight="10" data-genre="puzzle" data-pop="7" data-new="7" data-search="neon tower stack 네온 타워 쌓기 스택 쌓기 타이밍 퍼즐">
-            <a class="card-media" href="games/neon-stack/" aria-label="NEON TOWER STACK 바로 플레이">
-              <img src="assets/card-neon-stack.jpg" alt="NEON TOWER STACK 플레이 화면 — 네온 블록을 타이밍 맞춰 쌓아 올리는 장면" width="800" height="500" loading="lazy">
+            <a class="card-media" href="games/neon-stack/" aria-label="NEON TOWER STACK 바로 플레이" data-en-aria-label="Play NEON TOWER STACK">
+              <img src="assets/card-neon-stack.jpg" alt="NEON TOWER STACK 플레이 화면 — 네온 블록을 타이밍 맞춰 쌓아 올리는 장면" width="800" height="500" loading="lazy" data-en-alt="NEON TOWER STACK gameplay — stacking neon blocks to the beat">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">🧩 퍼즐</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-4" title="난이도 어려움">난이도 ★★★★☆</span>
+              <span class="tag tag-genre" data-en="🧩 Puzzle">🧩 퍼즐</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-4" title="난이도 어려움" data-en-title="Hard difficulty" data-en="Difficulty ★★★★☆">난이도 ★★★★☆</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -381,29 +386,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-stack">0</b></span>
                 <span class="card-no" aria-hidden="true">07</span>
               </div>
-              <p class="card-sub">네온 타워 쌓기 · 타이밍 스택</p>
-              <p class="card-desc">좌우로 흔들리는 네온 블록을 한 번의 탭으로 쌓아 올리세요. PERFECT 콤보와 NEON SURGE로 폭을 키우며 우주 끝까지!</p>
+              <p class="card-sub" data-en="Neon tower stacking · Timing stack">네온 타워 쌓기 · 타이밍 스택</p>
+              <p class="card-desc" data-en="Stack swinging neon blocks with a single tap. Chain PERFECT combos and NEON SURGE to widen your tower into outer space!">좌우로 흔들리는 네온 블록을 한 번의 탭으로 쌓아 올리세요. PERFECT 콤보와 NEON SURGE로 폭을 키우며 우주 끝까지!</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="stack">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>👆 탭 · Space 쌓기 · P 일시정지</li>
-                <li>🔥 20층 변속 · 30층 훼이크 · PERFECT ±4px</li>
+                <li data-en="👆 Tap · Space stack · P pause">👆 탭 · Space 쌓기 · P 일시정지</li>
+                <li data-en="🔥 Speed shift at 20F · fake-out at 30F · PERFECT ±4px">🔥 20층 변속 · 30층 훼이크 · PERFECT ±4px</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-stack/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-stack/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON BLOCK 2048 -->
           <article class="card card-2048" data-slug="neon-2048" data-base="30" data-weight="10" data-genre="puzzle" data-pop="8" data-new="8" data-search="neon block 2048 네온 블록 2048 숫자 합치기 타임어택 퍼즐 폭탄 잠금">
-            <a class="card-media" href="games/neon-2048/" aria-label="NEON BLOCK 2048 바로 플레이">
-              <img src="assets/card-neon-2048.jpg" alt="NEON BLOCK 2048 플레이 화면 — 숫자 블록을 합치며 폭탄과 잠긴 블록이 등장하는 장면" width="800" height="562" loading="lazy">
+            <a class="card-media" href="games/neon-2048/" aria-label="NEON BLOCK 2048 바로 플레이" data-en-aria-label="Play NEON BLOCK 2048">
+              <img src="assets/card-neon-2048.jpg" alt="NEON BLOCK 2048 플레이 화면 — 숫자 블록을 합치며 폭탄과 잠긴 블록이 등장하는 장면" width="800" height="562" loading="lazy" data-en-alt="NEON BLOCK 2048 gameplay — merging number blocks while bombs and locked tiles appear">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">🧩 퍼즐</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-4" title="난이도 어려움">난이도 ★★★★☆</span>
+              <span class="tag tag-genre" data-en="🧩 Puzzle">🧩 퍼즐</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-4" title="난이도 어려움" data-en-title="Hard difficulty" data-en="Difficulty ★★★★☆">난이도 ★★★★☆</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -412,29 +417,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-2048">0</b></span>
                 <span class="card-no" aria-hidden="true">08</span>
               </div>
-              <p class="card-sub">무한 네온 2048 · 타임어택 퍼즐</p>
-              <p class="card-desc">스와이프로 숫자 블록을 합치고 체인 콤보를 잇는 하드코어 2048! 75초 타임어택, 잠긴 블록과 카운트다운 폭탄을 옆에서 해제하세요.</p>
+              <p class="card-sub" data-en="Endless neon 2048 · Time-attack puzzle">무한 네온 2048 · 타임어택 퍼즐</p>
+              <p class="card-desc" data-en="Swipe to merge number blocks and chain combos in hardcore 2048! 75-second time attack with locked blocks and countdown bombs.">스와이프로 숫자 블록을 합치고 체인 콤보를 잇는 하드코어 2048! 75초 타임어택, 잠긴 블록과 카운트다운 폭탄을 옆에서 해제하세요.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="block2048">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🖱 스와이프 · ←→↑↓/WASD · P 일시정지</li>
-                <li>🔥 5턴 폭탄 · 잠긴 블록 · 75초 타임어택</li>
+                <li data-en="🖱 Swipe · ←→↑↓/WASD · P pause">🖱 스와이프 · ←→↑↓/WASD · P 일시정지</li>
+                <li data-en="🔥 5-turn bombs · locked blocks · 75-second time attack">🔥 5턴 폭탄 · 잠긴 블록 · 75초 타임어택</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-2048/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-2048/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON DODGE -->
           <article class="card card-dodge" data-slug="neon-dodge" data-base="20" data-weight="10" data-genre="survival" data-pop="9" data-new="9" data-search="neon dodge 네온 닷지 탄막 회피 GRAZE 피버 탄막 피하기 서바이벌">
-            <a class="card-media" href="games/neon-dodge/" aria-label="NEON DODGE 바로 플레이">
-              <img src="assets/card-neon-dodge.jpg" alt="NEON DODGE 플레이 화면 — 사방에서 날아오는 네온 탄막을 피하며 GRAZE 콤보를 쌓는 장면" width="800" height="500" loading="lazy">
+            <a class="card-media" href="games/neon-dodge/" aria-label="NEON DODGE 바로 플레이" data-en-aria-label="Play NEON DODGE">
+              <img src="assets/card-neon-dodge.jpg" alt="NEON DODGE 플레이 화면 — 사방에서 날아오는 네온 탄막을 피하며 GRAZE 콤보를 쌓는 장면" width="800" height="500" loading="lazy" data-en-alt="NEON DODGE gameplay — dodging neon bullets from all sides while building a GRAZE combo">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">💥 서바이벌</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-5" title="난이도 매우 어려움">난이도 ★★★★★</span>
+              <span class="tag tag-genre" data-en="💥 Survival">💥 서바이벌</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-5" title="난이도 매우 어려움" data-en-title="Very hard difficulty" data-en="Difficulty ★★★★★">난이도 ★★★★★</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -443,29 +448,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-dodge">0</b></span>
                 <span class="card-no" aria-hidden="true">09</span>
               </div>
-              <p class="card-sub">네온 탄막 회피 챌린지</p>
-              <p class="card-desc">사방에서 날아오는 탄막·레이저·유도탄을 스치듯 피하세요! GRAZE 콤보로 피버를 터뜨려 화면을 점수로 바꾸고, 30·60·100초 등급에 도전.</p>
+              <p class="card-sub" data-en="Neon bullet-hell dodge challenge">네온 탄막 회피 챌린지</p>
+              <p class="card-desc" data-en="Graze bullets, lasers and homing shots from every side! Trigger FEVER with GRAZE combos and chase the 30 · 60 · 100-second ranks.">사방에서 날아오는 탄막·레이저·유도탄을 스치듯 피하세요! GRAZE 콤보로 피버를 터뜨려 화면을 점수로 바꾸고, 30·60·100초 등급에 도전.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="dodge">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🕹 드래그 · WASD/방향키 · P 일시정지</li>
-                <li>🔥 6종 탄막 패턴 · 무적 피버 폭풍</li>
+                <li data-en="🕹 Drag · WASD/arrows · P pause">🕹 드래그 · WASD/방향키 · P 일시정지</li>
+                <li data-en="🔥 6 bullet patterns · invincible FEVER storm">🔥 6종 탄막 패턴 · 무적 피버 폭풍</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-dodge/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-dodge/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON SNAKE DX -->
           <article class="card card-snake" data-slug="neon-snake" data-base="85" data-weight="10" data-genre="survival" data-pop="10" data-new="10" data-search="neon snake dx 네온 아레나 스네이크 배틀 로얄 slither 슬리더 뱀 키우기 부스트 서바이벌">
-            <a class="card-media" href="games/neon-snake/" aria-label="NEON SNAKE DX 바로 플레이">
-              <img src="assets/card-neon-snake.jpg" alt="NEON SNAKE DX 플레이 화면 — 네온 뱀들이 아레나에서 부딪혀 구슬로 폭발하는 장면" width="800" height="500" loading="lazy">
+            <a class="card-media" href="games/neon-snake/" aria-label="NEON SNAKE DX 바로 플레이" data-en-aria-label="Play NEON SNAKE DX">
+              <img src="assets/card-neon-snake.jpg" alt="NEON SNAKE DX 플레이 화면 — 네온 뱀들이 아레나에서 부딪혀 구슬로 폭발하는 장면" width="800" height="500" loading="lazy" data-en-alt="NEON SNAKE DX gameplay — neon snakes colliding and bursting into orbs in an arena">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">💥 서바이벌</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-5" title="난이도 매우 어려움">난이도 ★★★★★</span>
+              <span class="tag tag-genre" data-en="💥 Survival">💥 서바이벌</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-5" title="난이도 매우 어려움" data-en-title="Very hard difficulty" data-en="Difficulty ★★★★★">난이도 ★★★★★</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -474,29 +479,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-snake">0</b></span>
                 <span class="card-no" aria-hidden="true">10</span>
               </div>
-              <p class="card-sub">네온 아레나 스네이크 · 배틀 로얄</p>
-              <p class="card-desc">먹고, 끊고, 거대해져라! 14마리 AI 뱀과 맞붙는 배틀 로얄 스네이크. 부스터로 AI 뱀 앞을 가로막아 폭발시키고 고에너지 구슬을 삼켜 TOP 5 1위를 차지하세요.</p>
+              <p class="card-sub" data-en="Neon arena snake · Battle royale">네온 아레나 스네이크 · 배틀 로얄</p>
+              <p class="card-desc" data-en="Eat, cut and grow huge! Battle 14 AI snakes, boost across their path to burst them, and swallow energy orbs to top the TOP 5.">먹고, 끊고, 거대해져라! 14마리 AI 뱀과 맞붙는 배틀 로얄 스네이크. 부스터로 AI 뱀 앞을 가로막아 폭발시키고 고에너지 구슬을 삼켜 TOP 5 1위를 차지하세요.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="snake">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🖱 드래그·마우스 조종 · 클릭/Space 부스트</li>
-                <li>🔥 AI 14마리 · 끊어 먹기 킬 버스트 +250</li>
+                <li data-en="🖱 Drag / mouse steer · Click/Space boost">🖱 드래그·마우스 조종 · 클릭/Space 부스트</li>
+                <li data-en="🔥 14 AI snakes · cut-off kill burst +250">🔥 AI 14마리 · 끊어 먹기 킬 버스트 +250</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-snake/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-snake/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON STRIKER 1999 -->
           <article class="card card-striker" data-slug="neon-striker" data-base="75" data-weight="10" data-genre="shooter" data-pop="11" data-new="11" data-search="neon striker 1999 네온 스트라이커 레트로 전투기 탄막 슈팅 문방구 오락기 슈터 슈팅">
-            <a class="card-media" href="games/neon-striker/" aria-label="NEON STRIKER 1999 바로 플레이">
-              <img src="assets/card-neon-striker.jpg" alt="NEON STRIKER 1999 플레이 화면 — 레트로 전투기가 적 편대와 탄막 사이를 누비는 장면" width="800" height="562" loading="lazy">
+            <a class="card-media" href="games/neon-striker/" aria-label="NEON STRIKER 1999 바로 플레이" data-en-aria-label="Play NEON STRIKER 1999">
+              <img src="assets/card-neon-striker.jpg" alt="NEON STRIKER 1999 플레이 화면 — 레트로 전투기가 적 편대와 탄막 사이를 누비는 장면" width="800" height="562" loading="lazy" data-en-alt="NEON STRIKER 1999 gameplay — a retro fighter weaving through enemy formations and bullet barrages">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">🔫 슈팅</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-5" title="난이도 매우 어려움">난이도 ★★★★★</span>
+              <span class="tag tag-genre" data-en="🔫 Shooter">🔫 슈팅</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-5" title="난이도 매우 어려움" data-en-title="Very hard difficulty" data-en="Difficulty ★★★★★">난이도 ★★★★★</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -505,29 +510,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-striker">0</b></span>
                 <span class="card-no" aria-hidden="true">11</span>
               </div>
-              <p class="card-sub">레트로 전투기 탄막 슈팅 · 오락기 감성</p>
-              <p class="card-desc">옛날 문방구 오락기 감성의 종스크롤 탄막 슈팅! 자동 연사와 필살기 BOMB 3회, 파워업 P·레이저·호밍 미사일로 적 편대와 3페이즈 보스를 격파하세요.</p>
+              <p class="card-sub" data-en="Retro fighter bullet-hell · Arcade feel">레트로 전투기 탄막 슈팅 · 오락기 감성</p>
+              <p class="card-desc" data-en="Old-school vertical bullet-hell shooter! Auto-fire and 3 BOMBs, with power-ups, lasers and homing missiles against 3-phase bosses.">옛날 문방구 오락기 감성의 종스크롤 탄막 슈팅! 자동 연사와 필살기 BOMB 3회, 파워업 P·레이저·호밍 미사일로 적 편대와 3페이즈 보스를 격파하세요.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="striker">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🕹 드래그 · WASD 이동 · 자동 연사 · Space 폭탄</li>
-                <li>🔥 3페이즈 보스 탄막 · 오락실 동전 순삭 난이도</li>
+                <li data-en="🕹 Drag · WASD move · auto-fire · Space bomb">🕹 드래그 · WASD 이동 · 자동 연사 · Space 폭탄</li>
+                <li data-en="🔥 3-phase boss barrages · arcade coin-guzzling difficulty">🔥 3페이즈 보스 탄막 · 오락실 동전 순삭 난이도</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-striker/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-striker/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON SLUG -->
           <article class="card card-slug" data-slug="neon-slug" data-base="72" data-weight="10" data-genre="shooter" data-pop="12" data-new="12" data-search="neon slug 네온 슬러그 사이버 런앤건 횡스크롤 런앤건 슈팅 슈터 메탈슬러거 오락실">
-            <a class="card-media" href="games/neon-slug/" aria-label="NEON SLUG 바로 플레이">
-              <img src="assets/card-neon-slug.jpg" alt="NEON SLUG 플레이 화면 — 네온 도시를 배경으로 사이버 병사가 총을 쏘며 달리는 장면" width="800" height="500" loading="lazy">
+            <a class="card-media" href="games/neon-slug/" aria-label="NEON SLUG 바로 플레이" data-en-aria-label="Play NEON SLUG">
+              <img src="assets/card-neon-slug.jpg" alt="NEON SLUG 플레이 화면 — 네온 도시를 배경으로 사이버 병사가 총을 쏘며 달리는 장면" width="800" height="500" loading="lazy" data-en-alt="NEON SLUG gameplay — a cyber soldier firing while running through a neon city">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">🔫 슈팅</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-5" title="난이도 매우 어려움">난이도 ★★★★★</span>
+              <span class="tag tag-genre" data-en="🔫 Shooter">🔫 슈팅</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-5" title="난이도 매우 어려움" data-en-title="Very hard difficulty" data-en="Difficulty ★★★★★">난이도 ★★★★★</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -536,29 +541,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-slug">0</b></span>
                 <span class="card-no" aria-hidden="true">12</span>
               </div>
-              <p class="card-sub">사이버 런앤건 · 횡스크롤 슈팅</p>
-              <p class="card-desc">2단 점프·앉기 회피·수류탄·무기 교체! 방패병과 드론, 거대 탱크·헬기 보스를 뚫는 오락실 난도 런앤건.</p>
+              <p class="card-sub" data-en="Cyber run-and-gun · Side-scroller">사이버 런앤건 · 횡스크롤 슈팅</p>
+              <p class="card-desc" data-en="Double jump, duck, grenades and weapon swaps! An arcade-hard run-and-gun through shield troopers, drones and tank &amp; helicopter bosses.">2단 점프·앉기 회피·수류탄·무기 교체! 방패병과 드론, 거대 탱크·헬기 보스를 뚫는 오락실 난도 런앤건.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="slug">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🕹 이동 A/D · 점프 Space · 사격 J · 수류탄 L</li>
-                <li>🔥 4무기 · 5적 유닛 · 탱크·헬기 보스</li>
+                <li data-en="🕹 Move A/D · Jump Space · Fire J · Grenade L">🕹 이동 A/D · 점프 Space · 사격 J · 수류탄 L</li>
+                <li data-en="🔥 4 weapons · 5 enemy types · tank &amp; helicopter bosses">🔥 4무기 · 5적 유닛 · 탱크·헬기 보스</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-slug/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-slug/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON SMASH -->
           <article class="card card-smash" data-slug="neon-smash" data-base="65" data-weight="10" data-genre="action" data-pop="13" data-new="13" data-search="neon smash 네온 스매시 하이퍼 네온 에어하키 에어하키 핑퐁 스포츠 아케이드 액션">
-            <a class="card-media" href="games/neon-smash/" aria-label="NEON SMASH 바로 플레이">
-              <img src="assets/card-neon-smash.jpg" alt="NEON SMASH 플레이 화면 — 네온 링크에서 파이어 스매시 퍽이 날아가는 장면" width="800" height="500" loading="lazy">
+            <a class="card-media" href="games/neon-smash/" aria-label="NEON SMASH 바로 플레이" data-en-aria-label="Play NEON SMASH">
+              <img src="assets/card-neon-smash.jpg" alt="NEON SMASH 플레이 화면 — 네온 링크에서 파이어 스매시 퍽이 날아가는 장면" width="800" height="500" loading="lazy" data-en-alt="NEON SMASH gameplay — a fire smash puck flying across a neon rink">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">⚡ 액션</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-4" title="난이도 어려움">난이도 ★★★★☆</span>
+              <span class="tag tag-genre" data-en="⚡ Action">⚡ 액션</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-4" title="난이도 어려움" data-en-title="Hard difficulty" data-en="Difficulty ★★★★☆">난이도 ★★★★☆</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -567,29 +572,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-smash">0</b></span>
                 <span class="card-no" aria-hidden="true">13</span>
               </div>
-              <p class="card-sub">하이퍼 네온 에어하키 · 스포츠 아케이드</p>
-              <p class="card-desc">패들을 앞으로 밀쳐 FIRE SMASH, 비스듬히 스쳐 CURVE SPIN! 3목숨 무한 라운드와 스피드 링·범퍼·더블 퍽 이벤트에 도전.</p>
+              <p class="card-sub" data-en="Hyper neon air hockey · Sports arcade">하이퍼 네온 에어하키 · 스포츠 아케이드</p>
+              <p class="card-desc" data-en="Push the paddle forward for a FIRE SMASH, or brush it sideways for a CURVE SPIN! 3 lives, endless rounds, speed rings, bumpers and double pucks.">패들을 앞으로 밀쳐 FIRE SMASH, 비스듬히 스쳐 CURVE SPIN! 3목숨 무한 라운드와 스피드 링·범퍼·더블 퍽 이벤트에 도전.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="smash">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🖱 드래그 · WASD/방향키 · Space 대시</li>
-                <li>🔥 3목숨 무한 라운드 · 라운드별 필드 이벤트</li>
+                <li data-en="🖱 Drag · WASD/arrows · Space dash">🖱 드래그 · WASD/방향키 · Space 대시</li>
+                <li data-en="🔥 3 lives, endless rounds · per-round field events">🔥 3목숨 무한 라운드 · 라운드별 필드 이벤트</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-smash/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-smash/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON POP -->
           <article class="card card-pop" data-slug="neon-pop" data-base="78" data-weight="10" data-genre="puzzle" data-pop="14" data-new="14" data-search="neon pop 네온 팝 동글이 동글 버블 슈터 버블보블 뿌요 구슬 맞추기 퍼즐 아케이드">
-            <a class="card-media" href="games/neon-pop/" aria-label="NEON POP 바로 플레이">
-              <img src="assets/card-neon-pop.jpg" alt="NEON POP 플레이 화면 — 네온 구슬을 조준해 벽을 튕기며 3매치로 터뜨리는 장면" width="800" height="563" loading="lazy">
+            <a class="card-media" href="games/neon-pop/" aria-label="NEON POP 바로 플레이" data-en-aria-label="Play NEON POP">
+              <img src="assets/card-neon-pop.jpg" alt="NEON POP 플레이 화면 — 네온 구슬을 조준해 벽을 튕기며 3매치로 터뜨리는 장면" width="800" height="563" loading="lazy" data-en-alt="NEON POP gameplay — aiming neon bubbles that bounce off walls for a 3-match pop">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">🧩 퍼즐</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-4" title="난이도 어려움">난이도 ★★★★☆</span>
+              <span class="tag tag-genre" data-en="🧩 Puzzle">🧩 퍼즐</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-4" title="난이도 어려움" data-en-title="Hard difficulty" data-en="Difficulty ★★★★☆">난이도 ★★★★☆</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -598,29 +603,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-pop">0</b></span>
                 <span class="card-no" aria-hidden="true">14</span>
               </div>
-              <p class="card-sub">동글 버블 아케이드 · 버블 슈터</p>
-              <p class="card-desc">벽을 튕기는 예고선을 따라 같은 색 동글 구슬 3개를 터뜨려라! 5발마다 천장이 내려오고, 무지개·폭탄 특수 구슬로 위기를 탈출하세요.</p>
+              <p class="card-sub" data-en="Round bubble arcade · Bubble shooter">동글 버블 아케이드 · 버블 슈터</p>
+              <p class="card-desc" data-en="Match 3 same-color bubbles along the bouncing aim line! The ceiling drops every 5 shots — escape trouble with rainbow and bomb bubbles.">벽을 튕기는 예고선을 따라 같은 색 동글 구슬 3개를 터뜨려라! 5발마다 천장이 내려오고, 무지개·폭탄 특수 구슬로 위기를 탈출하세요.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="pop">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🕹 드래그 조준 · 탭/Space 발사 · P 일시정지</li>
-                <li>🔥 3매치 폭발 · 고립 구슬 와르르 · 천장 강하</li>
+                <li data-en="🕹 Drag to aim · Tap/Space shoot · P pause">🕹 드래그 조준 · 탭/Space 발사 · P 일시정지</li>
+                <li data-en="🔥 3-match pops · isolated drops · falling ceiling">🔥 3매치 폭발 · 고립 구슬 와르르 · 천장 강하</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-pop/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-pop/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON QIX -->
           <article class="card card-qix" data-slug="neon-qix" data-base="68" data-weight="10" data-genre="action" data-pop="15" data-new="15" data-search="neon qix 네온 퀵스 땅따먹기 영역 쟁탈 사이버 아케이드 오락실 액션">
-            <a class="card-media" href="games/neon-qix/" aria-label="NEON QIX 바로 플레이">
-              <img src="assets/card-neon-qix.jpg" alt="NEON QIX 플레이 화면 — 네온 테두리에서 선을 그어 영역을 점령하는 장면" width="800" height="500" loading="lazy">
+            <a class="card-media" href="games/neon-qix/" aria-label="NEON QIX 바로 플레이" data-en-aria-label="Play NEON QIX">
+              <img src="assets/card-neon-qix.jpg" alt="NEON QIX 플레이 화면 — 네온 테두리에서 선을 그어 영역을 점령하는 장면" width="800" height="500" loading="lazy" data-en-alt="NEON QIX gameplay — drawing a line from the neon border to claim territory">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">⚡ 액션</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-5" title="난이도 매우 어려움">난이도 ★★★★★</span>
+              <span class="tag tag-genre" data-en="⚡ Action">⚡ 액션</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-5" title="난이도 매우 어려움" data-en-title="Very hard difficulty" data-en="Difficulty ★★★★★">난이도 ★★★★★</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -629,29 +634,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-qix">0</b></span>
                 <span class="card-no" aria-hidden="true">15</span>
               </div>
-              <p class="card-sub">사이버 영역 쟁탈전 · 땅따먹기</p>
-              <p class="card-desc">테두리에서 선을 그어 영역을 점령하라! 80%를 넘기면 스테이지 클리어, 크게 자를수록 MEGA CLAIM ×2~×5. 코어 탄막과 전기 스파크를 피하는 오락실 땅따먹기.</p>
+              <p class="card-sub" data-en="Cyber territory claim · Land grab">사이버 영역 쟁탈전 · 땅따먹기</p>
+              <p class="card-desc" data-en="Draw lines from the border to claim territory! Pass 80% to clear, and bigger cuts score MEGA CLAIM ×2~×5 while you dodge core bullets and sparks.">테두리에서 선을 그어 영역을 점령하라! 80%를 넘기면 스테이지 클리어, 크게 자를수록 MEGA CLAIM ×2~×5. 코어 탄막과 전기 스파크를 피하는 오락실 땅따먹기.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="qix">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🕹 방향키·WASD 이동 · Shift/Space 고속 드로잉</li>
-                <li>🔥 80% 점령 클리어 · MEGA CLAIM ×5 · 목숨 3</li>
+                <li data-en="🕹 Arrows/WASD move · Shift/Space fast draw">🕹 방향키·WASD 이동 · Shift/Space 고속 드로잉</li>
+                <li data-en="🔥 80% clear · MEGA CLAIM ×5 · 3 lives">🔥 80% 점령 클리어 · MEGA CLAIM ×5 · 목숨 3</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-qix/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-qix/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON BUBBLE TRAP -->
           <article class="card card-trap" data-slug="neon-trap" data-base="82" data-weight="10" data-genre="action" data-pop="16" data-new="16" data-search="neon bubble trap 네온 버블 트랩 방 클리어 버블 트랩 스노우브라더스 보글보글 오락실 액션 포획 연쇄">
-            <a class="card-media" href="games/neon-trap/" aria-label="NEON BUBBLE TRAP 바로 플레이">
-              <img src="assets/card-neon-trap.jpg" alt="NEON BUBBLE TRAP 플레이 화면 — 버블탄으로 가둔 적 로봇 구체를 연쇄로 터뜨리는 장면" width="800" height="562" loading="lazy">
+            <a class="card-media" href="games/neon-trap/" aria-label="NEON BUBBLE TRAP 바로 플레이" data-en-aria-label="Play NEON BUBBLE TRAP">
+              <img src="assets/card-neon-trap.jpg" alt="NEON BUBBLE TRAP 플레이 화면 — 버블탄으로 가둔 적 로봇 구체를 연쇄로 터뜨리는 장면" width="800" height="562" loading="lazy" data-en-alt="NEON BUBBLE TRAP gameplay — chaining bursts of enemy robots trapped in bubbles">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">⚡ 액션</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-5" title="난이도 매우 어려움">난이도 ★★★★★</span>
+              <span class="tag tag-genre" data-en="⚡ Action">⚡ 액션</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-5" title="난이도 매우 어려움" data-en-title="Very hard difficulty" data-en="Difficulty ★★★★★">난이도 ★★★★★</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -660,29 +665,29 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-trap">0</b></span>
                 <span class="card-no" aria-hidden="true">16</span>
               </div>
-              <p class="card-sub">사이버 방 클리어 액션 · 버블 트랩</p>
-              <p class="card-desc">버블탄으로 로봇을 가두고 다가가 터뜨리거나 굴려서 연쇄 격파! 배수 ×32 콤보와 HURRY UP! 팬텀이 쫓아오는 오락실 방 클리어 액션.</p>
+              <p class="card-sub" data-en="Cyber room-clear action · Bubble trap">사이버 방 클리어 액션 · 버블 트랩</p>
+              <p class="card-desc" data-en="Trap robots in bubble shots, then pop them or roll them for chain kills! ×32 combos and a HURRY UP! phantom chase you in this arcade room-clear.">버블탄으로 로봇을 가두고 다가가 터뜨리거나 굴려서 연쇄 격파! 배수 ×32 콤보와 HURRY UP! 팬텀이 쫓아오는 오락실 방 클리어 액션.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="trap">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🕹 A·D/←→ 이동 · Space 점프 · Z·X·J·K 버블탄</li>
-                <li>🔥 포획→터뜨리기·굴리기 연쇄 ×32 · HURRY UP! 팬텀</li>
+                <li data-en="🕹 A·D/←→ move · Space jump · Z·X·J·K bubble shot">🕹 A·D/←→ 이동 · Space 점프 · Z·X·J·K 버블탄</li>
+                <li data-en="🔥 Trap → pop/roll chains ×32 · HURRY UP! phantom">🔥 포획→터뜨리기·굴리기 연쇄 ×32 · HURRY UP! 팬텀</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-trap/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-trap/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
           <!-- NEON OVERDRIVE -->
           <article class="card card-overdrive" data-slug="neon-overdrive" data-base="76" data-weight="10" data-genre="racing" data-pop="17" data-new="17" data-search="neon overdrive 네온 오버드라이브 하이웨이 터보 레이서 레이싱 레이서 자동차 질주 체크포인트 니어미스 오락실">
-            <a class="card-media" href="games/neon-overdrive/" aria-label="NEON OVERDRIVE 바로 플레이">
-              <img src="assets/card-neon-overdrive.jpg" alt="NEON OVERDRIVE 플레이 화면 — 일몰 하이웨이를 질주하며 차량을 추월하는 장면" width="800" height="500" loading="lazy">
+            <a class="card-media" href="games/neon-overdrive/" aria-label="NEON OVERDRIVE 바로 플레이" data-en-aria-label="Play NEON OVERDRIVE">
+              <img src="assets/card-neon-overdrive.jpg" alt="NEON OVERDRIVE 플레이 화면 — 일몰 하이웨이를 질주하며 차량을 추월하는 장면" width="800" height="500" loading="lazy" data-en-alt="NEON OVERDRIVE gameplay — overtaking traffic on a sunset highway">
               <span class="media-shade" aria-hidden="true"></span>
-              <span class="tag tag-genre">🏎️ 레이싱</span>
-              <span class="tag tag-time">⏱ 약 1분</span>
-              <span class="tag tag-diff diff-4" title="난이도 어려움">난이도 ★★★★☆</span>
+              <span class="tag tag-genre" data-en="🏎️ Racing">🏎️ 레이싱</span>
+              <span class="tag tag-time" data-en="⏱ ~1 min">⏱ 약 1분</span>
+              <span class="tag tag-diff diff-4" title="난이도 어려움" data-en-title="Hard difficulty" data-en="Difficulty ★★★★☆">난이도 ★★★★☆</span>
               <span class="play-orb" aria-hidden="true">▶</span>
             </a>
             <div class="card-body">
@@ -691,18 +696,18 @@
                 <span class="card-clicks" title="이 브라우저에서의 플레이 클릭 수"><span aria-hidden="true">🔥</span> <b data-clicks="neon-overdrive">0</b></span>
                 <span class="card-no" aria-hidden="true">17</span>
               </div>
-              <p class="card-sub">하이웨이 터보 레이서 · 레이싱 아케이드</p>
-              <p class="card-desc">제한 시간 안에 체크포인트를 돌파하고 목표 지점까지! 차 옆을 스치는 NEAR MISS로 콤보·배수·터보 게이지를 폭발시키세요.</p>
+              <p class="card-sub" data-en="Highway turbo racer · Racing arcade">하이웨이 터보 레이서 · 레이싱 아케이드</p>
+              <p class="card-desc" data-en="Blast through checkpoints before time runs out and reach the goal! Trigger combos, multipliers and turbo with NEAR MISS close passes.">제한 시간 안에 체크포인트를 돌파하고 목표 지점까지! 차 옆을 스치는 NEAR MISS로 콤보·배수·터보 게이지를 폭발시키세요.</p>
               <div class="best-badge">
                 <span class="best-ic" aria-hidden="true">🏆</span>
-                <span class="best-label">내 최고 기록</span>
+                <span class="best-label" data-en="My best">내 최고 기록</span>
                 <span class="best-val" data-best="overdrive">첫 도전을 기다려요</span>
               </div>
               <ul class="card-meta">
-                <li>🕹 ←→/A·D 조향 · ↑/Space 터보 · ↓ 브레이크</li>
-                <li>🔥 NEAR MISS 콤보 ×8 · 야간 네온 구간 · 충돌 3회</li>
+                <li data-en="🕹 ←→/A·D steer · ↑/Space turbo · ↓ brake">🕹 ←→/A·D 조향 · ↑/Space 터보 · ↓ 브레이크</li>
+                <li data-en="🔥 NEAR MISS combo ×8 · night neon zone · 3 crashes">🔥 NEAR MISS 콤보 ×8 · 야간 네온 구간 · 충돌 3회</li>
               </ul>
-              <a class="btn btn-play" href="games/neon-overdrive/">바로 플레이 <span aria-hidden="true">→</span></a>
+              <a class="btn btn-play" href="games/neon-overdrive/" data-en-html="Play now &lt;span aria-hidden=&quot;true&quot;&gt;→&lt;/span&gt;">바로 플레이 <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
@@ -711,16 +716,16 @@
             <div class="soon-inner">
               <span class="soon-badge">COMING SOON</span>
               <span class="soon-ic" aria-hidden="true">🚀</span>
-              <h3>다음 게임도 준비 중!</h3>
-              <p>새로운 장르의 미니게임이 차례로 합류해요.<br>조금만 기다려 주세요.</p>
+              <h3 data-en="More games coming soon!">다음 게임도 준비 중!</h3>
+              <p data-en-html="New mini-games in new genres are on their way.<br>Stay tuned!">새로운 장르의 미니게임이 차례로 합류해요.<br>조금만 기다려 주세요.</p>
             </div>
           </article>
         </div>
 
         <div class="empty-state" id="empty-state" hidden>
           <span aria-hidden="true">🕹</span>
-          <b>조건에 맞는 게임이 없어요.</b>
-          <p>다른 카테고리를 고르거나 검색어를 지워 보세요.</p>
+          <b data-en="No games match your filters.">조건에 맞는 게임이 없어요.</b>
+          <p data-en="Try another category or clear your search.">다른 카테고리를 고르거나 검색어를 지워 보세요.</p>
         </div>
       </div>
     </section>
@@ -730,28 +735,28 @@
       <div class="wrap">
         <div class="section-head">
           <p class="section-kicker">HOW IT WORKS</p>
-          <h2>JoyDrop에서 이렇게 놀아요</h2>
+          <h2 data-en="How JoyDrop works">JoyDrop에서 이렇게 놀아요</h2>
         </div>
         <ul class="why-grid">
           <li>
             <span class="why-ic" aria-hidden="true">⚡</span>
-            <b>클릭 한 번, 바로 시작</b>
-            <p>설치·로그인 없이 게임 카드를 누르면 바로 플레이. 로딩도 짧아요.</p>
+            <b data-en="One click, instant play">클릭 한 번, 바로 시작</b>
+            <p data-en="No installs or logins — tap a game card and play right away. Loads fast, too.">설치·로그인 없이 게임 카드를 누르면 바로 플레이. 로딩도 짧아요.</p>
           </li>
           <li>
             <span class="why-ic" aria-hidden="true">⏳</span>
-            <b>한 판 1분 킬링타임</b>
-            <p>출퇴근길, 대기 시간, 잠깐의 틈에 딱 맞는 짧은 라운드.</p>
+            <b data-en="A one-minute break">한 판 1분 킬링타임</b>
+            <p data-en="Short rounds that fit your commute, a queue or any spare moment.">출퇴근길, 대기 시간, 잠깐의 틈에 딱 맞는 짧은 라운드.</p>
           </li>
           <li>
             <span class="why-ic" aria-hidden="true">🏆</span>
-            <b>기록은 내 브라우저에</b>
-            <p>최고 점수는 브라우저에만 저장 — 계정도, 개인정보도 필요 없어요.</p>
+            <b data-en="Your records stay in your browser">기록은 내 브라우저에</b>
+            <p data-en="High scores are stored only in your browser — no account, no personal info.">최고 점수는 브라우저에만 저장 — 계정도, 개인정보도 필요 없어요.</p>
           </li>
           <li>
             <span class="why-ic" aria-hidden="true">📱</span>
-            <b>PC·모바일 모두 OK</b>
-            <p>터치·마우스·키보드 지원. 세로 화면에 딱 맞춘 아케이드.</p>
+            <b data-en="Works on PC &amp; mobile">PC·모바일 모두 OK</b>
+            <p data-en="Touch, mouse and keyboard supported. Built for portrait screens too.">터치·마우스·키보드 지원. 세로 화면에 딱 맞춘 아케이드.</p>
           </li>
         </ul>
       </div>
@@ -761,22 +766,22 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <a class="brand" href="./" aria-label="JoyDrop 홈">
+        <a class="brand" href="./" aria-label="JoyDrop 홈" data-en-aria-label="JoyDrop home">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 64 64" width="24" height="24"><use href="#jd-logo"/></svg>
           </span>
           <span class="brand-word">Joy<span>Drop</span></span>
         </a>
-        <p>1분 킬링타임 무료 미니게임 아케이드</p>
+        <p data-en="Free 1-minute mini-game arcade">1분 킬링타임 무료 미니게임 아케이드</p>
       </div>
-      <nav class="footer-nav" aria-label="바닥글 메뉴">
-        <a href="#games">게임 목록</a>
-        <a href="about/">소개</a>
-        <a href="privacy/">개인정보처리방침</a>
-        <a href="terms/">이용약관</a>
-        <a href="mailto:phj1212ky@gmail.com">문의</a>
+      <nav class="footer-nav" aria-label="바닥글 메뉴" data-en-aria-label="Footer menu">
+        <a href="#games" data-en="Games">게임 목록</a>
+        <a href="about/" data-en="About">소개</a>
+        <a href="privacy/" data-en="Privacy Policy">개인정보처리방침</a>
+        <a href="terms/" data-en="Terms of Service">이용약관</a>
+        <a href="mailto:phj1212ky@gmail.com" data-en="Contact">문의</a>
       </nav>
-      <p class="footer-copy">© 2026 JoyDrop · 모든 게임은 직접 만든 오리지널 작품입니다.</p>
+      <p class="footer-copy" data-en="© 2026 JoyDrop · All games are original works made by us.">© 2026 JoyDrop · 모든 게임은 직접 만든 오리지널 작품입니다.</p>
     </div>
   </footer>
 

@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-trap jd-has-content jd-overlay-page" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <span class="jd-chip is-current" aria-current="page">🪤 NEON BUBBLE TRAP</span>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -213,16 +218,16 @@
       </div>
       <p class="keys-hint" data-i18n="keysHint">A·D / ←→ 이동 · Space·↑·W 점프 · Z·X·J·K 발사 · P 일시정지 · M 소리 · Enter 시작</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </div>
   </section>
@@ -278,16 +283,16 @@
       <button id="btn-over-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
       <p class="keys-hint" data-i18n="retryHint">Enter 로 다시 도전 · 동전 한 닢 넣는 기분으로</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </div>
   </section>
@@ -295,44 +300,44 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON BUBBLE TRAP — 사이버 방 클리어 액션</h1>
-      <p class="jd-lead">버블탄으로 로봇을 가두고 터뜨리거나 굴려 연쇄 격파하는 방 클리어 액션</p>
+      <h1 id="jd-about-title" data-en="NEON BUBBLE TRAP — Cyber Room-Clear Action">NEON BUBBLE TRAP — 사이버 방 클리어 액션</h1>
+      <p class="jd-lead" data-en="A room-clear action game: trap robots in bubble shots, then pop or roll them for chain kills.">버블탄으로 로봇을 가두고 터뜨리거나 굴려 연쇄 격파하는 방 클리어 액션</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON BUBBLE TRAP은 문방구 오락실의 방 클리어 액션 감성을 담은 오리지널 네온 액션입니다. 여러 층 발판이 있는 스테이지에서 에너지 버블탄을 쏴 적 로봇을 감싸 가두면 빛나는 구체가 됩니다. 구체에 다가가 멈춰 서면 터뜨릴 수 있고, 움직이며 닿으면 그 방향으로 굴러가 닿는 적을 쓸어버립니다. 폭발 반경에 다른 구체가 들어오면 연쇄 폭발이 터져 배수 ×32까지 치솟고 보너스 아이템이 쏟아집니다. 제한 시간이 끝나면 무적 추적자 HURRY UP! 팬텀이 등장해 압박합니다. 호퍼와 거너, 브루트, 드론 등 적 로봇 4종은 포획에 필요한 버블탄의 수가 달라 각각 대처법이 다릅니다. 무대마다 계단식 3층, 좌우 분리, 지그재그 6단 등 발판 레이아웃이 바뀝니다. 목숨 3개의 오락실 난도이며, 최고 점수와 최고 스테이지·연쇄는 브라우저에 저장됩니다. PC와 모바일에서 설치 없이 바로 플레이할 수 있습니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON BUBBLE TRAP is an original neon action game with the spirit of the arcade room-clear action classics. On stages with multi-level platforms, fire energy bubble shots to wrap and trap enemy robots into glowing orbs. Stand still next to an orb to pop it, or touch it while moving to roll it in that direction, sweeping through enemies it hits. If another orb falls within the blast radius a chain explosion kicks off, pushing the multiplier up to ×32 and raining bonus items. When the time limit ends, an invincible chaser — the HURRY UP! phantom — appears to pressure you. Four enemy robot types (hopper, gunner, brute and drone) need different numbers of bubble shots to capture, so each has its own approach. Stage layouts change — three-tier stairs, split left/right, zigzag six floors. It&#x27;s arcade-hard with 3 lives, and your best score, stage and chain are saved in your browser. Play instantly on PC and mobile with no install.">NEON BUBBLE TRAP은 문방구 오락실의 방 클리어 액션 감성을 담은 오리지널 네온 액션입니다. 여러 층 발판이 있는 스테이지에서 에너지 버블탄을 쏴 적 로봇을 감싸 가두면 빛나는 구체가 됩니다. 구체에 다가가 멈춰 서면 터뜨릴 수 있고, 움직이며 닿으면 그 방향으로 굴러가 닿는 적을 쓸어버립니다. 폭발 반경에 다른 구체가 들어오면 연쇄 폭발이 터져 배수 ×32까지 치솟고 보너스 아이템이 쏟아집니다. 제한 시간이 끝나면 무적 추적자 HURRY UP! 팬텀이 등장해 압박합니다. 호퍼와 거너, 브루트, 드론 등 적 로봇 4종은 포획에 필요한 버블탄의 수가 달라 각각 대처법이 다릅니다. 무대마다 계단식 3층, 좌우 분리, 지그재그 6단 등 발판 레이아웃이 바뀝니다. 목숨 3개의 오락실 난도이며, 최고 점수와 최고 스테이지·연쇄는 브라우저에 저장됩니다. PC와 모바일에서 설치 없이 바로 플레이할 수 있습니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🕹 A·D / ←→ 이동 · Space·↑·W 점프 · Z·X·J·K 버블탄 발사</li>
-            <li>P 일시정지 · M 소리 · Enter 시작</li>
-            <li>모바일: 좌하단 ◀▶ 이동 · 점프 · 발사 버튼</li>
+            <li data-en="🕹 A·D / ←→ move · Space·↑·W jump · Z·X·J·K bubble shot">🕹 A·D / ←→ 이동 · Space·↑·W 점프 · Z·X·J·K 버블탄 발사</li>
+            <li data-en="P pause · M sound · Enter start">P 일시정지 · M 소리 · Enter 시작</li>
+            <li data-en="Mobile: bottom-left ◀▶ move · jump · shoot buttons">모바일: 좌하단 ◀▶ 이동 · 점프 · 발사 버튼</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>거너와 브루트는 포획에 여러 발이 필요하니 한 마리씩 집중해서 가두세요</li>
-            <li>구체를 움직이며 굴리면 발판 위의 적까지 한 번에 쓸어버립니다</li>
-            <li>제한 시간이 줄기 전에 남은 로봇을 정리해 팬텀 소환을 늦추세요</li>
+            <li data-en="Gunners and brutes take several shots to trap — focus on one at a time">거너와 브루트는 포획에 여러 발이 필요하니 한 마리씩 집중해서 가두세요</li>
+            <li data-en="Roll an orb while moving to sweep enemies up on the platforms too">구체를 움직이며 굴리면 발판 위의 적까지 한 번에 쓸어버립니다</li>
+            <li data-en="Clear the remaining robots before the timer runs short to delay the phantom&#x27;s arrival">제한 시간이 줄기 전에 남은 로봇을 정리해 팬텀 소환을 늦추세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

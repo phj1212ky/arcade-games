@@ -176,6 +176,26 @@ body.jd-overlay-page .jd-about {
 }
 .jd-chip.is-next::after { content: "→"; font-weight: 900; margin-left: 1px; opacity: .7; }
 
+/* KO / EN language switch at the right end of the bar */
+.jd-lang {
+  flex: none; display: inline-flex; align-items: center; gap: 2px; padding: 3px; margin-left: 2px;
+  border-radius: 999px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12);
+}
+.jd-lang-btn {
+  cursor: pointer; border: 0; background: transparent; color: #b9c5e6;
+  font-size: 11px; font-weight: 800; letter-spacing: .04em; line-height: 1;
+  padding: 5px 8px; border-radius: 999px; transition: background .18s, color .18s;
+}
+.jd-lang-btn:hover { color: #fff; }
+.jd-lang-btn.is-on {
+  color: #071024; background: linear-gradient(135deg, #7de9ff, #b39bff 55%, #ff8adf);
+  box-shadow: 0 4px 14px -6px rgba(125, 233, 255, .8);
+}
+@media (max-width: 600px) {
+  .jd-lang { padding: 2px; margin-left: 0; }
+  .jd-lang-btn { padding: 5px 6px; font-size: 10.5px; }
+}
+
 @media (max-width: 600px) {
   .jd-chip.is-current { display: none; } /* narrow phones: only "other games" are shown */
   .jd-chip { padding: 6px 10px; font-size: 11.5px; }

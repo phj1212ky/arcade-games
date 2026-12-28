@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-dodge jd-has-content" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -144,16 +149,16 @@
         </div>
         <p class="keys-hint" data-i18n="keysHint">드래그/마우스/WASD 이동 · P 일시정지 · M 소리</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -197,16 +202,16 @@
         </div>
         <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
         <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -215,43 +220,43 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON DODGE — 네온 탄막 회피 챌린지</h1>
-      <p class="jd-lead">탄막·레이저·유도탄을 스치며 GRAZE 콤보를 쌓는 회피 아케이드</p>
+      <h1 id="jd-about-title" data-en="NEON DODGE — Neon Bullet-Hell Dodge Challenge">NEON DODGE — 네온 탄막 회피 챌린지</h1>
+      <p class="jd-lead" data-en="A dodge arcade where you graze bullets, lasers and homing shots to build GRAZE combos.">탄막·레이저·유도탄을 스치며 GRAZE 콤보를 쌓는 회피 아케이드</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON DODGE는 사방에서 날아오는 탄막과 레이저, 유도탄을 스치듯 피하며 버티는 탄막 회피 게임입니다. 탄을 아슬아슬하게 스치면 GRAZE 콤보가 오르고 피버 게이지가 차오릅니다. 게이지가 가득 차면 무적 상태로 화면의 탄막을 전부 점수로 바꿔 버리는 피버 폭풍이 열립니다. 6종의 탄막 패턴이 차례로 등장하고 시간이 지날수록 밀도가 높아지며, 30초·60초·100초 등급에 도전할 수 있습니다. 플레이어의 흰 코어는 작은 반지름 4.5px로 설계되어 있어, 탄의 중심이 아니라 가장자리만 스쳐도 생존할 수 있습니다. 생존 시간만으로도 초당 점수가 쌓이므로 오래 버티는 것 자체가 고득점입니다. 욕심을 내면 한순간에 피격당하므로 가운데를 비워 두고 원을 그리며 흐르는 것이 기본기입니다. 최고 생존 시간과 점수는 브라우저에 저장되며 PC와 모바일에서 바로 플레이할 수 있습니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON DODGE is a bullet-hell survival game where you weave past barrages, lasers and homing shots flying in from every direction. Graze a bullet by a hair to raise your GRAZE combo and charge the fever gauge. When the gauge is full, an invincible FEVER storm turns every bullet on screen into points. Six barrage patterns appear in turn and thicken over time, with 30-second, 60-second and 100-second ranks to chase. Your white core is only 4.5px in radius, so you can survive by grazing the edge of a bullet instead of its center. Survival time alone adds points every second, so staying alive longer is itself a high score. Greed gets you hit in an instant — keep the middle clear and keep circling. Your best survival time and score are saved in your browser, and you can play instantly on PC and mobile.">NEON DODGE는 사방에서 날아오는 탄막과 레이저, 유도탄을 스치듯 피하며 버티는 탄막 회피 게임입니다. 탄을 아슬아슬하게 스치면 GRAZE 콤보가 오르고 피버 게이지가 차오릅니다. 게이지가 가득 차면 무적 상태로 화면의 탄막을 전부 점수로 바꿔 버리는 피버 폭풍이 열립니다. 6종의 탄막 패턴이 차례로 등장하고 시간이 지날수록 밀도가 높아지며, 30초·60초·100초 등급에 도전할 수 있습니다. 플레이어의 흰 코어는 작은 반지름 4.5px로 설계되어 있어, 탄의 중심이 아니라 가장자리만 스쳐도 생존할 수 있습니다. 생존 시간만으로도 초당 점수가 쌓이므로 오래 버티는 것 자체가 고득점입니다. 욕심을 내면 한순간에 피격당하므로 가운데를 비워 두고 원을 그리며 흐르는 것이 기본기입니다. 최고 생존 시간과 점수는 브라우저에 저장되며 PC와 모바일에서 바로 플레이할 수 있습니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🕹 드래그 · WASD / 방향키로 이동 · P 일시정지 · M 소리 · Enter 시작</li>
-            <li>모바일은 화면 터치 드래그(상대 이동) · PC는 마우스 이동도 지원</li>
+            <li data-en="🕹 Drag or WASD / arrow keys to move · P pause · M sound · Enter start">🕹 드래그 · WASD / 방향키로 이동 · P 일시정지 · M 소리 · Enter 시작</li>
+            <li data-en="Mobile: touch-drag relative movement · PC also supports mouse movement">모바일은 화면 터치 드래그(상대 이동) · PC는 마우스 이동도 지원</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>탄 사이 구석으로 살짝 들어가 스치면 GRAZE 콤보로 피버가 빨리 찹니다</li>
-            <li>화면 가운데에 머무르지 말고 큰 원을 그리며 탄을 끌어 모으세요</li>
-            <li>피버가 터진 순간에는 과감하게 탄막 한가운데로 파고들어 점수를 챙기세요</li>
+            <li data-en="Slip into gaps between bullets and graze them to charge FEVER faster">탄 사이 구석으로 살짝 들어가 스치면 GRAZE 콤보로 피버가 빨리 찹니다</li>
+            <li data-en="Don&#x27;t stay in the center — draw big circles and pull bullets around">화면 가운데에 머무르지 말고 큰 원을 그리며 탄을 끌어 모으세요</li>
+            <li data-en="The moment FEVER triggers, dive boldly into the middle of the bullets to cash in">피버가 터진 순간에는 과감하게 탄막 한가운데로 파고들어 점수를 챙기세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

@@ -1,8 +1,8 @@
 {
   "summary": {
-    "passed": 642,
+    "passed": 726,
     "failed": 0,
-    "total": 642
+    "total": 726
   },
   "results": [
     {
@@ -656,7 +656,7 @@
     {
       "name": "live snapshot cached in localStorage (10-min TTL)",
       "ok": true,
-      "detail": "{\"ts\":1798443458586,\"data\":{\"v\":1,\"updatedAt\":\"2026-12-28T06:10:00Z\",\"scores\":{\""
+      "detail": "{\"ts\":1798449144932,\"data\":{\"v\":1,\"updatedAt\":\"2026-12-28T06:10:00Z\",\"scores\":{\""
     },
     {
       "name": "localStorage cache fallback keeps last live order when fetch fails",
@@ -5314,6 +5314,528 @@
       "name": "privacy policy discloses anonymous play-click aggregation",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "EN auto: en-US browser → html[data-jd-lang=en] & lang=en",
+      "ok": true,
+      "detail": "en"
+    },
+    {
+      "name": "EN auto: title + hero + lead in English",
+      "ok": true,
+      "detail": "JoyDrop — Free 1-Minute Mini-Game Arcade"
+    },
+    {
+      "name": "EN hub: category tabs All/Puzzle/Shooter/Survival/Tycoon/Runner/Racing/Action",
+      "ok": true,
+      "detail": [
+        "All",
+        "Puzzle",
+        "Shooter",
+        "Survival",
+        "Tycoon",
+        "Runner",
+        "Racing",
+        "Action"
+      ]
+    },
+    {
+      "name": "EN hub: sort Popular / Picks / Newest",
+      "ok": true,
+      "detail": [
+        "Popular",
+        "Picks",
+        "Newest"
+      ]
+    },
+    {
+      "name": "EN hub: search placeholder + aria-label",
+      "ok": true,
+      "detail": "Search games or genres"
+    },
+    {
+      "name": "EN hub: 17 cards — English sub/desc/meta/tags/difficulty/button",
+      "ok": true,
+      "detail": {
+        "neon-survivor": {
+          "sub": "Endless bullet-hell survival · Roguelike",
+          "desc": "Just move — attacks fire on their own! Pick 1 of 3 level-up upgrades, survive 90-second wave bosses and endless swarms.",
+          "best": "My best",
+          "meta": [
+            "🕹 Drag · WASD / arrow keys",
+            "🔥 Elite enemies · powered-up boss barrages"
+          ],
+          "tags": [
+            "💥 Survival",
+            "⏱ ~1 min",
+            "Difficulty ★★★★★"
+          ],
+          "btn": "Play now →",
+          "name": "NEON SURVIVOR"
+        },
+        "neon-rooftop-run": {
+          "sub": "Neon rooftop dash · One-button runner",
+          "desc": "Jump, double-jump and slide with one hand! Race across neon rooftops and collect coins and fever charge.",
+          "best": "My best",
+          "meta": [
+            "👆 Tap · Space/↑ jump · ↓ slide",
+            "🔥 Double obstacles · relentless acceleration"
+          ],
+          "tags": [
+            "🏃 Runner",
+            "⏱ ~1 min",
+            "Difficulty ★★★☆☆"
+          ],
+          "btn": "Play now →",
+          "name": "NEON ROOFTOP RUN"
+        }
+      }
+    },
+    {
+      "name": "EN hub: hoho card name → HOHO BUNGEOBBANG",
+      "ok": true,
+      "detail": "HOHO BUNGEOBBANG"
+    },
+    {
+      "name": "EN hub: 17 best badges show 'No record yet'",
+      "ok": true,
+      "detail": [
+        "No record yet",
+        "No record yet",
+        "No record yet"
+      ]
+    },
+    {
+      "name": "EN hub: policy footer Games/About/Privacy Policy/Terms of Service",
+      "ok": true,
+      "detail": [
+        "Games",
+        "About",
+        "Privacy Policy",
+        "Terms of Service",
+        "Contact"
+      ]
+    },
+    {
+      "name": "EN hub: result count in English",
+      "ok": true,
+      "detail": "All · 18 games · Popular"
+    },
+    {
+      "name": "EN hub: how-it-works cards in English",
+      "ok": true,
+      "detail": [
+        "One click, instant play",
+        "A one-minute break",
+        "Your records stay in your browser",
+        "Works on PC & mobile"
+      ]
+    },
+    {
+      "name": "toggle EN→KO switches hub text + stores joydrop.lang=ko",
+      "ok": true,
+      "detail": "한 판에 1분,킬링타임은 여기서."
+    },
+    {
+      "name": "stored KO wins over en-US browser after reload",
+      "ok": true,
+      "detail": "JoyDrop — 1분 킬링타임 무료 미니게임 아케이드"
+    },
+    {
+      "name": "toggle KO→EN stores joydrop.lang=en and shows English again",
+      "ok": true,
+      "detail": "JoyDrop — Free 1-Minute Mini-Game Arcade"
+    },
+    {
+      "name": "EN hub: personal best badges localize (pts / ₩ / stage / time)",
+      "ok": true,
+      "detail": {
+        "survivor": "Best survival 02:34",
+        "runner": "No record yet",
+        "snake": "No record yet",
+        "trap": "No record yet",
+        "neon": "Best 1,234 pts",
+        "pop": "No record yet",
+        "overdrive": "Best 4,321 pts",
+        "striker": "No record yet",
+        "slug": "No record yet",
+        "hoho": "Best sales ₩5,600",
+        "qix": "No record yet",
+        "smash": "No record yet",
+        "gate": "Best stage 3",
+        "breaker": "No record yet",
+        "stack": "No record yet",
+        "block2048": "No record yet",
+        "dodge": "Best survival 45.6s"
+      }
+    },
+    {
+      "name": "EN hub: search 'puzzle' finds the 5 puzzle cards",
+      "ok": true,
+      "detail": [
+        "neon-merge",
+        "neon-pop",
+        "neon-breaker",
+        "neon-stack",
+        "neon-2048"
+      ]
+    },
+    {
+      "name": "EN hub: filter + result line (Racing · 1 game · Popular)",
+      "ok": true,
+      "detail": "🏎️ Racing · 1 game · Popular"
+    },
+    {
+      "name": "EN hub: sort label switches to Newest",
+      "ok": true,
+      "detail": "All · 18 games · Newest"
+    },
+    {
+      "name": "EN hub: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "KO auto: ko-KR browser shows Korean UI",
+      "ok": true,
+      "detail": "한 판에 1분,킬링타임은 여기서."
+    },
+    {
+      "name": "KO hub mobile: no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "EN hub mobile 390: no horizontal overflow + header fits",
+      "ok": true,
+      "detail": {
+        "page": 0,
+        "header": 0
+      }
+    },
+    {
+      "name": "EN choice carries to game page (#jd-about English)",
+      "ok": true,
+      "detail": "NEON MERGE — Neon Physics Merge Puzzle"
+    },
+    {
+      "name": "game page KO toggle switches #jd-about back to Korean",
+      "ok": true,
+      "detail": "NEON MERGE — 네온 물리 머지 퍼즐"
+    },
+    {
+      "name": "KO/EN toggle mobile: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "auto-detect: non-Korean browser (ja-JP) → EN",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-merge: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-merge: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-merge: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN hoho-bungeoppang: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN hoho-bungeoppang: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN hoho-bungeoppang: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN gate-rush: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN gate-rush: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN gate-rush: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-rooftop-run: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-rooftop-run: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-rooftop-run: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-survivor: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-survivor: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-survivor: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-breaker: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-breaker: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-breaker: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-stack: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-stack: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-stack: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-2048: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-2048: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-2048: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-dodge: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-dodge: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-dodge: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-snake: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-snake: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-snake: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-striker: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-striker: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-striker: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-slug: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-slug: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-slug: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-smash: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-smash: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-smash: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-pop: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-pop: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-pop: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-qix: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-qix: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-qix: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-trap: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-trap: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-trap: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN neon-overdrive: #jd-about / bar / footer / next-game all English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "EN neon-overdrive: PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "EN neon-overdrive: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "EN score-card: formats pts / ₩ / Stage / Survival time",
+      "ok": true,
+      "detail": {
+        "fvH": "₩98,765",
+        "fvG": "Stage 7",
+        "fvS": "Survival time",
+        "fvMlabel": "My best"
+      }
+    },
+    {
+      "name": "EN score-card: target badge + share text in English",
+      "ok": true,
+      "detail": "🔥 Friend's record: 12,340 pts — beat it!"
+    },
+    {
+      "name": "EN score-card: canvas 1080×1350 + QR still decodes + English aria-label",
+      "ok": true,
+      "detail": {
+        "qr": "https://playjoydrop.netlify.app/games/neon-merge/?target=12340",
+        "aria": "NEON MERGE challenge card: 12,340 pts"
+      }
+    },
+    {
+      "name": "EN score-card: challenge buttons in English",
+      "ok": true,
+      "detail": [
+        "🏆 Challenge card",
+        "🔗 Copy challenge link"
+      ]
+    },
+    {
+      "name": "EN ?target= badge",
+      "ok": true,
+      "detail": "🔥 Friend's record: 12,340 pts — beat it!"
+    },
+    {
+      "name": "toggle EN→KO updates ?target badge + score-card buttons live",
+      "ok": true,
+      "detail": [
+        "🔥 친구 기록 12,340점 도전 중!",
+        "🏆 기록 도전장 카드"
+      ]
+    },
+    {
+      "name": "toggle KO→EN updates ?target badge back to English",
+      "ok": true,
+      "detail": "🔥 Friend's record: 12,340 pts — beat it!"
     }
   ]
 }

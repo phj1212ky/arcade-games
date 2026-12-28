@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-hoho jd-has-content">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <span class="jd-chip is-current" aria-current="page">🐟 호호 붕어빵</span>
+      <span class="jd-chip is-current" aria-current="page" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</span>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -130,7 +135,7 @@
         <div class="best-line"><span data-i18n="best">최고</span> <strong id="start-best">0원</strong><span id="start-rank" class="best-rank"></span></div>
         <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">영업 시작</button>
         <p class="keys-hint" data-i18n="keysHint">틀 탭 · 1~6 키 · P 일시정지 · M 소리</p>
-        <nav class="game-links" aria-label="다른 게임 바로 해보기">
+        <nav class="game-links" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
@@ -139,7 +144,7 @@
           <span aria-hidden="true">·</span>
           <a href="../neon-survivor/">NEON SURVIVOR</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">JoyDrop 홈</a>
+          <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
         </nav>
       </div>
     </section>
@@ -176,7 +181,7 @@
         </div>
         <button id="btn-retry" class="btn btn-primary" type="button" data-i18n="playAgain">한 판 더!</button>
         <p class="keys-hint" data-i18n="retryHint">Enter / Space로 다시 시작</p>
-        <nav class="game-links" aria-label="다른 게임 바로 해보기">
+        <nav class="game-links" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
@@ -185,7 +190,7 @@
           <span aria-hidden="true">·</span>
           <a href="../neon-survivor/">NEON SURVIVOR</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">JoyDrop 홈</a>
+          <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
         </nav>
       </div>
     </section>
@@ -194,44 +199,44 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">호호 붕어빵 — 겨울밤 포장마차 타이밍 아케이드</h1>
-      <p class="jd-lead">겨울밤 포장마차에서 반죽을 붓고 황금 구간에 뒤집어 손님에게 서빙하는 타이밍 게임</p>
+      <h1 id="jd-about-title" data-en="HOHO BUNGEOBBANG — Winter Night Street-Stall Timing Arcade">호호 붕어빵 — 겨울밤 포장마차 타이밍 아케이드</h1>
+      <p class="jd-lead" data-en="Pour batter at a winter night street stall, flip in the golden zone and serve customers in this timing game.">겨울밤 포장마차에서 반죽을 붓고 황금 구간에 뒤집어 손님에게 서빙하는 타이밍 게임</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">호호 붕어빵은 겨울밤 포장마차를 지키는 타이밍 아케이드입니다. 빈 붕어빵 틀에 반죽을 붓고, 노릇노릇 황금 구간에 맞춰 뒤집은 다음 손님에게 서빙하세요. 타이밍이 완벽할수록 점수와 콤보가 올라가고, 콤보를 쌓으면 FEVER 구간이 터져 판매액이 크게 뻥튀기됩니다. 2일차부터는 굽는 속도와 손님 수가 함께 늘어 손이 바빠지고, 손님이 끊이지 않게 꾸준히 서빙해야 전국구 맛집에 가까워집니다. 붕어빵은 굽는 시간이 길수록 탄 냄새가 나고 손님의 인내심도 줄어들므로, 한 틀을 오래 붙잡고 있지 말고 여러 틀을 돌아가며 관리하는 것이 요령입니다. 콤보가 이어지면 FEVER 게이지가 차오르니 손님의 주문을 놓치지 마세요. 한 판이 2분 안팎으로 짧아 잠깐의 틈에 즐기기 좋고, 최고 판매액은 브라우저에 저장됩니다. 설치나 회원가입 없이 PC와 모바일에서 바로 즐길 수 있습니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="HOHO BUNGEOBBANG is a timing arcade set at a winter night street stall. Pour batter into an empty fish-pastry mold, flip it right in the golden zone, then serve it to the waiting customer. The more perfect your timing, the higher your score and combo — and filling the combo meter triggers FEVER, which multiplies your sales. From Day 2, baking speeds up and more customers arrive, so you need steady hands to keep serving without a break if you want to become the top stall in the country. The longer a pastry bakes the more it burns and the faster customers lose patience, so don&#x27;t hold one mold too long — rotate and manage several molds at once. Keep the combo going to fill the FEVER gauge and never miss an order. A round lasts around two minutes, perfect for a short break, and your best sales are saved in your browser. Play instantly on PC and mobile with no install or sign-up.">호호 붕어빵은 겨울밤 포장마차를 지키는 타이밍 아케이드입니다. 빈 붕어빵 틀에 반죽을 붓고, 노릇노릇 황금 구간에 맞춰 뒤집은 다음 손님에게 서빙하세요. 타이밍이 완벽할수록 점수와 콤보가 올라가고, 콤보를 쌓으면 FEVER 구간이 터져 판매액이 크게 뻥튀기됩니다. 2일차부터는 굽는 속도와 손님 수가 함께 늘어 손이 바빠지고, 손님이 끊이지 않게 꾸준히 서빙해야 전국구 맛집에 가까워집니다. 붕어빵은 굽는 시간이 길수록 탄 냄새가 나고 손님의 인내심도 줄어들므로, 한 틀을 오래 붙잡고 있지 말고 여러 틀을 돌아가며 관리하는 것이 요령입니다. 콤보가 이어지면 FEVER 게이지가 차오르니 손님의 주문을 놓치지 마세요. 한 판이 2분 안팎으로 짧아 잠깐의 틈에 즐기기 좋고, 최고 판매액은 브라우저에 저장됩니다. 설치나 회원가입 없이 PC와 모바일에서 바로 즐길 수 있습니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>👆 틀을 탭해 반죽 붓기 · 뒤집기 · 손님에게 서빙</li>
-            <li>1~6 숫자키로 각 틀을 바로 조작 · P 일시정지 · M 소리</li>
-            <li>Enter 시작 · 모바일은 화면 탭으로 조작</li>
+            <li data-en="👆 Tap a mold to pour batter · flip · serve a customer">👆 틀을 탭해 반죽 붓기 · 뒤집기 · 손님에게 서빙</li>
+            <li data-en="Number keys 1~6 control each mold directly · P pause · M sound">1~6 숫자키로 각 틀을 바로 조작 · P 일시정지 · M 소리</li>
+            <li data-en="Enter to start · on mobile, tap the screen">Enter 시작 · 모바일은 화면 탭으로 조작</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>황금 구간이 막 시작될 때 뒤집어야 PERFECT 판정이 뜹니다</li>
-            <li>붕어빵이 타기 전에 뒤집어 콤보를 끊지 않는 것이 우선입니다</li>
-            <li>FEVER 구간에서는 빠른 손놀림으로 손님을 최대한 많이 받으세요</li>
+            <li data-en="Flip as the golden zone begins to get a PERFECT rating">황금 구간이 막 시작될 때 뒤집어야 PERFECT 판정이 뜹니다</li>
+            <li data-en="Priority one is flipping before a pastry burns and breaks your combo">붕어빵이 타기 전에 뒤집어 콤보를 끊지 않는 것이 우선입니다</li>
+            <li data-en="During FEVER, move fast and serve as many customers as you can">FEVER 구간에서는 빠른 손놀림으로 손님을 최대한 많이 받으세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

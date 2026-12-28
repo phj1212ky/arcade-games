@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-snake jd-has-content" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -151,16 +156,16 @@
         </div>
         <p class="keys-hint" data-i18n="keysHint">마우스·방향키 조종 · 클릭/Space 부스트 · P 일시정지 · M 소리</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -203,16 +208,16 @@
         </div>
         <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
         <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -221,43 +226,43 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON SNAKE DX — 네온 아레나 배틀 로얄 스네이크</h1>
-      <p class="jd-lead">14마리 AI 뱀과 맞붙어 끊어 먹고 거대해지는 배틀 로얄 스네이크</p>
+      <h1 id="jd-about-title" data-en="NEON SNAKE DX — Neon Arena Battle Royale Snake">NEON SNAKE DX — 네온 아레나 배틀 로얄 스네이크</h1>
+      <p class="jd-lead" data-en="A battle royale snake game: take on 14 AI snakes, cut them off and grow huge.">14마리 AI 뱀과 맞붙어 끊어 먹고 거대해지는 배틀 로얄 스네이크</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON SNAKE DX는 넓은 네온 아레나에서 14마리 AI 뱀과 경쟁하며 살아남는 배틀 로얄 스네이크입니다. 구슬을 먹어 몸집을 키우고, 부스터로 앞을 가로지르면 상대 뱀을 끊어 먹어 폭발을 일으키고 주변에 고에너지 구슬을 쏟아냅니다. 그 구슬을 삼키면 길이가 확 늘어나 TOP 5 1위까지 노려볼 수 있습니다. 반대로 내 몸통이 상대와 부딪히면 나의 뱀도 갈라져 위험하므로 좁은 구석보다 아레나 중앙을 넓게 도는 편이 안전합니다. 아레나 가장자리의 전기벽에 닿으면 즉사하고, 큰 뱀이 될수록 회전이 느려지므로 미리 방향을 잡아야 합니다. 황금 오브를 먹으면 길이와 점수가 크게 늘어 한 방에 순위를 뒤집을 수 있습니다. 짧은 한 판으로도 손에 땀을 쥐게 하는 배틀 로얄이며, 최고 점수와 최고 길이는 브라우저에 저장됩니다. 설치·회원가입 없이 PC와 모바일에서 바로 즐기세요.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON SNAKE DX is a battle royale snake game where you survive against 14 AI snakes in a wide neon arena. Eat orbs to grow, and boost across an opponent&#x27;s path to cut them off — they burst and shower high-energy orbs around the spot. Swallow those orbs and your length jumps, giving you a shot at the TOP 5 and first place. On the other hand, if your body hits an opponent you&#x27;ll split too, so circling wide in the center is safer than hugging tight corners. Touching the electric wall at the arena edge is instant death, and the bigger you get the slower you turn, so plan your direction early. Eating a golden orb boosts length and score massively and can flip the rankings in one bite. It&#x27;s a sweaty battle royale even in one short round — your best score and length are saved in your browser. Play instantly on PC and mobile with no install or sign-up.">NEON SNAKE DX는 넓은 네온 아레나에서 14마리 AI 뱀과 경쟁하며 살아남는 배틀 로얄 스네이크입니다. 구슬을 먹어 몸집을 키우고, 부스터로 앞을 가로지르면 상대 뱀을 끊어 먹어 폭발을 일으키고 주변에 고에너지 구슬을 쏟아냅니다. 그 구슬을 삼키면 길이가 확 늘어나 TOP 5 1위까지 노려볼 수 있습니다. 반대로 내 몸통이 상대와 부딪히면 나의 뱀도 갈라져 위험하므로 좁은 구석보다 아레나 중앙을 넓게 도는 편이 안전합니다. 아레나 가장자리의 전기벽에 닿으면 즉사하고, 큰 뱀이 될수록 회전이 느려지므로 미리 방향을 잡아야 합니다. 황금 오브를 먹으면 길이와 점수가 크게 늘어 한 방에 순위를 뒤집을 수 있습니다. 짧은 한 판으로도 손에 땀을 쥐게 하는 배틀 로얄이며, 최고 점수와 최고 길이는 브라우저에 저장됩니다. 설치·회원가입 없이 PC와 모바일에서 바로 즐기세요.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🖱 마우스·드래그로 방향 조종 · 클릭 / Space로 부스트 · P 일시정지 · M 소리</li>
-            <li>모바일: 터치 드래그 가상 조이스틱 · BOOST 버튼(또는 두 번째 손가락 홀드)</li>
+            <li data-en="🖱 Steer with mouse or drag · Click / Space to boost · P pause · M sound">🖱 마우스·드래그로 방향 조종 · 클릭 / Space로 부스트 · P 일시정지 · M 소리</li>
+            <li data-en="Mobile: touch-drag virtual joystick · BOOST button (or hold a second finger)">모바일: 터치 드래그 가상 조이스틱 · BOOST 버튼(또는 두 번째 손가락 홀드)</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>부스트는 상대 머리 바로 앞을 가로지를 때만 쓰면 몸을 아낄 수 있습니다</li>
-            <li>끊어 먹은 자리에 쏟아진 고에너지 구슬을 최우선으로 먹으세요</li>
-            <li>벽 가까이에서는 급회전이 어려우니 중앙에서 원을 그리며 사냥하세요</li>
+            <li data-en="Use boost only to cut right in front of an opponent&#x27;s head to save your body">부스트는 상대 머리 바로 앞을 가로지를 때만 쓰면 몸을 아낄 수 있습니다</li>
+            <li data-en="Prioritize the high-energy orbs scattered where a snake burst">끊어 먹은 자리에 쏟아진 고에너지 구슬을 최우선으로 먹으세요</li>
+            <li data-en="Sharp turns are hard near walls — hunt in circles in the center">벽 가까이에서는 급회전이 어려우니 중앙에서 원을 그리며 사냥하세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

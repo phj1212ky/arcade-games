@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-pop jd-has-content" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -143,16 +148,16 @@
         </div>
         <p class="keys-hint" data-i18n="keysHint">드래그/클릭 조준 · 탭/Space 발사 · ←→ 각도 · P 일시정지 · M 소리</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -196,16 +201,16 @@
         <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
         <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -214,43 +219,43 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON POP — 동글 버블 아케이드</h1>
-      <p class="jd-lead">예고선을 따라 같은 색 구슬 3개를 터뜨리는 동글 버블 슈터</p>
+      <h1 id="jd-about-title" data-en="NEON POP — Round Bubble Arcade">NEON POP — 동글 버블 아케이드</h1>
+      <p class="jd-lead" data-en="A round bubble shooter: follow the aim line and pop 3 same-color bubbles.">예고선을 따라 같은 색 구슬 3개를 터뜨리는 동글 버블 슈터</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON POP은 동글동글한 네온 구슬을 쏴 터뜨리는 버블 슈터입니다. 하단 발사대를 드래그해 각도를 잡고, 벽을 튕기는 예고선을 따라 같은 색 구슬 3개 이상을 붙여 터뜨리세요. 5발마다 천장이 한 칸씩 내려오는 오락실 빡센 난도라 빠르게 정리해야 합니다. 무지개와 폭탄 특수 구슬을 활용하면 위기를 탈출할 수 있고, 위쪽 구슬을 떠받치던 구슬을 터뜨려 고립 구슬을 와르르 떨어뜨리면 큰 콤보 보너스가 붙습니다. 구슬을 쏠 때마다 다음 구슬의 색이 예고되므로, 한 수 앞을 내다보며 같은 색을 모아 둘 위치를 정하는 것이 중요합니다. 천장이 내려오기 전에 상단 구슬부터 정리해 두면 보드가 막히는 일을 줄일 수 있습니다. 최고 점수와 스테이지는 브라우저에 저장되며 PC와 모바일에서 바로 플레이할 수 있습니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON POP is a bubble shooter where you fire chubby neon bubbles to pop them. Drag the launcher at the bottom to set your angle, then use the bouncing aim line to connect and pop 3 or more bubbles of the same color. The ceiling drops one row every 5 shots in this tough arcade-style challenge, so clear bubbles quickly. Rainbow and bomb bubbles can save you in a pinch, and popping a bubble that was supporting bubbles above drops them for a big combo bonus. Each shot previews the next bubble&#x27;s color, so look one move ahead and decide where to gather matching colors. Clearing upper bubbles before the ceiling drops reduces the chance of the board jamming. Your best score and stage are saved in your browser, and you can play instantly on PC and mobile.">NEON POP은 동글동글한 네온 구슬을 쏴 터뜨리는 버블 슈터입니다. 하단 발사대를 드래그해 각도를 잡고, 벽을 튕기는 예고선을 따라 같은 색 구슬 3개 이상을 붙여 터뜨리세요. 5발마다 천장이 한 칸씩 내려오는 오락실 빡센 난도라 빠르게 정리해야 합니다. 무지개와 폭탄 특수 구슬을 활용하면 위기를 탈출할 수 있고, 위쪽 구슬을 떠받치던 구슬을 터뜨려 고립 구슬을 와르르 떨어뜨리면 큰 콤보 보너스가 붙습니다. 구슬을 쏠 때마다 다음 구슬의 색이 예고되므로, 한 수 앞을 내다보며 같은 색을 모아 둘 위치를 정하는 것이 중요합니다. 천장이 내려오기 전에 상단 구슬부터 정리해 두면 보드가 막히는 일을 줄일 수 있습니다. 최고 점수와 스테이지는 브라우저에 저장되며 PC와 모바일에서 바로 플레이할 수 있습니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🕹 드래그로 조준 · 탭 / Space 발사 · ←→ 각도 미세 조정</li>
-            <li>P 일시정지 · M 소리</li>
+            <li data-en="🕹 Drag to aim · Tap / Space to shoot · ←→ fine-tune angle">🕹 드래그로 조준 · 탭 / Space 발사 · ←→ 각도 미세 조정</li>
+            <li data-en="P pause · M sound">P 일시정지 · M 소리</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>벽 반사 예고선을 이용해 구석에 박힌 구슬을 먼저 떼어내세요</li>
-            <li>천장을 지탱하는 연결 구슬을 노리면 한 번에 넓게 정리할 수 있습니다</li>
-            <li>무지개 구슬은 막힌 색이 없을 때 아껴 두었다가 연쇄로 쓰세요</li>
+            <li data-en="Use the wall-bounce aim line to knock out bubbles stuck in corners first">벽 반사 예고선을 이용해 구석에 박힌 구슬을 먼저 떼어내세요</li>
+            <li data-en="Target support bubbles holding up the ceiling to clear a wide area at once">천장을 지탱하는 연결 구슬을 노리면 한 번에 넓게 정리할 수 있습니다</li>
+            <li data-en="When no matching color is open, save rainbow bubbles and use them for a chain">무지개 구슬은 막힌 색이 없을 때 아껴 두었다가 연쇄로 쓰세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

@@ -115,7 +115,7 @@ def main():
         browser = p.chromium.launch(headless=True, args=LAUNCH_ARGS)
 
         # ---------- 1. pages: 200, adsense, no leftovers, no console errors ----------
-        ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        ctx = browser.new_context(locale="ko-KR", viewport={"width": 1280, "height": 900})
         install_popular_route(ctx)
         page = ctx.new_page()
         errors = []
@@ -135,7 +135,7 @@ def main():
         ctx.close()
 
         # ---------- 2. landing hub — static popular.json fallback + local clicks ----------
-        ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        ctx = browser.new_context(locale="ko-KR", viewport={"width": 1280, "height": 900})
         posts = []
         install_popular_route(ctx, live=None, posts=posts)
         page = ctx.new_page()
@@ -273,7 +273,7 @@ def main():
         check("static fallback hub: no console/page errors", not hub_real, hub_real[:2])
 
         # mobile hub
-        mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+        mctx = browser.new_context(locale="ko-KR", viewport={"width": 390, "height": 844}, device_scale_factor=2)
         install_popular_route(mctx)
         mp = mctx.new_page()
         mp.goto(url + "/", wait_until="domcontentloaded")
@@ -293,7 +293,7 @@ def main():
         live["counts"]["neon-dodge"] = 42
         live["counts"]["neon-slug"] = 7
         live["order"] = ["neon-dodge", "hoho-bungeoppang"] + [s for s in STATIC_POP["order"] if s not in ("neon-dodge", "hoho-bungeoppang")]
-        lctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        lctx = browser.new_context(locale="ko-KR", viewport={"width": 1280, "height": 900})
         install_popular_route(lctx, live=live)
         lp = lctx.new_page()
         lp.goto(url + "/", wait_until="domcontentloaded")
@@ -316,7 +316,7 @@ def main():
         lctx.close()
 
         # ---------- 2c. recommendation banner click tracking ----------
-        rctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        rctx = browser.new_context(locale="ko-KR", viewport={"width": 1280, "height": 900})
         rposts = []
         install_popular_route(rctx, posts=rposts)
         rp = rctx.new_page()
@@ -342,7 +342,7 @@ def main():
         # ---------- 3. game pages: bar + stage + next-game banner + play ----------
         for slug, api in GAMES.items():
             for label, vp in (("desktop", {"width": 1280, "height": 800}), ("mobile", {"width": 390, "height": 844})):
-                c = browser.new_context(viewport=vp, device_scale_factor=2 if label == "mobile" else 1)
+                c = browser.new_context(locale="ko-KR", viewport=vp, device_scale_factor=2 if label == "mobile" else 1)
                 play_posts = []
                 install_popular_route(c, posts=play_posts)
                 pg = c.new_page()
@@ -413,7 +413,7 @@ def main():
                 c.close()
 
         # ---------- 3a-2. thin-content defense: guide section + policy footer (all 17 pages) ----------
-        gctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        gctx = browser.new_context(locale="ko-KR", viewport={"width": 1280, "height": 900})
         install_popular_route(gctx)
         gp = gctx.new_page()
         gerrs = []
@@ -456,7 +456,7 @@ def main():
         gctx.close()
 
         # reachability on a phone-sized viewport — scrolling to the guide / footer must not be blocked by overlays
-        gctx2 = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+        gctx2 = browser.new_context(locale="ko-KR", viewport={"width": 390, "height": 844}, device_scale_factor=2)
         install_popular_route(gctx2)
         gp2 = gctx2.new_page()
         for slug in GAMES:
@@ -485,7 +485,7 @@ def main():
         gctx2.close()
 
         # ---------- 3b. JoyScoreCard: challenge card PNG + QR + link copy + ?target badge ----------
-        qctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        qctx = browser.new_context(locale="ko-KR", viewport={"width": 1280, "height": 900})
         qctx.grant_permissions(["clipboard-read", "clipboard-write"])
         install_popular_route(qctx)
         qp = qctx.new_page()
@@ -612,7 +612,7 @@ def main():
         qctx.close()
 
         # mobile ?target badge fits viewport without horizontal overflow
-        mctx = browser.new_context(viewport={"width": 390, "height": 844})
+        mctx = browser.new_context(locale="ko-KR", viewport={"width": 390, "height": 844})
         install_popular_route(mctx)
         mp = mctx.new_page()
         mp.goto(url + "/games/neon-merge/?target=12340", wait_until="load")
@@ -625,7 +625,7 @@ def main():
         mctx.close()
 
         # ---------- 4. files, ranking core, ads.txt, robots, sitemap ----------
-        sctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        sctx = browser.new_context(locale="ko-KR", viewport={"width": 1280, "height": 900})
         sp = sctx.new_page()
         resp = sp.request.get(url + "/ads.txt")
         txt = resp.text()
@@ -672,6 +672,286 @@ def main():
         check("privacy policy discloses anonymous play-click aggregation",
               "익명 플레이 집계" in priv and "Netlify" in priv and "游戏" not in priv)
         sctx.close()
+
+        # ---------- 5. KO / EN language switch (hub, #jd-about, next-game, score-card) ----------
+        def has_hangul(txt):
+            return any("가" <= ch <= "힣" for ch in (txt or ""))
+
+        # 5a. EN auto-detection (en-US browser, nothing stored) — hub
+        en_ctx = browser.new_context(locale="en-US", viewport={"width": 1280, "height": 900})
+        install_popular_route(en_ctx)
+        ep = en_ctx.new_page()
+        en_errs = []
+        ep.on("pageerror", lambda e: en_errs.append(str(e)))
+        ep.on("console", lambda m: en_errs.append(m.text) if m.type == "error" else None)
+        ep.goto(url + "/", wait_until="domcontentloaded")
+        ep.wait_for_timeout(900)
+        check("EN auto: en-US browser → html[data-jd-lang=en] & lang=en",
+              ep.evaluate("document.documentElement.getAttribute('data-jd-lang')") == "en"
+              and ep.evaluate("document.documentElement.lang") == "en"
+              and ep.evaluate("localStorage.getItem('joydrop.lang')") is None,
+              ep.evaluate("document.documentElement.getAttribute('data-jd-lang')"))
+        check("EN auto: title + hero + lead in English",
+              "Free 1-Minute Mini-Game Arcade" in ep.title()
+              and "One minute a round" in (ep.locator("h1").text_content() or "")
+              and "17 free mini games" in (ep.locator(".lead").text_content() or ""), ep.title())
+        fl = ep.eval_on_selector_all(".filter .f-label", "els => els.map(e => e.textContent)")
+        check("EN hub: category tabs All/Puzzle/Shooter/Survival/Tycoon/Runner/Racing/Action",
+              fl == ["All", "Puzzle", "Shooter", "Survival", "Tycoon", "Runner", "Racing", "Action"], fl)
+        sl = ep.eval_on_selector_all(".sort", "els => els.map(e => e.textContent)")
+        check("EN hub: sort Popular / Picks / Newest", sl == ["Popular", "Picks", "Newest"], sl)
+        check("EN hub: search placeholder + aria-label",
+              ep.get_attribute("#game-search", "placeholder") == "Search games or genres"
+              and ep.get_attribute("#game-search", "aria-label") == "Search games",
+              ep.get_attribute("#game-search", "placeholder"))
+        cards_en = ep.eval_on_selector_all(".card[data-slug]", """els => Object.fromEntries(els.map(c => {
+            const q = s => { const e = c.querySelector(s); return e ? e.textContent.trim() : ''; };
+            return [c.dataset.slug, { sub: q('.card-sub'), desc: q('.card-desc'), best: q('.best-label'),
+              meta: [...c.querySelectorAll('.card-meta li')].map(e => e.textContent.trim()),
+              tags: [...c.querySelectorAll('.tag')].map(e => e.textContent.trim()),
+              btn: q('.btn-play'), name: q('h3') }];
+        }))""")
+        ok_cards = (len(cards_en) == 17
+                    and all(not has_hangul(v["sub"]) and not has_hangul(v["desc"]) and not has_hangul(v["btn"])
+                            and not has_hangul(v["name"]) and len(v["desc"]) >= 30 for v in cards_en.values())
+                    and all(v["best"] == "My best" for v in cards_en.values())
+                    and all(len(v["meta"]) == 2 and all(not has_hangul(m) for m in v["meta"]) for v in cards_en.values())
+                    and all(len(v["tags"]) == 3 and v["tags"][0] != "" and not has_hangul(v["tags"][0])
+                            and v["tags"][1] == "⏱ ~1 min" and v["tags"][2].startswith("Difficulty ")
+                            for v in cards_en.values()))
+        check("EN hub: 17 cards — English sub/desc/meta/tags/difficulty/button", ok_cards,
+              {k: cards_en[k] for k in list(cards_en)[:2]})
+        check("EN hub: hoho card name → HOHO BUNGEOBBANG",
+              cards_en["hoho-bungeoppang"]["name"] == "HOHO BUNGEOBBANG", cards_en["hoho-bungeoppang"]["name"])
+        best_en = ep.eval_on_selector_all("[data-best]", "els => els.map(e => e.textContent)")
+        check("EN hub: 17 best badges show 'No record yet'",
+              len(best_en) == 17 and all(x == "No record yet" for x in best_en), best_en[:3])
+        foot_en = ep.eval_on_selector_all(".footer-nav a", "els => els.map(e => e.textContent)")
+        check("EN hub: policy footer Games/About/Privacy Policy/Terms of Service",
+              foot_en[:4] == ["Games", "About", "Privacy Policy", "Terms of Service"], foot_en)
+        rc_en = ep.locator("#result-count").text_content() or ""
+        check("EN hub: result count in English", "games · Popular" in rc_en, rc_en)
+        why_en = ep.eval_on_selector_all(".why-grid b", "els => els.map(e => e.textContent)")
+        check("EN hub: how-it-works cards in English", len(why_en) == 4 and all(not has_hangul(x) for x in why_en), why_en)
+        ep.screenshot(path=os.path.join(SHOTS, "home-en-desktop.png"), full_page=True)
+
+        # 5b. manual toggle + localStorage persistence (KO ↔ EN)
+        ep.click(".lang-btn[data-lang-set='ko']")
+        ep.wait_for_timeout(200)
+        check("toggle EN→KO switches hub text + stores joydrop.lang=ko",
+              ep.evaluate("localStorage.getItem('joydrop.lang')") == "ko"
+              and (ep.locator("h1").text_content() or "").strip().startswith("한 판에 1분")
+              and ep.eval_on_selector_all(".filter .f-label", "els => els.map(e => e.textContent)")[0] == "전체",
+              ep.locator("h1").text_content())
+        ep.reload(wait_until="domcontentloaded")
+        ep.wait_for_timeout(700)
+        check("stored KO wins over en-US browser after reload",
+              ep.evaluate("document.documentElement.getAttribute('data-jd-lang')") == "ko"
+              and "킬링타임" in ep.title(), ep.title())
+        ep.click(".lang-btn[data-lang-set='en']")
+        ep.wait_for_timeout(200)
+        check("toggle KO→EN stores joydrop.lang=en and shows English again",
+              ep.evaluate("localStorage.getItem('joydrop.lang')") == "en"
+              and "Free 1-Minute" in ep.title(), ep.title())
+        ep.evaluate("""() => {
+          localStorage.setItem('neonmerge.best', '1234');
+          localStorage.setItem('hoho.best', '5600');
+          localStorage.setItem('gateRushSave_v1', JSON.stringify({coins: 10, bestStage: 3}));
+          localStorage.setItem('neonsurvivor.save.v1', JSON.stringify({v:1, bestTime:154}));
+          localStorage.setItem('neondodge.save.v1', JSON.stringify({v:1, bestTime:45.6}));
+          localStorage.setItem('neonoverdrive.save.v1', JSON.stringify({v:1, bestScore:4321}));
+        }""")
+        ep.reload(wait_until="domcontentloaded")
+        ep.wait_for_timeout(700)
+        en_bests = ep.eval_on_selector_all("[data-best]", "els => Object.fromEntries(els.map(e => [e.dataset.best, e.textContent]))")
+        ok_eb = (en_bests.get("neon") == "Best 1,234 pts" and en_bests.get("hoho") == "Best sales ₩5,600"
+                 and en_bests.get("gate") == "Best stage 3" and en_bests.get("survivor") == "Best survival 02:34"
+                 and en_bests.get("dodge") == "Best survival 45.6s" and en_bests.get("overdrive") == "Best 4,321 pts"
+                 and en_bests.get("runner") == "No record yet")
+        check("EN hub: personal best badges localize (pts / ₩ / stage / time)", ok_eb, en_bests)
+        ep.fill("#game-search", "puzzle")
+        ep.wait_for_timeout(250)
+        vis_en = ep.eval_on_selector_all(".card[data-genre]:not(.card-soon)",
+                                         "els => els.filter(e => !e.hidden).map(e => e.dataset.slug)")
+        check("EN hub: search 'puzzle' finds the 5 puzzle cards",
+              len(vis_en) == 5 and all(x in ("neon-merge", "neon-breaker", "neon-stack", "neon-2048", "neon-pop") for x in vis_en), vis_en)
+        ep.fill("#game-search", "")
+        ep.click(".filter[data-filter='racing']")
+        ep.wait_for_timeout(150)
+        rc_race = ep.locator("#result-count").text_content() or ""
+        check("EN hub: filter + result line (Racing · 1 game · Popular)",
+              "Racing" in rc_race and "1 game" in rc_race, rc_race)
+        ep.click(".filter[data-filter='all']")
+        ep.click(".sort[data-sort='new']")
+        ep.wait_for_timeout(150)
+        rc_new = ep.locator("#result-count").text_content() or ""
+        check("EN hub: sort label switches to Newest", "Newest" in rc_new, rc_new)
+        en_real = [e for e in en_errs if not is_expected_console_noise(e)]
+        check("EN hub: no console/page errors", not en_real, en_real[:2])
+
+        # 5c. KO auto (ko-KR browser) and EN toggle on a phone-sized viewport
+        ko_ctx = browser.new_context(locale="ko-KR", viewport={"width": 390, "height": 844}, device_scale_factor=2)
+        install_popular_route(ko_ctx)
+        kp = ko_ctx.new_page()
+        kerrs = []
+        kp.on("pageerror", lambda e: kerrs.append(str(e)))
+        kp.on("console", lambda m: kerrs.append(m.text) if m.type == "error" else None)
+        kp.goto(url + "/", wait_until="domcontentloaded")
+        kp.wait_for_timeout(800)
+        check("KO auto: ko-KR browser shows Korean UI",
+              kp.evaluate("document.documentElement.getAttribute('data-jd-lang')") == "ko"
+              and kp.evaluate("document.documentElement.lang") == "ko"
+              and (kp.locator("h1").text_content() or "").strip().startswith("한 판에 1분"),
+              kp.locator("h1").text_content())
+        ov_ko = kp.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        check("KO hub mobile: no horizontal overflow", ov_ko <= 1, ov_ko)
+        kp.click(".lang-btn[data-lang-set='en']")
+        kp.wait_for_timeout(250)
+        ov_en = kp.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        hd_ov = kp.evaluate("document.querySelector('.header-inner').scrollWidth - document.querySelector('.header-inner').clientWidth")
+        check("EN hub mobile 390: no horizontal overflow + header fits", ov_en <= 1 and hd_ov <= 1, {"page": ov_en, "header": hd_ov})
+        kp.screenshot(path=os.path.join(SHOTS, "home-en-mobile.png"), full_page=True)
+        kp.goto(url + "/games/neon-merge/", wait_until="load")
+        kp.wait_for_timeout(500)
+        check("EN choice carries to game page (#jd-about English)",
+              kp.evaluate("document.documentElement.getAttribute('data-jd-lang')") == "en"
+              and "Neon Physics Merge Puzzle" in (kp.locator("#jd-about h1").text_content() or ""),
+              kp.locator("#jd-about h1").text_content())
+        kp.click(".jd-lang-btn[data-lang-set='ko']")
+        kp.wait_for_timeout(200)
+        check("game page KO toggle switches #jd-about back to Korean",
+              "네온 물리 머지 퍼즐" in (kp.locator("#jd-about h1").text_content() or "")
+              and kp.evaluate("localStorage.getItem('joydrop.lang')") == "ko", kp.locator("#jd-about h1").text_content())
+        ko_real = [e for e in kerrs if not is_expected_console_noise(e)]
+        check("KO/EN toggle mobile: no console/page errors", not ko_real, ko_real[:2])
+        ko_ctx.close()
+
+        # 5d. non-Korean browser (ja-JP) → auto EN
+        jctx = browser.new_context(locale="ja-JP", viewport={"width": 800, "height": 600})
+        install_popular_route(jctx)
+        jp = jctx.new_page()
+        jp.goto(url + "/", wait_until="domcontentloaded")
+        jp.wait_for_timeout(500)
+        check("auto-detect: non-Korean browser (ja-JP) → EN",
+              jp.evaluate("document.documentElement.getAttribute('data-jd-lang')") == "en")
+        jctx.close()
+
+        # 5e. all 17 game pages in EN mode — #jd-about + bar + footer + next-game + play
+        g2ctx = browser.new_context(locale="en-US", viewport={"width": 1280, "height": 900})
+        install_popular_route(g2ctx)
+        g2 = g2ctx.new_page()
+        g2errs = []
+        g2.on("pageerror", lambda e: g2errs.append(str(e)))
+        g2.on("console", lambda m: g2errs.append(m.text) if m.type == "error" else None)
+        for slug, api in GAMES.items():
+            g2errs.clear()
+            g2.goto(f"{url}/games/{slug}/", wait_until="load")
+            g2.wait_for_timeout(450)
+            gi = g2.evaluate("""() => {
+              const q = s => document.querySelector(s);
+              const h1 = q('#jd-about h1').textContent;
+              const lead = q('#jd-about .jd-lead').textContent;
+              const intro = q('#jd-about .jd-intro').textContent;
+              const heads = [...document.querySelectorAll('#jd-about h2')].map(e => e.textContent);
+              const ctrl = [...document.querySelectorAll('#jd-about .jd-controls li')].map(e => e.textContent);
+              const tips = [...document.querySelectorAll('#jd-about .jd-tips li')].map(e => e.textContent);
+              const fnav = [...document.querySelectorAll('.jd-footer a')].map(e => e.textContent);
+              const more = [...document.querySelectorAll('.jd-about-more a')].map(e => e.textContent);
+              const ng = document.querySelector('#screen-start [data-next-game]');
+              const chips = [...document.querySelectorAll('.jd-bar .jd-chip')].map(e => e.textContent);
+              const langOn = document.querySelector('.jd-lang-btn.is-on') ? document.querySelector('.jd-lang-btn.is-on').textContent : '';
+              return { h1, lead, intro, heads, ctrl, tips, fnav, more, chips, langOn,
+                       ngHead: ng ? ng.querySelector('.ng-head').textContent : '',
+                       ngTxt: ng ? ng.innerText : '',
+                       ngAria: ng ? ng.getAttribute('aria-label') : '',
+                       jdLang: document.documentElement.getAttribute('data-jd-lang') };
+            }""")
+            ok_en = (gi["jdLang"] == "en" and gi["langOn"] == "EN" and len(gi["h1"]) >= 8 and not has_hangul(gi["h1"])
+                     and not has_hangul(gi["lead"])
+                     and len(gi["intro"]) >= 350 and not has_hangul(gi["intro"])
+                     and gi["heads"] == ["About the game", "Controls", "Pro tips"]
+                     and all(not has_hangul(x) for x in gi["ctrl"]) and len(gi["ctrl"]) >= 2
+                     and all(not has_hangul(x) for x in gi["tips"]) and len(gi["tips"]) >= 3
+                     and gi["fnav"] == ["JoyDrop home", "About", "Privacy Policy", "Terms of Service"]
+                     and gi["more"] == ["← See all 17 free mini games on JoyDrop", "About JoyDrop"]
+                     and all(not has_hangul(x) for x in gi["chips"])
+                     and any("HOHO BUNGEOBBANG" in x for x in gi["chips"])
+                     and gi["ngHead"] != "" and not has_hangul(gi["ngHead"])
+                     and "~1 min" in gi["ngTxt"] and not has_hangul(gi["ngTxt"])
+                     and gi["ngAria"] == "Next game recommendations")
+            check(f"EN {slug}: #jd-about / bar / footer / next-game all English", ok_en,
+                  {k: gi[k] for k in ("heads", "fnav", "ngHead", "langOn")} if not ok_en else "")
+            g2.click("#btn-play")
+            g2.wait_for_timeout(450)
+            state_en = g2.evaluate(f"() => {{ const v = {api}; return v && typeof v === 'object' ? v : v; }}")
+            check(f"EN {slug}: PLAY starts the game",
+                  state_en in ("playing", "play", 1, True) or str(state_en) == "playing", state_en)
+            real_g2 = [e for e in g2errs if not is_expected_console_noise(e)]
+            check(f"EN {slug}: no console/page errors", not real_g2, real_g2[:2])
+
+        # 5f. score-card + ?target badge in EN mode (on neon-merge)
+        g2.goto(url + "/games/neon-merge/", wait_until="load")
+        g2.wait_for_timeout(500)
+        sc_en = g2.evaluate("""() => {
+          const SC = window.JoyScoreCard;
+          const fvM = SC.formatValue('neon-merge', 12340);
+          const fvH = SC.formatValue('hoho-bungeoppang', 98765);
+          const fvG = SC.formatValue('gate-rush', 7);
+          const fvS = SC.formatValue('neon-survivor', 143);
+          const c = SC.createCanvas({ slug: 'neon-merge', name: 'NEON MERGE', genre: 'Puzzle', diff: '★★★☆☆',
+            score: 12340, scoreText: fvM.text, unit: fvM.unit, unitPrefix: fvM.prefix, isRecord: true,
+            headline: 'Think you can beat this?' });
+          return { badge: SC.targetBadgeMessage('neon-merge', 12340),
+                   badgeGate: SC.targetBadgeMessage('gate-rush', 7),
+                   badgeHoho: SC.targetBadgeMessage('hoho-bungeoppang', 98765),
+                   fvH: fvH.display, fvG: fvG.display, fvS: fvS.label, fvMlabel: fvM.label,
+                   share: SC.shareText({ slug: 'neon-merge', name: 'NEON MERGE', score: 12340 }),
+                   png: c.toDataURL('image/png').split(',')[1], w: c.width, h: c.height,
+                   aria: c.getAttribute('aria-label'),
+                   btnCard: (document.querySelector('#screen-over [data-sc-action=card]') || {}).textContent,
+                   btnLink: (document.querySelector('#screen-over [data-sc-action=link]') || {}).textContent };
+        }""")
+        raw_en = np.frombuffer(base64.b64decode(sc_en["png"]), np.uint8)
+        img_en = cv2.imdecode(raw_en, cv2.IMREAD_COLOR)
+        val_en, _, _ = cv2.QRCodeDetector().detectAndDecode(img_en)
+        check("EN score-card: formats pts / ₩ / Stage / Survival time",
+              sc_en["fvH"] == "₩98,765" and sc_en["fvG"] == "Stage 7"
+              and sc_en["fvS"] == "Survival time" and sc_en["fvMlabel"] == "My best",
+              {k: sc_en[k] for k in ("fvH", "fvG", "fvS", "fvMlabel")})
+        check("EN score-card: target badge + share text in English",
+              sc_en["badge"] == "🔥 Friend's record: 12,340 pts — beat it!"
+              and sc_en["badgeGate"] == "🔥 Friend's record: Stage 7 — beat it!"
+              and sc_en["badgeHoho"] == "🔥 Friend's record: ₩98,765 — beat it!"
+              and sc_en["share"] == "[JoyDrop] NEON MERGE 12,340 pts — Think you can beat this? → https://playjoydrop.netlify.app/games/neon-merge/?target=12340",
+              sc_en["badge"])
+        check("EN score-card: canvas 1080×1350 + QR still decodes + English aria-label",
+              sc_en["w"] == 1080 and sc_en["h"] == 1350
+              and val_en == "https://playjoydrop.netlify.app/games/neon-merge/?target=12340"
+              and sc_en["aria"] == "NEON MERGE challenge card: 12,340 pts",
+              {"qr": val_en, "aria": sc_en["aria"]})
+        check("EN score-card: challenge buttons in English",
+              sc_en["btnCard"] == "🏆 Challenge card" and sc_en["btnLink"] == "🔗 Copy challenge link",
+              (sc_en["btnCard"], sc_en["btnLink"]))
+        with open(os.path.join(SHOTS, "scorecard-en-neon-merge.png"), "wb") as f:
+            f.write(base64.b64decode(sc_en["png"]))
+        # ?target= badge in EN + live switch to KO updates badge and buttons
+        g2.goto(url + "/games/neon-merge/?target=12340", wait_until="load")
+        g2.wait_for_timeout(600)
+        tb_en = g2.locator("#jd-target-badge .jd-tb-txt").text_content() if g2.locator("#jd-target-badge").count() else ""
+        check("EN ?target= badge", tb_en == "🔥 Friend's record: 12,340 pts — beat it!", tb_en)
+        g2.click(".jd-lang-btn[data-lang-set='ko']")
+        g2.wait_for_timeout(250)
+        tb_ko = g2.locator("#jd-target-badge .jd-tb-txt").text_content() if g2.locator("#jd-target-badge").count() else ""
+        sc_btn_ko = g2.locator("#screen-over [data-sc-action=card]").text_content()
+        check("toggle EN→KO updates ?target badge + score-card buttons live",
+              tb_ko == "🔥 친구 기록 12,340점 도전 중!" and sc_btn_ko == "🏆 기록 도전장 카드",
+              (tb_ko, sc_btn_ko))
+        g2.click(".jd-lang-btn[data-lang-set='en']")
+        g2.wait_for_timeout(200)
+        tb_en2 = g2.locator("#jd-target-badge .jd-tb-txt").text_content() if g2.locator("#jd-target-badge").count() else ""
+        check("toggle KO→EN updates ?target badge back to English",
+              tb_en2 == "🔥 Friend's record: 12,340 pts — beat it!", tb_en2)
+        g2ctx.close()
 
         browser.close()
     srv.shutdown()

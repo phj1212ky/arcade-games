@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-overdrive jd-has-content jd-overlay-page" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <span class="jd-chip is-current" aria-current="page">🏎️ NEON OVERDRIVE</span>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -217,16 +222,16 @@
       </div>
       <p class="keys-hint" data-i18n="keysHint">←→ / A·D 조향 · ↑ / W / Space 터보 · ↓ / S 브레이크 · P 일시정지 · M 소리 · Enter 시작</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </div>
   </section>
@@ -286,16 +291,16 @@
       <button id="btn-over-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
       <p class="keys-hint" data-i18n="retryHint">Enter 로 다시 도전 · 동전 한 닢 넣는 기분으로</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </div>
   </section>
@@ -303,44 +308,44 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON OVERDRIVE — 하이웨이 터보 레이서</h1>
-      <p class="jd-lead">체크포인트를 돌파하고 NEAR MISS로 배수와 터보를 폭발시키는 하이웨이 레이서</p>
+      <h1 id="jd-about-title" data-en="NEON OVERDRIVE — Highway Turbo Racer">NEON OVERDRIVE — 하이웨이 터보 레이서</h1>
+      <p class="jd-lead" data-en="A highway racer: clear checkpoints and blast multipliers and turbo with NEAR MISSes.">체크포인트를 돌파하고 NEAR MISS로 배수와 터보를 폭발시키는 하이웨이 레이서</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON OVERDRIVE는 1990년대 오락실 레이싱 감성을 담은 오리지널 사이버 하이웨이 아케이드입니다. 자동으로 가속되는 차를 좌우로 조향해 차량·트럭·바리케이드를 아슬아슬하게 추월하고, 제한 시간 안에 체크포인트를 지나 목표 지점까지 돌파하세요. 차 옆을 스치는 NEAR MISS가 발동하면 콤보와 점수 배수(최대 ×8)가 올라가고 터보 게이지가 충전됩니다. 가속은 자동이지만 커브에서는 원심력이 차를 바깥으로 밀어내므로, 미리 반대쪽으로 조향해 라인을 잡아야 합니다. 도로 밖으로 벗어나면 속도가 크게 떨어지니 차선 안을 유지하는 것이 기본입니다. 충돌하면 실드가 40씩 줄고 시간도 3초 깎이며, 실드가 0이 되거나 시간이 다하면 게임 오버입니다. 후반에는 커브가 심해지고 야간 네온 구간, 역주행·차선 변경 차량까지 등장합니다. 최고 점수와 최고 거리는 브라우저에 저장되며 PC와 모바일에서 바로 질주할 수 있습니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON OVERDRIVE is an original cyber highway arcade with 1990s arcade racing flavor. Steer an auto-accelerating car left and right to shave past cars, trucks and barricades, and pass checkpoints on your way to the goal before the timer runs out. A NEAR MISS — skimming the side of a car — raises your combo and score multiplier (up to ×8) and charges the turbo gauge. Acceleration is automatic, but curves push the car outward with centrifugal force, so steer to the inside in advance to hold your line. Drifting off the road kills your speed, so staying in your lane is the basics. A crash costs 40 shield and 3 seconds; when shield hits 0 or time runs out, it&#x27;s game over. Later sections get curvier, add night neon zones, and send wrong-way and lane-changing cars your way. Your best score and distance are saved in your browser, and you can race instantly on PC and mobile.">NEON OVERDRIVE는 1990년대 오락실 레이싱 감성을 담은 오리지널 사이버 하이웨이 아케이드입니다. 자동으로 가속되는 차를 좌우로 조향해 차량·트럭·바리케이드를 아슬아슬하게 추월하고, 제한 시간 안에 체크포인트를 지나 목표 지점까지 돌파하세요. 차 옆을 스치는 NEAR MISS가 발동하면 콤보와 점수 배수(최대 ×8)가 올라가고 터보 게이지가 충전됩니다. 가속은 자동이지만 커브에서는 원심력이 차를 바깥으로 밀어내므로, 미리 반대쪽으로 조향해 라인을 잡아야 합니다. 도로 밖으로 벗어나면 속도가 크게 떨어지니 차선 안을 유지하는 것이 기본입니다. 충돌하면 실드가 40씩 줄고 시간도 3초 깎이며, 실드가 0이 되거나 시간이 다하면 게임 오버입니다. 후반에는 커브가 심해지고 야간 네온 구간, 역주행·차선 변경 차량까지 등장합니다. 최고 점수와 최고 거리는 브라우저에 저장되며 PC와 모바일에서 바로 질주할 수 있습니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🕹 ←→ / A·D 조향 · ↑ / W / Space 터보 홀드 · ↓ / S 브레이크</li>
-            <li>P 일시정지 · M 소리 · Enter 시작</li>
-            <li>모바일: ◀▶ 조향 · ▲ 터보 · ▼ 브레이크 버튼</li>
+            <li data-en="🕹 ←→ / A·D steer · ↑ / W / Space hold turbo · ↓ / S brake">🕹 ←→ / A·D 조향 · ↑ / W / Space 터보 홀드 · ↓ / S 브레이크</li>
+            <li data-en="P pause · M sound · Enter start">P 일시정지 · M 소리 · Enter 시작</li>
+            <li data-en="Mobile: ◀▶ steer · ▲ turbo · ▼ brake buttons">모바일: ◀▶ 조향 · ▲ 터보 · ▼ 브레이크 버튼</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>차 옆을 일부러 스치며 지나가면 터보 게이지가 빠르게 찹니다</li>
-            <li>체크포인트 직전에는 속도를 줄이지 말고 터보로 시간을 벌어 두세요</li>
-            <li>역주행 차량은 시야에 들어오면 바로 반대 차선으로 빠지세요</li>
+            <li data-en="Deliberately skim past the side of cars to charge the turbo gauge fast">차 옆을 일부러 스치며 지나가면 터보 게이지가 빠르게 찹니다</li>
+            <li data-en="Don&#x27;t slow down right before a checkpoint — bank time with turbo">체크포인트 직전에는 속도를 줄이지 말고 터보로 시간을 벌어 두세요</li>
+            <li data-en="When a wrong-way car enters view, move to the opposite lane immediately">역주행 차량은 시야에 들어오면 바로 반대 차선으로 빠지세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

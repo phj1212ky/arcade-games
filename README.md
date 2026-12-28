@@ -25,7 +25,7 @@
   - 🏎️ **NEON OVERDRIVE** (레이싱 · 하이웨이 터보 레이서, 16:9) — `/games/neon-overdrive/`
 - **카테고리 집계**: 전체 17 · 퍼즐 5 · 슈팅 3 · 서바이벌 3 · 타이쿤 1 · 러너 1 · 레이싱 1 · 액션 3
 - **광고**: Google AdSense 게시자 `ca-pub-4272237842586103` — 모든 페이지 `<head>` 스니펫 + 루트 `ads.txt`
-- **버전**: 2026-12-28 (17종 최종 라인업 — 16호 `NEON BUBBLE TRAP` · 17호 `NEON OVERDRIVE` 편입 · 전 17종 게임 가이드 섹션+정책 푸터)
+- **버전**: 2026-12-28 (17종 최종 라인업 — 16호 `NEON BUBBLE TRAP` · 17호 `NEON OVERDRIVE` 편입 · 전 17종 게임 가이드 섹션+정책 푸터 · **KO/EN 글로벌 언어 전환**(허브·`#jd-about`·추천 바·도전장 카드·브라우저 언어 자동 감지 + KO/EN 토글) · 네이버 서치어드바이저 소유확인 메타)
 - **이전 버전**: 2026-12-28 (15종 라인업 + 기록 도전장 카드·도전 링크·?target= 친구 기록 배지 / 전역 클릭 인기순 L1 · 게임오버/로비 다음 게임 추천 바 · 하드코어 밸런스 · 디자인 리뉴얼)
 
 ---
@@ -45,7 +45,8 @@ arcade-site/
 ├─ netlify/functions/
 │   └─ popular.mjs         `/api/popular` (GET 스냅샷 / POST 클릭 집계, Netlify Blobs `joydrop-popular`)
 ├─ assets/
-│   ├─ hub.js              허브 필터·검색·정렬·개인 최고기록·전역 인기순 로딩 (10분 localStorage 캐시)
+│   ├─ lang.js             KO/EN 언어 전환 엔진 — `localStorage['joydrop.lang']` 저장 · 브라우저 언어 자동 감지(ko* → KO, 그 외 → EN) · `data-en`/`data-en-html`/`data-en-*` 속성 스왑 · `[data-lang-set]` 토글 버튼 · `window.JoyDropLang` API
+│   ├─ hub.js              허브 필터·검색·정렬·개인 최고기록·전역 인기순 로딩 (10분 localStorage 캐시) — KO/EN 문구 전환 포함
 │   ├─ popular.json        전역 인기순 정적 폴백 스냅샷 (17종, 0클릭 초기값)
 │   ├─ next-game.js        게임 로비/게임오버/클리어 화면의 "다음 도전 추천" 카드 2장 + 추천 클릭 계측 + 도전장 버튼 부착
 │   ├─ next-game.css       추천 배너 · 도전장 버튼 · ?target= 배지 스타일 (게임별 CSS와 독립)
@@ -78,9 +79,10 @@ arcade-site/
 │   ├─ refresh_bars.py     기존 게임의 상단 칩 17개 + 화면 내 "다른 게임" 링크(4종+홈) 갱신
 │   ├─ patch_engagement.py 전 게임에 next-game CSS/JS · count.js · score-card.js 부착 (멱등)
 │   ├─ patch_content.py    전 게임 하단에 게임 가이드 섹션(소개·조작법·고득점 팁) + 정책 푸터 주입 (멱등)
+│   ├─ patch_i18n.py       허브·17종 게임에 KO/EN 영문 속성(data-en) + `assets/lang.js` + KO/EN 토글 부착 (멱등)
 │   ├─ make_assets.py      카드·OG 이미지 재생성 (Pillow, work/side-hustle 원본 사용)
 │   ├─ make_popular_json.py 정적 폴백 assets/popular.json 생성
-│   └─ verify.py           Playwright 헤드리스 검증 **642/642 체크**
+│   └─ verify.py           Playwright 헤드리스 검증 **726/726 체크** (KO 642 + EN/KO 전환 84)
 └─ test/
     ├─ report.json         verify.py 결과
     └─ shots/              허브·게임 스크린샷 (데스크톱/모바일)
@@ -166,6 +168,15 @@ seed(slug)  = data-base / 20
 - 페이지 최하단 `<footer class="jd-footer">`에 `소개(../../about/)` · `개인정보처리방침(../../privacy/)` · `이용약관(../../terms/)` 링크를 넣습니다.
 - 검증: 17종 각각 `#jd-about` 존재 · `<h1>` · `<h2>` 3종 · 소개 글자수 350~500자 · 조작법/팁 목록 · 스테이지 아래 배치 · 푸터 정책 링크 · 모바일 390px에서 스크롤로 도달 가능(오버레이에 가려지지 않음).
 
+### KO/EN 글로벌 언어 전환 (`assets/lang.js` + `scripts/patch_i18n.py`)
+
+- **자동 감지**: `localStorage['joydrop.lang']`에 저장된 수동 선택(`ko`/`en`)이 없으면 `navigator.languages[0]`이 `ko`로 시작할 때만 한국어, 그 외(영어·일본어 등)는 자동으로 **EN**.
+- **수동 토글**: 허브 상단 헤더의 `KO / EN`, 17종 게임 상단 바 오른쪽의 `KO / EN` 버튼(`[data-lang-set]`). 선택은 `localStorage['joydrop.lang']`에 저장되어 허브↔게임 페이지를 오가도 유지됩니다.
+- **전환 범위**: 허브(타이틀·메타 description·히어로·특징 칩·카테고리 8탭·검색 placeholder·정렬·17종 카드의 부제/설명/조작·난이도·`바로 플레이`·최고기록 배지·Coming soon·이용 안내 4종·정책 푸터), 게임 페이지 `#jd-about`(h1·리드·게임 소개·조작법·고득점 팁·더 보기 링크)와 정책 푸터·상단 바 칩(`HOHO BUNGEOBBANG`), `assets/next-game.js` 추천 바, `assets/score-card.js` 도전장 카드 PNG 문구·버튼·`?target=` 배지·공유 문구(EN: `pts` / `₩` / `Stage` / `Survival time`).
+- **기본 마크업은 한국어**이고 영문은 `data-en` / `data-en-html` / `data-en-aria-label`·`title`·`placeholder`·`alt`·`content` 속성에 둡니다. `scripts/patch_i18n.py`는 멱등(이미 `assets/lang.js`가 있으면 건너뜀).
+- **게임 화면 내부 UI**는 각 게임의 기존 한국어/영어 토글(`#btn-lang`)과 저장 키를 그대로 쓰며, 이 작업에서는 건드리지 않았습니다.
+- 검증: EN 자동 감지(en-US·ja-JP) · KO 자동 감지(ko-KR) · 토글 + 새로고침 유지 · 허브 17종 카드 영문 · EN 개인 최고기록 · EN 검색/필터/정렬 · 17종 게임 `#jd-about`·상단 바·푸터·추천 바 영문 · EN 도전장 PNG+QR·`?target=` 배지·버튼 문구 · EN에서 PLAY 시작·콘솔 에러 0 · 모바일 390px 가로 넘침 0.
+
 ## 5. 게임 추가하는 법 (다음 게임)
 
 1. 새 게임 폴더를 `work/side-hustle/<새-게임>/`에서 `arcade-site/games/<slug>/`로 복사 (`index.html`, `style.css`, `js/`, `CREDITS.txt`).
@@ -191,7 +202,7 @@ python3 scripts/refresh_bars.py
 python3 scripts/patch_engagement.py
 python3 scripts/patch_content.py
 
-# Playwright 검증 (642/642 체크 → test/report.json, test/shots/*.png)
+# Playwright 검증 (726/726 체크 → test/report.json, test/shots/*.png)
 LD_LIBRARY_PATH=/workspace/tmp/aptx/root/usr/lib/x86_64-linux-gnu python3 scripts/verify.py
 ```
 
@@ -203,4 +214,5 @@ LD_LIBRARY_PATH=/workspace/tmp/aptx/root/usr/lib/x86_64-linux-gnu python3 script
   - Netlify 사이트 설정: **Build command 없음, Publish directory `.`**, Functions directory `netlify/functions`(기본 자동 감지), `package.json`으로 `@netlify/blobs` 자동 설치.
   - main 푸시 시 자동 배포. 배포 후 `/`, `/games/neon-trap/`, `/games/neon-overdrive/`, `/api/popular`, `/assets/popular.json`, `/assets/next-game.js`, `/assets/score-card.js`, `/assets/count.js` HTTP 200 확인.
 - AdSense: 게시자 계정에서 `playjoydrop.netlify.app` 사이트 검토 요청 상태(2026-12-28 기준 “준비 중”).
+- 네이버 서치어드바이저 소유확인: 루트 `index.html` `<head>`에 `<meta name="naver-site-verification" content="22638c3c2f3822eefd97bb551364bdcc16a71732" />` 포함.
 - Blobs store `joydrop-popular`는 첫 POST/GET 시 Functions 런타임이 자동 생성합니다. 별도 키·계정은 필요 없습니다.

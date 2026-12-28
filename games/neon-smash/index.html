@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-smash jd-has-content" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -146,16 +151,16 @@
         </div>
         <p class="keys-hint" data-i18n="keysHint">드래그/마우스 · WASD/방향키 · Space 대시 · P 일시정지 · M 소리</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -198,16 +203,16 @@
         <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
         <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -216,43 +221,43 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON SMASH — 하이퍼 네온 에어하키</h1>
-      <p class="jd-lead">파이어 스매시·커브 스핀·3목숨 무한 라운드 네온 에어하키</p>
+      <h1 id="jd-about-title" data-en="NEON SMASH — Hyper Neon Air Hockey">NEON SMASH — 하이퍼 네온 에어하키</h1>
+      <p class="jd-lead" data-en="Neon air hockey with FIRE SMASH, CURVE SPIN and 3 lives of endless rounds.">파이어 스매시·커브 스핀·3목숨 무한 라운드 네온 에어하키</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON SMASH는 패들을 앞으로 밀쳐 때리는 1인 대 AI 네온 에어하키입니다. 퍽에 빠르게 대시하며 강하게 밀치면 FIRE SMASH가 터져 상대 골대를 뚫고, 비스듬히 스쳐 치면 CURVE SPIN으로 휘어지는 공을 보낼 수 있습니다. 3목숨 무한 라운드로 진행되며 라운드마다 스피드 링, 범퍼, 더블 퍽 같은 필드 이벤트가 등장해 흐름이 바뀝니다. AI가 점점 빨라지므로 무작정 밀기보다 각도를 만들고, 퍽이 떠난 뒤 곧바로 수비 위치로 복귀하는 것이 중요합니다. 패들로 퍽을 밀치거나 스치는 방향과 속도에 따라 궤적이 달라지므로, 각도를 읽고 다음 샷을 준비하세요. 라운드마다 등장하는 필드 이벤트의 규칙을 빨리 파악하면 경기의 흐름을 가져오기 쉽습니다. 한 라운드가 1분 안팎으로 짧고, 최고 라운드와 점수는 브라우저에 저장됩니다. PC와 모바일에서 설치·회원가입 없이 바로 즐기세요.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON SMASH is one-player-vs-AI neon air hockey where you strike by pushing the paddle forward. Dash into the puck and push hard to fire a FIRE SMASH through the opponent&#x27;s goal, or brush it at an angle for a CURVE SPIN that bends in flight. You get 3 lives across endless rounds, and each round brings a field event such as speed rings, bumpers or double pucks to change the flow. The AI keeps getting faster, so instead of blindly pushing, create angles and return to a defensive position right after the puck leaves. The paddle&#x27;s push or brush direction and speed change the puck&#x27;s trajectory, so read the angle and set up your next shot. Catching on to each round&#x27;s field event quickly makes it easy to control the pace. A round lasts about a minute, and your best round and score are saved in your browser. Play instantly on PC and mobile with no install or sign-up.">NEON SMASH는 패들을 앞으로 밀쳐 때리는 1인 대 AI 네온 에어하키입니다. 퍽에 빠르게 대시하며 강하게 밀치면 FIRE SMASH가 터져 상대 골대를 뚫고, 비스듬히 스쳐 치면 CURVE SPIN으로 휘어지는 공을 보낼 수 있습니다. 3목숨 무한 라운드로 진행되며 라운드마다 스피드 링, 범퍼, 더블 퍽 같은 필드 이벤트가 등장해 흐름이 바뀝니다. AI가 점점 빨라지므로 무작정 밀기보다 각도를 만들고, 퍽이 떠난 뒤 곧바로 수비 위치로 복귀하는 것이 중요합니다. 패들로 퍽을 밀치거나 스치는 방향과 속도에 따라 궤적이 달라지므로, 각도를 읽고 다음 샷을 준비하세요. 라운드마다 등장하는 필드 이벤트의 규칙을 빨리 파악하면 경기의 흐름을 가져오기 쉽습니다. 한 라운드가 1분 안팎으로 짧고, 최고 라운드와 점수는 브라우저에 저장됩니다. PC와 모바일에서 설치·회원가입 없이 바로 즐기세요.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🖱 드래그 · WASD / 방향키로 패들 이동 · Space 대시</li>
-            <li>P 일시정지 · M 소리 · Enter 시작</li>
+            <li data-en="🖱 Drag or WASD / arrow keys to move the paddle · Space dash">🖱 드래그 · WASD / 방향키로 패들 이동 · Space 대시</li>
+            <li data-en="P pause · M sound · Enter start">P 일시정지 · M 소리 · Enter 시작</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>퍽을 치기 직전에 대시를 섞으면 FIRE SMASH로 강한 슛이 나갑니다</li>
-            <li>스피드 링이 열리면 퍽이 붙는 순간을 노려 대각선으로 쏘세요</li>
-            <li>공격한 뒤에는 곧바로 골대 앞으로 돌아가 각도를 좁히세요</li>
+            <li data-en="Mix a dash right before hitting the puck for a powerful FIRE SMASH shot">퍽을 치기 직전에 대시를 섞으면 FIRE SMASH로 강한 슛이 나갑니다</li>
+            <li data-en="When a speed ring opens, strike diagonally the moment the puck sticks to it">스피드 링이 열리면 퍽이 붙는 순간을 노려 대각선으로 쏘세요</li>
+            <li data-en="After attacking, return to the front of your goal right away and close the angle">공격한 뒤에는 곧바로 골대 앞으로 돌아가 각도를 좁히세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

@@ -38,12 +38,34 @@
   var FONT = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "맑은 고딕", sans-serif';
   var EMOJI_FONT = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
 
-  /* 게임별 기록 단위/라벨. 기본은 "점" */
+  /* 게임별 기록 단위/라벨 (KO / EN). 기본은 "점" / "pts" */
   var METRICS = {
-    'hoho-bungeoppang': { unit: '원', prefix: false, label: '판매액' },
-    'gate-rush':        { unit: '스테이지', prefix: true, label: '도달 스테이지' },
-    'neon-survivor':    { unit: '', prefix: false, label: '생존 시간', time: true }
+    'hoho-bungeoppang': {
+      ko: { unit: '원', prefix: false, sep: '', label: '판매액' },
+      en: { unit: '₩', prefix: true, sep: '', label: 'Sales' }
+    },
+    'gate-rush': {
+      ko: { unit: '스테이지', prefix: true, sep: ' ', label: '도달 스테이지' },
+      en: { unit: 'Stage', prefix: true, sep: ' ', label: 'Stage reached' }
+    },
+    'neon-survivor': {
+      ko: { unit: '', prefix: false, sep: '', label: '생존 시간', time: true },
+      en: { unit: '', prefix: false, sep: '', label: 'Survival time', time: true }
+    }
   };
+  var DEFAULT_METRIC = {
+    ko: { unit: '점', prefix: false, sep: '', label: '내 기록' },
+    en: { unit: 'pts', prefix: false, sep: ' ', label: 'My best' }
+  };
+
+  function pageLang() {
+    try {
+      if (typeof window !== 'undefined' && window.JoyDropLang && window.JoyDropLang.get) return window.JoyDropLang.get();
+    } catch (e) { /* ignore */ }
+    return 'ko';
+  }
+  function isEn() { return pageLang() === 'en'; }
+  function t(ko, en) { return isEn() ? en : ko; }
 
   /* ------------------------------------------------------------------ *
    *  작은 유틸
@@ -90,7 +112,8 @@
   }
 
   function metricFor(slug) {
-    return METRICS[slug] || { unit: '점', prefix: false, label: '내 기록' };
+    var m = METRICS[slug] || DEFAULT_METRIC;
+    return m[pageLang()] || m.ko;
   }
 
   function challengeUrl(slug, score) {
@@ -123,8 +146,9 @@
     var m = metricFor(slug);
     var num = Math.max(0, Math.round(Number(value) || 0));
     var text = m.time ? formatTime(num) : formatNumber(num);
-    var display = m.prefix ? (m.unit + ' ' + text) : (text + (m.unit || ''));
-    return { text: text, unit: m.unit || '', prefix: !!m.prefix, label: m.label, display: display };
+    var sep = m.sep !== undefined ? m.sep : '';
+    var display = m.prefix ? (m.unit + sep + text) : (text + (m.unit ? sep + m.unit : ''));
+    return { text: text, unit: m.unit || '', prefix: !!m.prefix, sep: sep, label: m.label, display: display };
   }
 
   function parseTargetFromSearch(search) {
@@ -518,6 +542,7 @@
     var unit = (data.unit !== undefined ? String(data.unit) : fmt.unit);
     var prefix = (data.unitPrefix !== undefined ? !!data.unitPrefix : fmt.prefix);
     var layout = (options.layout || data.layout) === 'square' ? 'square' : 'portrait';
+    var scoreDisplay = prefix ? (unit + (fmt.sep || '') + scoreText) : (scoreText + (unit ? (fmt.sep || '') + unit : ''));
     return {
       slug: slug,
       name: String(data.name || slug).trim(),
@@ -528,14 +553,15 @@
       scoreText: scoreText,
       unit: unit,
       prefix: prefix,
-      label: String(data.label || fmt.label || '내 기록').trim(),
+      display: scoreDisplay,
+      label: String(data.label || fmt.label || t('내 기록', 'My best')).trim(),
       isRecord: !!data.isRecord,
       date: String(data.date || todayLabel()).trim(),
       url: String(data.url || challengeUrl(slug, value)),
       siteUrl: SITE,
       displayUrl: SITE.replace(/^https?:\/\//i, ''),
       pathText: '/games/' + slug + '/?target=' + value,
-      headline: String(data.headline || '이 점수 깰 수 있어?').trim(),
+      headline: String(data.headline || t('이 점수 깰 수 있어?', 'Think you can beat this?')).trim(),
       brand: BRAND,
       layout: layout
     };
@@ -629,7 +655,7 @@
     ctx.fillText('ARCADE · 17 GAMES', 166, 128);
 
     /* right chip: 도전장 */
-    var chipText = '🏆 도전장';
+    var chipText = t('🏆 도전장', '🏆 CHALLENGE');
     setFont(ctx, 800, 24);
     var tw = ctx.measureText(chipText).width;
     var cw = tw + 52;
@@ -806,7 +832,7 @@
 
     setFont(ctx, 600, 26);
     ctx.fillStyle = '#8fa3c8';
-    ctx.fillText('QR 찍거나 링크로 바로 도전!  ·  Can you beat it?', 540, 888);
+    ctx.fillText(t('QR 찍거나 링크로 바로 도전!  ·  Can you beat it?', 'Scan the QR or tap the link to challenge!  ·  Can you beat it?'), 540, 888);
 
     /* ---- footer card: QR + URL ---- */
     var fx = 72, fy = 1000, fw = W - 144, fh = 250;
@@ -827,7 +853,7 @@
     ctx.textBaseline = 'top';
     setFont(ctx, 800, 22);
     ctx.fillStyle = '#5ff3ff';
-    ctx.fillText('바로 도전 · CHALLENGE LINK', tx, fy + 34);
+    ctx.fillText(t('바로 도전 · CHALLENGE LINK', 'CHALLENGE LINK'), tx, fy + 34);
 
     setFont(ctx, 900, 36);
     ctx.fillStyle = '#ffffff';
@@ -839,13 +865,13 @@
 
     setFont(ctx, 600, 20);
     ctx.fillStyle = '#8fa3c8';
-    ctx.fillText('JoyDrop 17종 무료 미니게임  ·  ' + d.date, tx, fy + 186);
+    ctx.fillText(t('JoyDrop 17종 무료 미니게임  ·  ', 'JoyDrop · 17 free mini games  ·  ') + d.date, tx, fy + 186);
 
     /* ---- bottom strip ---- */
     ctx.textAlign = 'center';
     setFont(ctx, 600, 20);
     ctx.fillStyle = '#7b8a9d';
-    ctx.fillText('JoyDrop — 1분 킬링타임 무료 미니게임  ·  ' + d.displayUrl, 540, 1292);
+    ctx.fillText(t('JoyDrop — 1분 킬링타임 무료 미니게임  ·  ', 'JoyDrop — Free 1-minute mini-game arcade  ·  ') + d.displayUrl, 540, 1292);
   }
 
   function createCanvas(data, options) {
@@ -871,7 +897,7 @@
       drawPortrait(ctx, d);
     }
     canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', d.name + ' 도전장 카드: ' + d.scoreText + (d.unit || ''));
+    canvas.setAttribute('aria-label', d.name + t(' 도전장 카드: ', ' challenge card: ') + d.display);
     canvas.setAttribute('data-score-card-canvas', d.slug);
     return canvas;
   }
@@ -984,7 +1010,7 @@
 
   function shareText(data) {
     var d = normalize(data, {});
-    return '[JoyDrop] ' + d.name + ' ' + d.scoreText + (d.unit || '') + ' 돌파! ' + d.headline + ' → ' + d.url;
+    return '[JoyDrop] ' + d.name + ' ' + d.display + t(' 돌파! ', ' — ') + d.headline + ' → ' + d.url;
   }
 
   /* ------------------------------------------------------------------ *
@@ -993,7 +1019,19 @@
 
   function targetBadgeMessage(slug, target) {
     var fv = formatValue(slug, target);
-    return '🔥 친구 기록 ' + fv.display + ' 도전 중!';
+    return t('🔥 친구 기록 ' + fv.display + ' 도전 중!', '🔥 Friend\'s record: ' + fv.display + ' — beat it!');
+  }
+
+  function refreshTargetBadge() {
+    if (typeof document === 'undefined') return;
+    var badge = document.getElementById('jd-target-badge');
+    if (!badge) return;
+    var target = parseInt(badge.getAttribute('data-target-badge'), 10);
+    if (!target) return;
+    var span = badge.querySelector('.jd-tb-txt');
+    if (span) span.textContent = targetBadgeMessage(slugFromPath(), target);
+    var close = badge.querySelector('.jd-tb-x');
+    if (close) close.setAttribute('aria-label', t('도전 배지 닫기', 'Dismiss challenge badge'));
   }
 
   function initTargetBadge() {
@@ -1017,7 +1055,7 @@
     var close = document.createElement('button');
     close.type = 'button';
     close.className = 'jd-tb-x';
-    close.setAttribute('aria-label', '도전 배지 닫기');
+    close.setAttribute('aria-label', t('도전 배지 닫기', 'Dismiss challenge badge'));
     close.textContent = '×';
     close.addEventListener('click', function () { badge.parentNode && badge.parentNode.removeChild(badge); });
     badge.appendChild(close);
@@ -1041,23 +1079,50 @@
     if (screenEl.querySelector('[data-score-card]')) return { existing: true };
     var inner = screenEl.querySelector('.screen-inner') || screenEl;
 
+    function labels() {
+      return {
+        card: t('🏆 기록 도전장 카드', '🏆 Challenge card'),
+        link: t('🔗 도전 링크 복사', '🔗 Copy challenge link'),
+        cardAria: t('기록 도전장 카드 PNG 저장', 'Save the challenge card PNG'),
+        linkAria: t('도전 링크 복사', 'Copy the challenge link')
+      };
+    }
+
     var bar = document.createElement('div');
     bar.className = 'score-challenge';
     bar.setAttribute('data-score-card', opts.slug);
+    var lb0 = labels();
     bar.innerHTML =
-      '<button type="button" class="sc-btn sc-btn-card" data-sc-action="card" aria-label="기록 도전장 카드 PNG 저장">🏆 기록 도전장 카드</button>' +
-      '<button type="button" class="sc-btn sc-btn-link" data-sc-action="link" aria-label="도전 링크 복사">🔗 도전 링크 복사</button>';
+      '<button type="button" class="sc-btn sc-btn-card" data-sc-action="card" aria-label="' + lb0.cardAria + '">' + lb0.card + '</button>' +
+      '<button type="button" class="sc-btn sc-btn-link" data-sc-action="link" aria-label="' + lb0.linkAria + '">' + lb0.link + '</button>';
 
     var ng = inner.querySelector('[data-next-game]');
     if (ng && ng.parentNode === inner) inner.insertBefore(bar, ng);
     else inner.appendChild(bar);
 
     var timers = [];
+    var cardBtn = bar.querySelector('[data-sc-action="card"]');
+    var linkBtn = bar.querySelector('[data-sc-action="link"]');
 
-    function flash(btn, text, orig) {
+    function refreshButtons() {
+      var l = labels();
+      if (cardBtn) {
+        cardBtn.setAttribute('aria-label', l.cardAria);
+        if (!cardBtn.disabled) cardBtn.textContent = l.card;
+      }
+      if (linkBtn) {
+        linkBtn.setAttribute('aria-label', l.linkAria);
+        if (!linkBtn.disabled) linkBtn.textContent = l.link;
+      }
+    }
+
+    function flash(btn, key, text) {
       btn.textContent = text;
-      var t = setTimeout(function () { btn.textContent = orig; btn.disabled = false; }, 1900);
-      timers.push(t);
+      var tm = setTimeout(function () {
+        btn.textContent = labels()[key];
+        btn.disabled = false;
+      }, 1900);
+      timers.push(tm);
     }
 
     function onClick(e) {
@@ -1067,32 +1132,33 @@
       var data;
       try { data = typeof opts.getData === 'function' ? opts.getData() : null; } catch (err) { data = null; }
       if (!data) return;
-      var orig = btn.getAttribute('data-sc-label') || btn.textContent;
-      btn.setAttribute('data-sc-label', orig);
 
       if (action === 'card') {
         btn.disabled = true;
-        btn.textContent = '카드 만드는 중…';
+        btn.textContent = t('카드 만드는 중…', 'Building card…');
         download(data).then(function () {
-          flash(btn, '카드 저장됨 ✓', orig);
+          flash(btn, 'card', t('카드 저장됨 ✓', 'Card saved ✓'));
         }, function () {
-          flash(btn, '저장 실패…', orig);
+          flash(btn, 'card', t('저장 실패…', 'Save failed…'));
         });
       } else if (action === 'link') {
         btn.disabled = true;
         copyLink(data.slug, data.score).then(function (res) {
-          flash(btn, res.ok ? '도전 링크 복사됨 ✓' : '복사 실패…', orig);
+          flash(btn, 'link', res.ok ? t('도전 링크 복사됨 ✓', 'Link copied ✓') : t('복사 실패…', 'Copy failed…'));
         }, function () {
-          flash(btn, '복사 실패…', orig);
+          flash(btn, 'link', t('복사 실패…', 'Copy failed…'));
         });
       }
     }
 
     bar.addEventListener('click', onClick);
+    var unsub = (typeof window !== 'undefined' && window.JoyDropLang && window.JoyDropLang.onChange)
+      ? window.JoyDropLang.onChange(refreshButtons) : function () {};
     return {
       bar: bar,
       destroy: function () {
         bar.removeEventListener('click', onClick);
+        if (typeof unsub === 'function') unsub();
         for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
         if (bar.parentNode) bar.parentNode.removeChild(bar);
       }
@@ -1102,6 +1168,9 @@
   /* defer 로딩 시 DOM 준비 완료 — 자동으로 ?target= 배지 표시 */
   if (typeof document !== 'undefined' && typeof window !== 'undefined') {
     try { initTargetBadge(); } catch (e) { /* ignore */ }
+    if (window.JoyDropLang && window.JoyDropLang.onChange) {
+      window.JoyDropLang.onChange(function () { try { refreshTargetBadge(); } catch (e) { /* ignore */ } });
+    }
   }
 
   return {

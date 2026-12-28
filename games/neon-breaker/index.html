@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-breaker jd-has-content" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -140,16 +145,16 @@
           <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">플레이 시작</button>
         </div>
         <p class="keys-hint" data-i18n="keysHint">←→/A·D 이동 · Space 발사 · P 일시정지 · M 소리</p>
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -206,16 +211,16 @@
         </div>
         <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
         <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -224,43 +229,43 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON BREAKER — 하이퍼 네온 벽돌깨기</h1>
-      <p class="jd-lead">파워업 캡슐 5종·TNT 연쇄 폭발·코어 보스 블록이 있는 벽돌깨기</p>
+      <h1 id="jd-about-title" data-en="NEON BREAKER — Hyper Neon Brick Breaker">NEON BREAKER — 하이퍼 네온 벽돌깨기</h1>
+      <p class="jd-lead" data-en="Brick breaker with 5 power-up capsules, chain TNT blasts and core boss blocks.">파워업 캡슐 5종·TNT 연쇄 폭발·코어 보스 블록이 있는 벽돌깨기</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON BREAKER는 드래그로 패들을 움직이고 탭해서 공을 발사하는 하드코어 벽돌깨기입니다. 멀티볼, 와이드, 레이저, 파이어볼, 슬로우까지 파워업 캡슐 5종을 활용해 내구도 2~4 블록과 이동 블록을 깨며 스테이지를 돌파합니다. TNT는 닿으면 연쇄 폭발해 주변 블록을 쓸어버리고, 스테이지 3과 6에는 코어 보스 블록이 등장합니다. 스테이지 1부터 내구도 2~3 블록과 TNT, 이동 장애물 행이 섞여 나오며, 클리어 보너스로 점수를 더 챙길 수 있습니다. 공을 놓치면 목숨이 줄고, 목숨은 2개뿐이라 패들 중앙으로 공을 받아 반사 각도를 조절하는 기본이 특히 중요합니다. 반사 각도와 캡슐 선택이 스테이지 공략의 핵심이며, 최고 점수는 브라우저에 저장됩니다. PC와 모바일에서 설치·회원가입 없이 바로 플레이할 수 있습니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON BREAKER is a hardcore brick breaker: drag to move the paddle and tap to launch the ball. Use five power-up capsules — multi-ball, wide, laser, fireball and slow — to smash 2~4 HP blocks and moving blocks as you clear each stage. TNT explodes in chains when touched and wipes out surrounding bricks, while stages 3 and 6 feature core boss blocks. Even Stage 1 mixes 2~3 HP blocks, TNT and moving obstacle rows, and clearing a stage adds a bonus to your score. Miss the ball and you lose a life — you only have two, so catching the ball with the center of the paddle and controlling the bounce angle really matters. Bounce angles and capsule choices are the key to stage strategy, and your best score is saved in your browser. Play instantly on PC and mobile with no install or sign-up.">NEON BREAKER는 드래그로 패들을 움직이고 탭해서 공을 발사하는 하드코어 벽돌깨기입니다. 멀티볼, 와이드, 레이저, 파이어볼, 슬로우까지 파워업 캡슐 5종을 활용해 내구도 2~4 블록과 이동 블록을 깨며 스테이지를 돌파합니다. TNT는 닿으면 연쇄 폭발해 주변 블록을 쓸어버리고, 스테이지 3과 6에는 코어 보스 블록이 등장합니다. 스테이지 1부터 내구도 2~3 블록과 TNT, 이동 장애물 행이 섞여 나오며, 클리어 보너스로 점수를 더 챙길 수 있습니다. 공을 놓치면 목숨이 줄고, 목숨은 2개뿐이라 패들 중앙으로 공을 받아 반사 각도를 조절하는 기본이 특히 중요합니다. 반사 각도와 캡슐 선택이 스테이지 공략의 핵심이며, 최고 점수는 브라우저에 저장됩니다. PC와 모바일에서 설치·회원가입 없이 바로 플레이할 수 있습니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🖱 드래그 · ←→ / A·D로 패들 이동 · Space 또는 탭으로 공 발사</li>
-            <li>P 일시정지 · M 소리 · Enter 시작</li>
+            <li data-en="🖱 Drag or ←→ / A·D to move the paddle · Space or tap to launch">🖱 드래그 · ←→ / A·D로 패들 이동 · Space 또는 탭으로 공 발사</li>
+            <li data-en="P pause · M sound · Enter start">P 일시정지 · M 소리 · Enter 시작</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>공을 패들 끝자락에 맞히면 각도를 크게 꺾어 블록 사이 틈을 노릴 수 있습니다</li>
-            <li>TNT가 많은 구간은 일부러 유도해 연쇄 폭발을 터뜨리세요</li>
-            <li>레이저와 멀티볼 캡슐을 먼저 먹으면 코어 보스 블록도 수월합니다</li>
+            <li data-en="Hit the ball with the edge of the paddle to sharpen the angle and aim for gaps between bricks">공을 패들 끝자락에 맞히면 각도를 크게 꺾어 블록 사이 틈을 노릴 수 있습니다</li>
+            <li data-en="In TNT-heavy zones, deliberately lure the ball to set off chain explosions">TNT가 많은 구간은 일부러 유도해 연쇄 폭발을 터뜨리세요</li>
+            <li data-en="Grab laser and multi-ball capsules early to make core boss blocks much easier">레이저와 멀티볼 캡슐을 먼저 먹으면 코어 보스 블록도 수월합니다</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-2048 jd-has-content" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -155,16 +160,16 @@
         </div>
         <p class="keys-hint" data-i18n="keysHint">←→↑↓/WASD 또는 스와이프 이동 · P 일시정지 · M 소리 · Enter 시작</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -203,16 +208,16 @@
         </div>
         <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
         <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -221,43 +226,43 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON BLOCK 2048 — 무한 네온 2048 타임어택</h1>
-      <p class="jd-lead">75초 타임어택·잠긴 블록·카운트다운 폭탄이 있는 하드코어 2048</p>
+      <h1 id="jd-about-title" data-en="NEON BLOCK 2048 — Endless Neon 2048 Time Attack">NEON BLOCK 2048 — 무한 네온 2048 타임어택</h1>
+      <p class="jd-lead" data-en="Hardcore 2048 with a 75-second time attack, locked blocks and countdown bombs.">75초 타임어택·잠긴 블록·카운트다운 폭탄이 있는 하드코어 2048</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON BLOCK 2048은 스와이프나 방향키로 숫자 블록을 합치고 콤보를 잇는 하드코어 2048 퍼즐입니다. 기본 모드는 75초 타임어택으로, 블록을 합칠수록 남은 시간이 늘어나지만 5~6턴마다 잠긴 장애물 블록과 카운트다운 폭탄 타일이 보드를 압박합니다. 폭탄은 옆에서 합쳐 해제하고 잠긴 블록은 옆에서 합쳐 부숴야 하며, 체인 콤보를 이으면 추가 점수와 시간이 붙습니다. 타임어택에서는 합칠 때마다 0.3초가 늘고 256·512·1024·2048을 만들면 큰 시간 보너스가 붙습니다. 클래식 모드는 시간 제한 없이 2048을 노리는 방식이라 취향에 따라 골라 즐길 수 있습니다. 큰 숫자를 한쪽 모서리에 모으는 기본기가 그대로 통하지만, 장애물 때문에 판단이 늦어지면 순식간에 보드가 막힙니다. 최고 점수와 기록은 브라우저에 저장되며 PC와 모바일에서 설치 없이 바로 플레이할 수 있습니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON BLOCK 2048 is a hardcore 2048 puzzle where you merge number blocks and chain combos by swiping or using the arrow keys. The default mode is a 75-second time attack: every merge adds time, but every 5~6 turns locked obstacle blocks and countdown bomb tiles pressure the board. Defuse bombs by merging them with a neighbor and smash locked blocks by merging next to them — chaining combos adds bonus points and time. In time attack each merge adds 0.3 seconds, and creating a 256, 512, 1024 or 2048 grants a big time bonus. Classic mode removes the timer if you&#x27;d rather chase 2048 at your own pace. The classic habit of keeping big numbers in one corner still works, but if obstacles slow your decisions the board jams in an instant. Your best score and records are saved in your browser, and you can play instantly on PC and mobile with no install.">NEON BLOCK 2048은 스와이프나 방향키로 숫자 블록을 합치고 콤보를 잇는 하드코어 2048 퍼즐입니다. 기본 모드는 75초 타임어택으로, 블록을 합칠수록 남은 시간이 늘어나지만 5~6턴마다 잠긴 장애물 블록과 카운트다운 폭탄 타일이 보드를 압박합니다. 폭탄은 옆에서 합쳐 해제하고 잠긴 블록은 옆에서 합쳐 부숴야 하며, 체인 콤보를 이으면 추가 점수와 시간이 붙습니다. 타임어택에서는 합칠 때마다 0.3초가 늘고 256·512·1024·2048을 만들면 큰 시간 보너스가 붙습니다. 클래식 모드는 시간 제한 없이 2048을 노리는 방식이라 취향에 따라 골라 즐길 수 있습니다. 큰 숫자를 한쪽 모서리에 모으는 기본기가 그대로 통하지만, 장애물 때문에 판단이 늦어지면 순식간에 보드가 막힙니다. 최고 점수와 기록은 브라우저에 저장되며 PC와 모바일에서 설치 없이 바로 플레이할 수 있습니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🖱 스와이프 · ←→↑↓ / WASD로 블록 이동 · P 일시정지 · M 소리 · Enter 시작</li>
-            <li>모바일에서는 화면을 밀어 방향을 정합니다</li>
+            <li data-en="🖱 Swipe or ←→↑↓ / WASD to move blocks · P pause · M sound · Enter start">🖱 스와이프 · ←→↑↓ / WASD로 블록 이동 · P 일시정지 · M 소리 · Enter 시작</li>
+            <li data-en="On mobile, push across the screen to set the direction">모바일에서는 화면을 밀어 방향을 정합니다</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>큰 블록은 한쪽 모서리에 고정하고 자주 쓰는 방향을 두 가지로 줄이세요</li>
-            <li>폭탄은 카운트가 1이 되기 전에 옆 블록과 합쳐 해제하세요</li>
-            <li>시간이 줄면 작은 블록이라도 빠르게 합쳐 남은 시간을 버세요</li>
+            <li data-en="Lock your biggest block in one corner and limit yourself to two main directions">큰 블록은 한쪽 모서리에 고정하고 자주 쓰는 방향을 두 가지로 줄이세요</li>
+            <li data-en="Defuse a bomb by merging it with a neighbor before its count hits 1">폭탄은 카운트가 1이 되기 전에 옆 블록과 합쳐 해제하세요</li>
+            <li data-en="When time runs low, merge even small blocks quickly to buy back seconds">시간이 줄면 작은 블록이라도 빠르게 합쳐 남은 시간을 버세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

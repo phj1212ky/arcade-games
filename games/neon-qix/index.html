@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-qix jd-has-content jd-overlay-page" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -204,16 +209,16 @@
       </div>
       <p class="keys-hint" data-i18n="keysHint">테두리 이동 ←/→/↑/↓·WASD · 안쪽 키로 선 긋기 · Shift/Space 고속 드로잉 · P 일시정지 · M 소리 · Enter 시작</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </div>
   </section>
@@ -269,16 +274,16 @@
       <button id="btn-over-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
       <p class="keys-hint" data-i18n="retryHint">Enter 로 다시 도전 · 동전 한 닢 넣는 기분으로</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </div>
   </section>
@@ -286,43 +291,43 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON QIX — 사이버 영역 쟁탈전</h1>
-      <p class="jd-lead">테두리에서 선을 그어 80%를 점령하는 오락실 땅따먹기 액션</p>
+      <h1 id="jd-about-title" data-en="NEON QIX — Cyber Territory Claim">NEON QIX — 사이버 영역 쟁탈전</h1>
+      <p class="jd-lead" data-en="An arcade land-grab action game: draw lines from the border and claim 80% of the field.">테두리에서 선을 그어 80%를 점령하는 오락실 땅따먹기 액션</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON QIX는 문방구 오락실 땅따먹기 감성을 오리지널 네온 액션으로 재해석한 영역 쟁탈 게임입니다. 테두리 안전지대에서 출발해 안쪽으로 선을 그으면 그려진 영역이 내 땅으로 채워지고, 80% 이상을 점령하면 스테이지가 클리어됩니다. 한 번에 크게 자를수록 MEGA CLAIM 배수가 ×2에서 ×5까지 올라가 고득점의 열쇠가 됩니다. 하지만 영역 안의 보스 코어가 뿜는 분열 탄막과 테두리를 타는 전기 스파크에 닿으면 목숨이 하나씩 줄어듭니다. 테두리 안전지대에서는 이동만으로 안전하지만, 안쪽으로 선을 긋는 순간이 가장 위험하고 가장 큰 점수를 얻는 순간입니다. 선을 긋다 탄에 맞으면 목숨이 줄고, 남은 목숨이 0이 되면 게임 오버입니다. 목숨 3개의 하드 액션이며, 최고 점수와 점령률은 브라우저에 저장됩니다. PC와 모바일에서 설치 없이 바로 도전할 수 있습니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON QIX reimagines classic arcade land-grab games as an original neon action territory battle. Start from the safe border zone and draw a line inward to fill the enclosed area with your color — claim 80% or more to clear the stage. The bigger the cut in one go, the higher your MEGA CLAIM multiplier climbs, from ×2 to ×5, and that&#x27;s the key to high scores. But touch the splitting shots from the boss core or the electric sparks that run along the border and you lose a life. On the border you&#x27;re safe just moving around; the instant you start drawing a line is both the most dangerous and the most rewarding moment. Get hit while drawing and you lose a life; at zero lives it&#x27;s game over. Hard action with 3 lives — your best score and claim rate are saved in your browser, and you can challenge it instantly on PC and mobile with no install.">NEON QIX는 문방구 오락실 땅따먹기 감성을 오리지널 네온 액션으로 재해석한 영역 쟁탈 게임입니다. 테두리 안전지대에서 출발해 안쪽으로 선을 그으면 그려진 영역이 내 땅으로 채워지고, 80% 이상을 점령하면 스테이지가 클리어됩니다. 한 번에 크게 자를수록 MEGA CLAIM 배수가 ×2에서 ×5까지 올라가 고득점의 열쇠가 됩니다. 하지만 영역 안의 보스 코어가 뿜는 분열 탄막과 테두리를 타는 전기 스파크에 닿으면 목숨이 하나씩 줄어듭니다. 테두리 안전지대에서는 이동만으로 안전하지만, 안쪽으로 선을 긋는 순간이 가장 위험하고 가장 큰 점수를 얻는 순간입니다. 선을 긋다 탄에 맞으면 목숨이 줄고, 남은 목숨이 0이 되면 게임 오버입니다. 목숨 3개의 하드 액션이며, 최고 점수와 점령률은 브라우저에 저장됩니다. PC와 모바일에서 설치 없이 바로 도전할 수 있습니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🕹 방향키·WASD 이동 · 안쪽 키로 선 긋기 · Shift / Space 고속 드로잉</li>
-            <li>P 일시정지 · M 소리 · Enter 시작</li>
+            <li data-en="🕹 Arrow keys / WASD move · move inward to draw · Shift / Space fast draw">🕹 방향키·WASD 이동 · 안쪽 키로 선 긋기 · Shift / Space 고속 드로잉</li>
+            <li data-en="P pause · M sound · Enter start">P 일시정지 · M 소리 · Enter 시작</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>작은 영역을 여러 번 채우기보다 탄막이 빈틈일 때 크게 한 번에 자르세요</li>
-            <li>테두리를 따라 빠르게 이동해 전기 스파크를 피하면서 각도를 재세요</li>
-            <li>코어 탄막이 흩어지는 순간을 노려 긴 선을 긋는 것이 안전합니다</li>
+            <li data-en="Rather than claiming tiny areas over and over, cut a big area in one go when bullets thin out">작은 영역을 여러 번 채우기보다 탄막이 빈틈일 때 크게 한 번에 자르세요</li>
+            <li data-en="Hug the border to dodge electric sparks while aiming your angle">테두리를 따라 빠르게 이동해 전기 스파크를 피하면서 각도를 재세요</li>
+            <li data-en="Go for a long line right as the core&#x27;s barrage scatters — that&#x27;s the safe window">코어 탄막이 흩어지는 순간을 노려 긴 선을 긋는 것이 안전합니다</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

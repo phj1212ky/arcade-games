@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-stack jd-has-content" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -144,16 +149,16 @@
         </div>
         <p class="keys-hint" data-i18n="keysHint">클릭 / 터치 / Space 쌓기 · P 일시정지 · M 소리</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -193,16 +198,16 @@
         </div>
         <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
         <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -211,43 +216,43 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON TOWER STACK — 네온 타워 쌓기</h1>
-      <p class="jd-lead">좌우로 흔들리는 네온 블록을 한 번의 탭으로 쌓는 타이밍 스택</p>
+      <h1 id="jd-about-title" data-en="NEON TOWER STACK — Neon Tower Stacking">NEON TOWER STACK — 네온 타워 쌓기</h1>
+      <p class="jd-lead" data-en="A timing stack game: stack swinging neon blocks with a single tap.">좌우로 흔들리는 네온 블록을 한 번의 탭으로 쌓는 타이밍 스택</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON TOWER STACK은 좌우로 흔들리는 네온 블록을 한 번의 탭으로 쌓아 올리는 타이밍 스택 게임입니다. 블록을 정확히 겹치면 PERFECT 판정과 콤보가 쌓이고, 5콤보를 달성하면 타워 폭이 넓어져 안정적으로 쌓을 수 있습니다. 층이 오를수록 블록의 속도가 빨라지고, 20층에서는 변속, 30층에서는 훼이크가 나와 타이밍을 흔듭니다. 완벽하게 겹치지 않아도 삐져나온 부분만 물리적으로 깎여 나가며, 남은 폭이 좁아질수록 판정도 매서워집니다. 한 번의 실수가 타워를 무너뜨리므로 리듬과 집중력이 중요합니다. 2.5D 네온 타워와 배경은 사이버네온 도시에서 궤도를 지나 딥 스페이스로 바뀌며, 층마다 속도가 달라집니다. 한 판이 1분 남짓이며 최고 층수와 점수는 브라우저에 저장됩니다. 설치 없이 PC와 모바일에서 바로 플레이할 수 있습니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON TOWER STACK is a timing stack game where you build a tower by stacking swinging neon blocks with a single tap. Land a block precisely for a PERFECT rating and combo; reach a 5-combo and your tower widens, making the stack more stable. Blocks speed up with height, with a speed shift at floor 20 and a fake-out at floor 30 to throw off your timing. Even if you don&#x27;t land perfectly, only the overhang is physically sliced off, and the narrower the remaining width, the harsher the judgment. One mistake topples the tower, so rhythm and focus matter. The 2.5D neon tower and backdrop move from a cyber-neon city through orbit to deep space, with a different speed on each floor. A round lasts just over a minute, and your best floor and score are saved in your browser. Play instantly on PC and mobile with no install.">NEON TOWER STACK은 좌우로 흔들리는 네온 블록을 한 번의 탭으로 쌓아 올리는 타이밍 스택 게임입니다. 블록을 정확히 겹치면 PERFECT 판정과 콤보가 쌓이고, 5콤보를 달성하면 타워 폭이 넓어져 안정적으로 쌓을 수 있습니다. 층이 오를수록 블록의 속도가 빨라지고, 20층에서는 변속, 30층에서는 훼이크가 나와 타이밍을 흔듭니다. 완벽하게 겹치지 않아도 삐져나온 부분만 물리적으로 깎여 나가며, 남은 폭이 좁아질수록 판정도 매서워집니다. 한 번의 실수가 타워를 무너뜨리므로 리듬과 집중력이 중요합니다. 2.5D 네온 타워와 배경은 사이버네온 도시에서 궤도를 지나 딥 스페이스로 바뀌며, 층마다 속도가 달라집니다. 한 판이 1분 남짓이며 최고 층수와 점수는 브라우저에 저장됩니다. 설치 없이 PC와 모바일에서 바로 플레이할 수 있습니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>👆 탭 · 클릭 · Space로 블록 쌓기 · P 일시정지 · M 소리</li>
-            <li>Enter 시작</li>
+            <li data-en="👆 Tap · click · Space to stack a block · P pause · M sound">👆 탭 · 클릭 · Space로 블록 쌓기 · P 일시정지 · M 소리</li>
+            <li data-en="Enter to start">Enter 시작</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>블록 가장자리보다 중앙을 맞추면 PERFECT로 폭을 거의 잃지 않습니다</li>
-            <li>5콤보마다 폭이 넓어지니 연속 PERFECT를 우선하세요</li>
-            <li>속도가 바뀌는 20층과 30층 직전에는 리듬을 살짝 늦추세요</li>
+            <li data-en="Align the center rather than the edge for a PERFECT that barely loses width">블록 가장자리보다 중앙을 맞추면 PERFECT로 폭을 거의 잃지 않습니다</li>
+            <li data-en="Width grows every 5-combo, so prioritize consecutive PERFECTs">5콤보마다 폭이 넓어지니 연속 PERFECT를 우선하세요</li>
+            <li data-en="Right before the speed shifts at floor 20 and floor 30, ease the rhythm slightly">속도가 바뀌는 20층과 30층 직전에는 리듬을 살짝 늦추세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

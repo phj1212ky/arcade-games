@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-slug jd-has-content jd-overlay-page" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -213,16 +218,16 @@
       </div>
       <p class="keys-hint" data-i18n="keysHint">이동 A/D·←/→ · 점프 K/X·Space · 사격 J/Z · 수류탄 L/C · 앉기 S/↓ · P 일시정지 · M 소리 · Enter 시작</p>
 
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </div>
   </section>
@@ -279,16 +284,16 @@
       <button id="btn-over-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
       <p class="keys-hint" data-i18n="retryHint">Enter 로 이어서 계속 · 동전 한 닢 넣는 기분으로</p>
 
-      <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+      <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </div>
   </section>
@@ -296,43 +301,43 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON SLUG — 사이버 런앤건</h1>
-      <p class="jd-lead">2단 점프·수류탄·무기 교체로 탱크와 헬기 보스를 뚫는 횡스크롤 런앤건</p>
+      <h1 id="jd-about-title" data-en="NEON SLUG — Cyber Run-and-Gun">NEON SLUG — 사이버 런앤건</h1>
+      <p class="jd-lead" data-en="A side-scrolling run-and-gun: double jump, grenades and weapon swaps against tank and helicopter bosses.">2단 점프·수류탄·무기 교체로 탱크와 헬기 보스를 뚫는 횡스크롤 런앤건</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON SLUG는 오락실 런앤건 감성을 담은 오리지널 사이버 횡스크롤 슈팅입니다. 좌우 이동과 2단 점프, 앉기 회피, 전방·상향·대각선 사격에 광역 수류탄까지 활용해 적을 뚫습니다. 무기 캡슐 상자를 쏘면 H 헤비 머신건, S 샷건, L 레이저가 튀어나와 밟는 즉시 교체되고, 탄이 떨어지면 기본 무기로 돌아갑니다. 2단 점프로 공중의 호버 발판에 올라가면 높은 곳에서도 적을 내려다보며 쏠 수 있습니다. 드럼통을 폭발시켜 한꺼번에 적을 쓸어버리세요. 보병과 돌격병, 방패병, 바주카병, 공중 드론이 끝없이 밀려오고 스테이지 끝에는 ARC-TANK와 VIPER-X 보스가 기다립니다. 목숨 3개의 오락실 난도로, 탄막을 읽고 한 발 한 발 피하는 것이 핵심입니다. 최고 점수는 브라우저에 저장되며 PC와 모바일에서 바로 플레이할 수 있습니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON SLUG is an original cyber side-scrolling shooter with arcade run-and-gun spirit. Move left and right, double jump, duck, fire forward, upward and diagonally, and use area grenades to break through enemies. Shoot weapon capsule crates to pop out an H heavy machine gun, S shotgun or L laser — pick it up to switch instantly, and when ammo runs out you drop back to the default weapon. Use the double jump to reach hovering platforms and rain fire from above. Blow up drums to wipe out groups of enemies at once. Infantry, rushers, shield troopers, bazooka troops and flying drones keep pouring in, and ARC-TANK and VIPER-X bosses wait at the end of each stage. It&#x27;s arcade-hard with 3 lives — the key is reading bullet patterns and dodging shot by shot. Your best score is saved in your browser, and you can play instantly on PC and mobile.">NEON SLUG는 오락실 런앤건 감성을 담은 오리지널 사이버 횡스크롤 슈팅입니다. 좌우 이동과 2단 점프, 앉기 회피, 전방·상향·대각선 사격에 광역 수류탄까지 활용해 적을 뚫습니다. 무기 캡슐 상자를 쏘면 H 헤비 머신건, S 샷건, L 레이저가 튀어나와 밟는 즉시 교체되고, 탄이 떨어지면 기본 무기로 돌아갑니다. 2단 점프로 공중의 호버 발판에 올라가면 높은 곳에서도 적을 내려다보며 쏠 수 있습니다. 드럼통을 폭발시켜 한꺼번에 적을 쓸어버리세요. 보병과 돌격병, 방패병, 바주카병, 공중 드론이 끝없이 밀려오고 스테이지 끝에는 ARC-TANK와 VIPER-X 보스가 기다립니다. 목숨 3개의 오락실 난도로, 탄막을 읽고 한 발 한 발 피하는 것이 핵심입니다. 최고 점수는 브라우저에 저장되며 PC와 모바일에서 바로 플레이할 수 있습니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🕹 이동 A/D·←→ · 점프 K/X·Space · 사격 J/Z · 수류탄 L/C · 앉기 S/↓</li>
-            <li>P 일시정지 · M 소리 · Enter 시작</li>
+            <li data-en="🕹 Move A/D·←→ · Jump K/X·Space · Fire J/Z · Grenade L/C · Duck S/↓">🕹 이동 A/D·←→ · 점프 K/X·Space · 사격 J/Z · 수류탄 L/C · 앉기 S/↓</li>
+            <li data-en="P pause · M sound · Enter start">P 일시정지 · M 소리 · Enter 시작</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>샷건은 근접전, 레이저는 보스전에서 강하니 상황에 맞게 교체하세요</li>
-            <li>드럼통 근처에 적이 몰리면 한 방으로 여럿을 정리할 수 있습니다</li>
-            <li>방패병은 위로 점프해 뒤로 돌거나 수류탄으로 처리하세요</li>
+            <li data-en="Shotgun shines up close and lasers shine in boss fights — swap to fit the moment">샷건은 근접전, 레이저는 보스전에서 강하니 상황에 맞게 교체하세요</li>
+            <li data-en="When enemies crowd near a drum, one blast can clear several at once">드럼통 근처에 적이 몰리면 한 방으로 여럿을 정리할 수 있습니다</li>
+            <li data-en="For shield troopers, jump over to flank them or take them out with a grenade">방패병은 위로 점프해 뒤로 돌거나 수류탄으로 처리하세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

@@ -31,18 +31,19 @@
   {"@context":"https://schema.org","@type":"VideoGame","name":"GATE RUSH: Squad Shooter","url":"https://playjoydrop.netlify.app/games/gate-rush/","description":"Hyper-casual gate shooter arcade game: drag to move, auto-fire, shoot gates to flip their numbers, grow your squad and defeat waves and bosses.","genre":["Arcade","Shooter"],"gamePlatform":["Web Browser"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en","ko"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JoyDrop","url":"https://playjoydrop.netlify.app/"}}
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-gate jd-has-content">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <span class="jd-chip is-current" aria-current="page">🔫 GATE RUSH</span>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -59,6 +60,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -153,13 +158,13 @@
       <nav class="site-links" aria-label="More games on JoyDrop">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-survivor/">NEON SURVIVOR</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </section>
 
@@ -190,13 +195,13 @@
       <nav class="site-links" aria-label="More games on JoyDrop">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-survivor/">NEON SURVIVOR</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </section>
 
@@ -218,13 +223,13 @@
       <nav class="site-links" aria-label="More games on JoyDrop">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-survivor/">NEON SURVIVOR</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </section>
 
@@ -242,44 +247,44 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">GATE RUSH — 게이트 슈터 아케이드</h1>
-      <p class="jd-lead">좌우로 움직이며 자동 사격, 숫자 게이트를 쏘고 통과해 분대를 불리는 슈터</p>
+      <h1 id="jd-about-title" data-en="GATE RUSH — Gate Shooter Arcade">GATE RUSH — 게이트 슈터 아케이드</h1>
+      <p class="jd-lead" data-en="Auto-fire from left to right: shoot number gates, pass through them and grow your squad.">좌우로 움직이며 자동 사격, 숫자 게이트를 쏘고 통과해 분대를 불리는 슈터</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">GATE RUSH는 좌우로 이동하며 자동 사격으로 적을 쓸어버리는 게이트 슈터 아케이드입니다. 전방에 나타나는 숫자 게이트를 쏘면 배율이 바뀌고, 통과하면 그 수만큼 분대가 불어납니다. 빨간 디버프 게이트는 피하고 초록 증폭 게이트를 골라야 분대가 커집니다. 스테이지가 오를수록 적의 수와 탄막이 두꺼워지고, 스테이지 끝에서는 보스가 기다립니다. 게이트를 관통하지 못해도 총알을 계속 맞히면 숫자가 조금씩 오르고, 음수 게이트는 양수로 뒤집어 통과할 수 있습니다. 분대는 최대 30명까지 불어나며, 분대원 전원이 각자 사격해 화력이 분대 수만큼 커집니다. 분대를 최대한 불려 화력을 모으고 보스의 약점을 집중 사격하는 것이 핵심입니다. 한 판이 1~2분 남짓으로 짧고, 최고 도달 스테이지는 브라우저에 저장됩니다. PC와 모바일 모두 설치 없이 바로 플레이할 수 있습니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="GATE RUSH is a gate shooter arcade where you slide left and right while auto-fire mows down enemies. Shoot the number gates that appear ahead to change their multiplier; pass through one and your squad grows by that number. Avoid red debuff gates and pick green boost gates to build a bigger squad. As stages climb, enemy counts and bullet patterns get thicker, and a boss waits at the end of each stage. Even if you can&#x27;t break a gate, every hit nudges its number up a little, and you can flip a negative gate to positive as you pass it. Your squad can grow up to 30 soldiers, and each one fires on its own, so firepower scales with squad size. Grow the squad as large as you can and focus fire on the boss&#x27;s weak point. A round lasts about one to two minutes, and your best stage is saved in your browser. Play instantly on PC and mobile with no install.">GATE RUSH는 좌우로 이동하며 자동 사격으로 적을 쓸어버리는 게이트 슈터 아케이드입니다. 전방에 나타나는 숫자 게이트를 쏘면 배율이 바뀌고, 통과하면 그 수만큼 분대가 불어납니다. 빨간 디버프 게이트는 피하고 초록 증폭 게이트를 골라야 분대가 커집니다. 스테이지가 오를수록 적의 수와 탄막이 두꺼워지고, 스테이지 끝에서는 보스가 기다립니다. 게이트를 관통하지 못해도 총알을 계속 맞히면 숫자가 조금씩 오르고, 음수 게이트는 양수로 뒤집어 통과할 수 있습니다. 분대는 최대 30명까지 불어나며, 분대원 전원이 각자 사격해 화력이 분대 수만큼 커집니다. 분대를 최대한 불려 화력을 모으고 보스의 약점을 집중 사격하는 것이 핵심입니다. 한 판이 1~2분 남짓으로 짧고, 최고 도달 스테이지는 브라우저에 저장됩니다. PC와 모바일 모두 설치 없이 바로 플레이할 수 있습니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🕹 드래그 · ←→ / A·D로 좌우 이동</li>
-            <li>자동 사격 · P 일시정지 · M 소리 · Enter 시작</li>
-            <li>모바일에서는 화면을 좌우로 드래그해 이동합니다</li>
+            <li data-en="🕹 Drag or ←→ / A·D to move left and right">🕹 드래그 · ←→ / A·D로 좌우 이동</li>
+            <li data-en="Auto-fire · P pause · M sound · Enter start">자동 사격 · P 일시정지 · M 소리 · Enter 시작</li>
+            <li data-en="On mobile, drag across the screen to move">모바일에서는 화면을 좌우로 드래그해 이동합니다</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>게이트 숫자를 크게 키우며 통과하면 분대가 눈덩이처럼 불어납니다</li>
-            <li>빨간 디버프 게이트는 쏘거나 피해서 피해 가세요</li>
-            <li>보스전에서는 탄막 사이를 크게 돌며 좌우로 흔들어 사격하세요</li>
+            <li data-en="Pass through a gate after raising its number and your squad snowballs">게이트 숫자를 크게 키우며 통과하면 분대가 눈덩이처럼 불어납니다</li>
+            <li data-en="Avoid or shoot red debuff gates to dodge the hit">빨간 디버프 게이트는 쏘거나 피해서 피해 가세요</li>
+            <li data-en="In boss fights, circle wide between bullets and weave side to side while firing">보스전에서는 탄막 사이를 크게 돌며 좌우로 흔들어 사격하세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

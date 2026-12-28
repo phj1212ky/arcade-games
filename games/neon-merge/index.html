@@ -31,18 +31,19 @@
   {"@context":"https://schema.org","@type":"VideoGame","name":"NEON MERGE","url":"https://playjoydrop.netlify.app/games/neon-merge/","description":"Fast neon physics merge puzzle: drop glowing orbs, fuse matching ones, chain combos and beat your best score.","genre":["Arcade","Puzzle"],"gamePlatform":["Web Browser"],"applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en","ko"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"JoyDrop","url":"https://playjoydrop.netlify.app/"}}
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-neon jd-has-content">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <span class="jd-chip is-current" aria-current="page">✦ NEON MERGE</span>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -59,6 +60,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -113,8 +118,8 @@
         <div class="best-line"><span data-i18n="best">BEST</span> <strong id="start-best">0</strong></div>
         <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">PLAY</button>
         <p class="keys-hint" data-i18n="keysHint">Enter / Space start · P pause · M mute</p>
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
@@ -122,7 +127,7 @@
           <span aria-hidden="true">·</span>
           <a href="../neon-survivor/">NEON SURVIVOR</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -151,8 +156,8 @@
           <span class="reward-ic" aria-hidden="true">🎬</span><span data-i18n="reviveBtn">Watch ad to continue</span>
         </button>
         <p class="keys-hint" data-i18n="retryHint">Enter / Space to retry</p>
-        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
@@ -160,7 +165,7 @@
           <span aria-hidden="true">·</span>
           <a href="../neon-survivor/">NEON SURVIVOR</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
       </div>
     </section>
@@ -173,44 +178,44 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON MERGE — 네온 물리 머지 퍼즐</h1>
-      <p class="jd-lead">빛나는 오브를 떨어뜨려 같은 것끼리 합치는 60초 네온 물리 퍼즐</p>
+      <h1 id="jd-about-title" data-en="NEON MERGE — Neon Physics Merge Puzzle">NEON MERGE — 네온 물리 머지 퍼즐</h1>
+      <p class="jd-lead" data-en="A 60-second neon physics puzzle: drop glowing orbs and fuse matching ones.">빛나는 오브를 떨어뜨려 같은 것끼리 합치는 60초 네온 물리 퍼즐</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON MERGE는 항아리 안에 빛나는 오브를 떨어뜨려 똑같은 오브끼리 합치며 점수를 쌓는 네온 물리 머지 퍼즐입니다. 오브는 자체 물리 엔진으로 굴러가고 부딪히며, 큰 오브가 될수록 무거워져 아래에 쌓입니다. 같은 오브가 맞닿으면 더 큰 단계로 합쳐지고, 한 번의 배치로 연쇄 합체가 터지면 콤보 보너스가 붙습니다. 시간이 지날수록 위험선이 내려오고 큰 오브가 흘러넘치면 게임 오버입니다. 작은 오브 두 개를 합치면 한 단계 큰 오브가 되고, 단계가 올라갈수록 점수가 크게 붙습니다. 오브를 떨어뜨리는 위치와 순서를 미리 그려 두면 연쇄 합체로 판을 한 번에 정리할 수 있습니다. 한 판이 1분 남짓이지만 합체 순서와 낙하지점을 계산하는 순간순간의 판단이 최고 점수를 가릅니다. 설치도 회원가입도 없이 PC와 모바일 브라우저에서 바로 플레이하고, 최고 점수는 내 브라우저에만 저장됩니다.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON MERGE is a neon physics merge puzzle where you drop glowing orbs into a jar and fuse matching ones to stack up points. The orbs roll and collide with their own physics engine; the bigger they get, the heavier they are and the lower they settle. When two matching orbs touch they merge into the next tier, and triggering a chain reaction with a single drop adds a combo bonus. Over time the danger line descends, and if the big orbs overflow it&#x27;s game over. Fuse two small orbs to make one bigger orb — the higher the tier, the bigger the score. Plan where and in what order you drop the orbs, and a chain merge can clear the board in one go. A round lasts just over a minute, but every split-second decision about merge order and drop position decides your high score. Play instantly in your PC or mobile browser with no install or sign-up — your best score is saved only in your browser.">NEON MERGE는 항아리 안에 빛나는 오브를 떨어뜨려 똑같은 오브끼리 합치며 점수를 쌓는 네온 물리 머지 퍼즐입니다. 오브는 자체 물리 엔진으로 굴러가고 부딪히며, 큰 오브가 될수록 무거워져 아래에 쌓입니다. 같은 오브가 맞닿으면 더 큰 단계로 합쳐지고, 한 번의 배치로 연쇄 합체가 터지면 콤보 보너스가 붙습니다. 시간이 지날수록 위험선이 내려오고 큰 오브가 흘러넘치면 게임 오버입니다. 작은 오브 두 개를 합치면 한 단계 큰 오브가 되고, 단계가 올라갈수록 점수가 크게 붙습니다. 오브를 떨어뜨리는 위치와 순서를 미리 그려 두면 연쇄 합체로 판을 한 번에 정리할 수 있습니다. 한 판이 1분 남짓이지만 합체 순서와 낙하지점을 계산하는 순간순간의 판단이 최고 점수를 가릅니다. 설치도 회원가입도 없이 PC와 모바일 브라우저에서 바로 플레이하고, 최고 점수는 내 브라우저에만 저장됩니다.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>🖱 드래그·탭으로 낙하 위치를 옮기고 ←→ / Space로 오브를 떨어뜨립니다</li>
-            <li>P 일시정지 · M 소리 끄기 · Enter 시작</li>
-            <li>모바일에서는 화면을 드래그한 뒤 손을 떼면 오브가 떨어집니다</li>
+            <li data-en="🖱 Drag or tap to move the drop position, and ←→ / Space to drop an orb">🖱 드래그·탭으로 낙하 위치를 옮기고 ←→ / Space로 오브를 떨어뜨립니다</li>
+            <li data-en="P pause · M mute · Enter start">P 일시정지 · M 소리 끄기 · Enter 시작</li>
+            <li data-en="On mobile, drag across the screen and release to drop">모바일에서는 화면을 드래그한 뒤 손을 떼면 오브가 떨어집니다</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>가장 큰 오브 옆 빈틈에 작은 오브를 떨어뜨려 연쇄 합체를 노리세요</li>
-            <li>같은 단계의 오브를 한쪽에 몰지 말고 양쪽에 균등하게 나눠 쌓으세요</li>
-            <li>위험선이 가까우면 욕심을 버리고 안전하게 큰 오브를 밀어내 정리하세요</li>
+            <li data-en="Drop small orbs into the gaps beside your biggest orb to set up chain merges">가장 큰 오브 옆 빈틈에 작은 오브를 떨어뜨려 연쇄 합체를 노리세요</li>
+            <li data-en="Don&#x27;t pile all orbs of the same tier on one side — balance them evenly on both sides">같은 단계의 오브를 한쪽에 몰지 말고 양쪽에 균등하게 나눠 쌓으세요</li>
+            <li data-en="When the danger line is close, play it safe and push big orbs out to clear space">위험선이 가까우면 욕심을 버리고 안전하게 큰 오브를 밀어내 정리하세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 

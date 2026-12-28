@@ -47,18 +47,19 @@
   }
   </script>
   <script src="../../badge-guard.js"></script>
+  <script src="../../assets/lang.js"></script>
 </head>
 <body class="game-runner jd-has-content jd-overlay-page" data-state="start">
   <div id="bg" aria-hidden="true"></div>
 
   <!-- JoyDrop arcade bar -->
-  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
-    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴" data-en-aria-label="JoyDrop arcade menu">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈" data-en-title="Go to JoyDrop home" data-en-aria-label="JoyDrop home">
       <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
     </a>
-    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
       <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
-      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/" data-en="🐟 HOHO BUNGEOBBANG">🐟 호호 붕어빵</a>
       <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
       <span class="jd-chip is-current" aria-current="page">🏃 NEON ROOFTOP RUN</span>
       <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
@@ -75,6 +76,10 @@
       <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
       <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
     </nav>
+    <div class="jd-lang" role="group" aria-label="Language / 언어">
+      <button type="button" class="jd-lang-btn" data-lang-set="ko" aria-pressed="true">KO</button>
+      <button type="button" class="jd-lang-btn" data-lang-set="en" aria-pressed="false">EN</button>
+    </div>
   </header>
 
   <main id="stage">
@@ -167,16 +172,16 @@
         <button id="btn-shop" class="btn btn-ghost" type="button"><span data-i18n="shop">업그레이드</span> <b class="coin-ic"></b><b id="start-coins">0</b></button>
       </div>
       <p class="keys-hint" data-i18n="keysHint">Space/↑ 점프 · ↓ 슬라이드 · P 일시정지 · M 소리 · Enter 시작</p>
-      <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+      <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-survivor/">NEON SURVIVOR</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </div>
   </section>
@@ -229,16 +234,16 @@
       </div>
       <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
       <p class="keys-hint" data-i18n="retryHint">Space / Enter로 다시 시작</p>
-      <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+      <nav class="jd-more" aria-label="다른 게임 바로 해보기" data-en-aria-label="Play another game">
           <a href="../neon-merge/">NEON MERGE</a>
           <span aria-hidden="true">·</span>
-          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <a href="../hoho-bungeoppang/" data-en="HOHO BUNGEOBBANG">호호 붕어빵</a>
           <span aria-hidden="true">·</span>
           <a href="../gate-rush/">GATE RUSH</a>
           <span aria-hidden="true">·</span>
           <a href="../neon-survivor/">NEON SURVIVOR</a>
           <span aria-hidden="true">·</span>
-          <a href="../../">아케이드 홈</a>
+          <a href="../../" data-en="Arcade home">아케이드 홈</a>
         </nav>
     </div>
   </section>
@@ -246,44 +251,44 @@
   <!-- jd-content:start · JoyDrop game guide + policy footer -->
   <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
     <div class="jd-about-inner">
-      <h1 id="jd-about-title">NEON ROOFTOP RUN — 네온 루프탑 질주 러너</h1>
-      <p class="jd-lead">한 손으로 점프·2단 점프·슬라이드, 네온 지붕 위를 질주하는 원버튼 러너</p>
+      <h1 id="jd-about-title" data-en="NEON ROOFTOP RUN — Neon Rooftop Sprint Runner">NEON ROOFTOP RUN — 네온 루프탑 질주 러너</h1>
+      <p class="jd-lead" data-en="A one-button runner: jump, double jump and slide across neon rooftops with one hand.">한 손으로 점프·2단 점프·슬라이드, 네온 지붕 위를 질주하는 원버튼 러너</p>
       <div class="jd-about-grid">
         <article class="jd-intro-card">
-          <h2>게임 소개</h2>
-          <p class="jd-intro">NEON ROOFTOP RUN은 네온 야경이 번지는 지붕 위를 내달리는 원버튼 러너입니다. 화면을 탭하거나 Space를 누르면 점프, 공중에서 한 번 더 누르면 2단 점프와 글라이드로 높이 오르고, 아래로 쓸어내리면 슬라이드해 레이저 장애물을 피합니다. 코인과 자석, 무적 부스터를 먹으며 피버 게이지를 채우면 빛의 속도로 질주하는 피버 구간이 열립니다. 이중 장애물과 거침없는 가속이 이어져 한 번의 실수가 곧 게임 오버로 이어집니다. 모은 코인은 자석, 무적 부스터, 피버 지속 시간 같은 업그레이드에 쓸 수 있어 한 판을 거듭할수록 더 멀리 달릴 수 있습니다. 지붕 간격과 배리어, 레이저 커튼의 패턴을 외우면 실수가 줄어듭니다. 한 판이 1분 남짓인 킬링타임 러너이며, 최고 점수와 업그레이드는 내 브라우저에 저장됩니다. 설치·회원가입 없이 PC와 모바일에서 바로 질주해 보세요.</p>
+          <h2 data-en="About the game">게임 소개</h2>
+          <p class="jd-intro" data-en="NEON ROOFTOP RUN is a one-button runner sprinting across rooftops washed in neon night light. Tap the screen or press Space to jump, press again in mid-air for a double jump and glide, and swipe down to slide under laser obstacles. Collect coins, magnets and invincibility boosters to fill the fever gauge and open a light-speed fever run. Double obstacles and relentless acceleration mean one mistake is game over. Collected coins buy upgrades like magnets, invincibility boosters and longer fever time, so you can run farther each round. Learn the patterns of rooftop gaps, barriers and laser curtains to cut mistakes. A round lasts just over a minute, and your best score and upgrades are saved in your browser. Race instantly on PC and mobile with no install or sign-up.">NEON ROOFTOP RUN은 네온 야경이 번지는 지붕 위를 내달리는 원버튼 러너입니다. 화면을 탭하거나 Space를 누르면 점프, 공중에서 한 번 더 누르면 2단 점프와 글라이드로 높이 오르고, 아래로 쓸어내리면 슬라이드해 레이저 장애물을 피합니다. 코인과 자석, 무적 부스터를 먹으며 피버 게이지를 채우면 빛의 속도로 질주하는 피버 구간이 열립니다. 이중 장애물과 거침없는 가속이 이어져 한 번의 실수가 곧 게임 오버로 이어집니다. 모은 코인은 자석, 무적 부스터, 피버 지속 시간 같은 업그레이드에 쓸 수 있어 한 판을 거듭할수록 더 멀리 달릴 수 있습니다. 지붕 간격과 배리어, 레이저 커튼의 패턴을 외우면 실수가 줄어듭니다. 한 판이 1분 남짓인 킬링타임 러너이며, 최고 점수와 업그레이드는 내 브라우저에 저장됩니다. 설치·회원가입 없이 PC와 모바일에서 바로 질주해 보세요.</p>
         </article>
         <article class="jd-controls">
-          <h2>조작법</h2>
+          <h2 data-en="Controls">조작법</h2>
           <ul>
-            <li>👆 탭 · Space / ↑ 점프 · 공중에서 한 번 더 누르면 2단 점프와 글라이드</li>
-            <li>↓ 또는 아래로 스와이프해서 슬라이드 · P 일시정지 · M 소리</li>
-            <li>Enter 시작</li>
+            <li data-en="👆 Tap · Space / ↑ to jump · press again in mid-air for double jump and glide">👆 탭 · Space / ↑ 점프 · 공중에서 한 번 더 누르면 2단 점프와 글라이드</li>
+            <li data-en="↓ or swipe down to slide · P pause · M sound">↓ 또는 아래로 스와이프해서 슬라이드 · P 일시정지 · M 소리</li>
+            <li data-en="Enter to start">Enter 시작</li>
           </ul>
         </article>
         <article class="jd-tips">
-          <h2>고득점 팁</h2>
+          <h2 data-en="Pro tips">고득점 팁</h2>
           <ul>
-            <li>점프 정점에서 한 번 더 눌러 2단 점프로 높은 장애물을 넘으세요</li>
-            <li>코인이 늘어선 줄을 따라가면 자석과 피버 게이지를 함께 얻습니다</li>
-            <li>장애물이 겹친 구간은 미리 슬라이드로 몸을 낮춰 통과하세요</li>
+            <li data-en="Press again at the top of your jump to clear tall obstacles with a double jump">점프 정점에서 한 번 더 눌러 2단 점프로 높은 장애물을 넘으세요</li>
+            <li data-en="Follow the lines of coins to collect magnets and fever charge together">코인이 늘어선 줄을 따라가면 자석과 피버 게이지를 함께 얻습니다</li>
+            <li data-en="When obstacles overlap, slide early to duck through">장애물이 겹친 구간은 미리 슬라이드로 몸을 낮춰 통과하세요</li>
           </ul>
         </article>
       </div>
-      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+      <p class="jd-about-more"><a href="../../#games" data-en="← See all 17 free mini games on JoyDrop">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/" data-en="About JoyDrop">JoyDrop 소개</a></p>
     </div>
   </section>
   <footer class="jd-footer">
-    <nav aria-label="JoyDrop 정책 및 안내 링크">
-      <a href="../../">JoyDrop 홈</a>
+    <nav aria-label="JoyDrop 정책 및 안내 링크" data-en-aria-label="JoyDrop policy and info links">
+      <a href="../../" data-en="JoyDrop home">JoyDrop 홈</a>
       <span aria-hidden="true">·</span>
-      <a href="../../about/">소개</a>
+      <a href="../../about/" data-en="About">소개</a>
       <span aria-hidden="true">·</span>
-      <a href="../../privacy/">개인정보처리방침</a>
+      <a href="../../privacy/" data-en="Privacy Policy">개인정보처리방침</a>
       <span aria-hidden="true">·</span>
-      <a href="../../terms/">이용약관</a>
+      <a href="../../terms/" data-en="Terms of Service">이용약관</a>
     </nav>
-    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+    <p data-en="© 2026 JoyDrop — Free mini-game arcade you can play right in your browser, no installs or sign-up">© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
   </footer>
   <!-- jd-content:end -->
 
