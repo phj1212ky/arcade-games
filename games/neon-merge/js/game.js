@@ -43,6 +43,10 @@
   const MAX_STEPS = 6;
   const DROP_COOLDOWN = 0.42;
   const DANGER_LIMIT = 2.0;      // seconds above the line before game over
+  const DANGER_Y_MIN = 212;      // late-game the danger line creeps down
+  const DANGER_LIMIT_MIN = 1.30;
+  const RAMP_DELAY = 12;         // first ~12s stay friendly
+  const RAMP_SPAN = 62;          // then difficulty climbs steeply over ~1 min
   const POP_T = 0.28;
   const MIN_H = 620, MAX_H = 860;
 
@@ -65,7 +69,21 @@
     { name: 'CORE',        r: 146, c1: '#fffbe3', c2: '#ffa600', glow: '#ffe45c' }
   ];
   const MAX_TIER = TIERS.length - 1;
-  const SPAWN_W = [34, 29, 20, 12, 5];                      // tier 0..4 weights
+  const SPAWN_W = [34, 29, 20, 12, 5];                      // tier 0..4 weights (early game)
+  const SPAWN_W_LATE = [17, 24, 25, 22, 12];                 // tier 0..4 weights (full ramp)
+
+  // ------------------------------------------------------------------ difficulty ramp
+  // 0 during the opening seconds, 1 once the run has fully heated up.
+  function rampT() { return clamp((G.runT - RAMP_DELAY) / RAMP_SPAN, 0, 1); }
+  function spawnWeights() {
+    const r = rampT();
+    const out = [];
+    for (let i = 0; i < SPAWN_W.length; i++) out.push(lerp(SPAWN_W[i], SPAWN_W_LATE[i], r));
+    return out;
+  }
+  function dropCooldown() { return lerp(DROP_COOLDOWN, 0.31, rampT()); }
+  function dangerY() { return lerp(DANGER_Y, DANGER_Y_MIN, rampT()); }
+  function dangerLimit() { return lerp(DANGER_LIMIT, DANGER_LIMIT_MIN, rampT()); }
   const MERGE_SCORE = [2, 6, 12, 20, 30, 42, 56, 72, 90, 110]; // tier t -> t+1
   const CORE_BONUS = 500;
 
@@ -158,7 +176,7 @@
     state: 'start',           // start | playing | paused | gameover
     score: 0, best: 0, bestAtStart: 0, newBestFlag: false,
     combo: 0, comboT: 0, dangerT: 0, dangerGrace: 0,
-    maxTier: 0, drops: 0, plays: 0,
+    maxTier: 0, drops: 0, plays: 0, runT: 0,
     heldTier: null, nextTier: 0, cooldown: 0,
     aimX: W / 2, touchId: null, touchAiming: false,
     shake: 0, flash: 0, visT: 0, simT: 0, overT: 0,
@@ -449,11 +467,12 @@
 
   // ------------------------------------------------------------------ balls
   function randomTier() {
+    const w = spawnWeights();
     let total = 0;
-    for (let i = 0; i < SPAWN_W.length; i++) total += SPAWN_W[i];
+    for (let i = 0; i < w.length; i++) total += w[i];
     let r = Math.random() * total;
-    for (let i = 0; i < SPAWN_W.length; i++) {
-      r -= SPAWN_W[i];
+    for (let i = 0; i < w.length; i++) {
+      r -= w[i];
       if (r < 0) return i;
     }
     return 0;
@@ -485,7 +504,7 @@
     G.score = 0;
     G.combo = 0; G.comboT = 0;
     G.dangerT = 0; G.dangerGrace = 0;
-    G.maxTier = 0; G.drops = 0;
+    G.maxTier = 0; G.drops = 0; G.runT = 0;
     G.shake = 0; G.flash = 0;
     G.overT = 0;
     G.bestAtStart = G.best;
@@ -547,12 +566,12 @@
     const t = TIERS[tier];
     const r = t.r;
     const x = clamp(G.aimX, WALL_L + r, WALL_R - r);
-    const b = makeBall(x, DROP_Y, tier, 0, 90);
+    const b = makeBall(x, DROP_Y, tier, 0, 90 + 70 * rampT());
     b.fromDrop = true;
     balls.push(b);
     rings.push({ x: x, y: DROP_Y + r * 0.35, r: r * 0.5, to: r * 1.15, life: 0.22, max: 0.22, color: t.c1, w: 2 });
     G.heldTier = null;
-    G.cooldown = DROP_COOLDOWN;
+    G.cooldown = dropCooldown();
     G.drops++;
     audio.drop(tier);
     return true;
@@ -630,21 +649,23 @@
   // ------------------------------------------------------------------ merging
   function spawnBurst(x, y, tier, combo) {
     const t = TIERS[tier];
-    const n = Math.min(28, 9 + tier * 2);
+    const n = Math.min(36, 11 + Math.round(tier * 2.4));
     for (let i = 0; i < n; i++) {
       const a = Math.random() * TAU;
-      const sp = (70 + Math.random() * 190) * (0.7 + tier * 0.09);
+      const sp = (80 + Math.random() * 220) * (0.7 + tier * 0.09) * (1 + Math.min(4, combo || 1) * 0.06);
       particles.push({
         x: x, y: y,
         vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30,
-        r: 1.3 + Math.random() * (2.2 + tier * 0.2),
-        life: 0.4 + Math.random() * 0.35, max: 0.75,
+        r: 1.3 + Math.random() * (2.4 + tier * 0.22),
+        life: 0.4 + Math.random() * 0.4, max: 0.8,
         color: Math.random() < 0.3 ? '#ffffff' : (Math.random() < 0.5 ? t.c1 : t.glow)
       });
     }
-    rings.push({ x: x, y: y, r: Math.max(8, t.r * 0.55), to: t.r * 2.0, life: 0.36, max: 0.36, color: t.c1, w: Math.max(2, t.r * 0.07) });
-    if (particles.length > 420) particles.splice(0, particles.length - 420);
-    if (rings.length > 40) rings.splice(0, rings.length - 40);
+    // neon shockwave: bright inner ring + slower, wider outer ring
+    rings.push({ x: x, y: y, r: Math.max(8, t.r * 0.55), to: t.r * 2.1, life: 0.36, max: 0.36, color: t.c1, w: Math.max(2, t.r * 0.075) });
+    rings.push({ x: x, y: y, r: Math.max(6, t.r * 0.35), to: t.r * 2.9, life: 0.52, max: 0.52, color: t.glow, w: Math.max(1.4, t.r * 0.045) });
+    if (particles.length > 520) particles.splice(0, particles.length - 520);
+    if (rings.length > 56) rings.splice(0, rings.length - 56);
   }
 
   function addFloatText(x, y, str, size, color, glow, weight, life) {
@@ -698,9 +719,13 @@
     const nt = TIERS[newTier];
     addFloatText(mx, my - nt.r * 0.3, '+' + formatNum(pts), Math.round(15 + newTier * 1.5), '#ffffff', nt.c1, 800, 0.85);
     if (G.combo >= 2) {
-      addFloatText(mx, my - nt.r * 0.3 - 24, L('combo') + ' ×' + (mult % 1 ? mult.toFixed(1) : mult), Math.min(26, 13 + G.combo * 2.5), '#ffe14d', '#ffb300', 900, 0.95);
+      // combo chain: extra golden shockwave + bigger floating multiplier
+      rings.push({ x: mx, y: my, r: nt.r * 0.4, to: nt.r * (2.3 + Math.min(6, G.combo) * 0.28), life: 0.5, max: 0.5, color: G.combo >= 4 ? '#fff3b0' : '#ffe14d', w: 3 + Math.min(5, G.combo) });
+      addFloatText(mx, my - nt.r * 0.3 - 24, L('combo') + ' ×' + (mult % 1 ? mult.toFixed(1) : mult), Math.min(28, 13 + G.combo * 2.5), '#ffe14d', '#ffb300', 900, 0.95);
+      if (G.combo >= 4) addFloatText(mx, my - nt.r * 0.3 - 52, 'CHAIN ×' + G.combo, 15, '#fff6c8', '#ffb300', 900, 0.75);
     }
-    G.shake = Math.min(13, G.shake + 1.5 + newTier * 1.1 + G.combo * 0.7);
+    G.shake = Math.min(16, G.shake + 1.6 + newTier * 1.2 + G.combo * 0.85);
+    if (newTier >= 7) G.flash = Math.max(G.flash, 0.10 + Math.min(0.18, newTier * 0.012));
     audio.merge(newTier, G.combo);
     if (newTier >= 6) vibrate(16);
   }
@@ -715,6 +740,7 @@
 
   function step(dt) {
     G.simT += dt;
+    G.runT += dt;
 
     // respawn the held orb after the drop cooldown
     if (G.cooldown > 0) {
@@ -748,16 +774,16 @@
       if (b.vy > MAX_V) b.vy = MAX_V;
       b.x += b.vx * dt;
       b.y += b.vy * dt;
-      if (b.x - b.r < WALL_L) { b.x = WALL_L + b.r; if (b.vx < 0) b.vx = -b.vx * 0.28; }
-      if (b.x + b.r > WALL_R) { b.x = WALL_R - b.r; if (b.vx > 0) b.vx = -b.vx * 0.28; }
+      if (b.x - b.r < WALL_L) { b.x = WALL_L + b.r; if (b.vx < 0) b.vx = -b.vx * 0.22; }
+      if (b.x + b.r > WALL_R) { b.x = WALL_R - b.r; if (b.vx > 0) b.vx = -b.vx * 0.22; }
       if (b.y + b.r > floorY) {
         b.y = floorY - b.r;
         if (b.vy > 0) {
           if (b.vy > 420) audio.land(b.vy / MAX_V);
-          b.vy = -b.vy * 0.16;
-          if (b.vy > -28) b.vy = 0;
+          b.vy = -b.vy * 0.11;
+          if (b.vy > -24) b.vy = 0;
         }
-        b.vx *= 0.985;
+        b.vx *= 0.975;
       }
       if (b.y - b.r < 16 && b.vy < 0) { b.y = 16 + b.r; b.vy = 0; }
     }
@@ -797,7 +823,7 @@
           const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
           const vn = rvx * nx + rvy * ny;
           if (vn < 0) {
-            const e = 0.06;
+            const e = 0.04;
             const jn = -(1 + e) * vn / invS;
             a.vx -= nx * jn * invA; a.vy -= ny * jn * invA;
             b.vx += nx * jn * invB; b.vy += ny * jn * invB;
@@ -826,11 +852,14 @@
       pendingAdd.length = 0;
     }
 
-    // danger line: slow orbs resting above the line start a 2-second countdown
+    // danger line: slow orbs resting above the line start a countdown that
+    // gets shorter as the run heats up (2.0s → 1.3s) and the line creeps lower.
+    const dLine = dangerY();
+    const dLimit = dangerLimit();
     let danger = false;
     for (let i = 0; i < balls.length; i++) {
       const b = balls[i];
-      if (b.age > 0.28 && (b.y - b.r) < DANGER_Y) {
+      if (b.age > 0.28 && (b.y - b.r) < dLine) {
         const speed = Math.abs(b.vx) + Math.abs(b.vy);
         if (speed < 130) { danger = true; break; }
       }
@@ -838,7 +867,7 @@
     if (danger) {
       G.dangerGrace = 0.25;
       G.dangerT += dt;
-      if (G.dangerT >= DANGER_LIMIT) { triggerGameOver(); return; }
+      if (G.dangerT >= dLimit) { triggerGameOver(); return; }
     } else if (G.dangerGrace > 0) {
       G.dangerGrace -= dt;
     } else if (G.dangerT > 0) {
@@ -921,7 +950,7 @@
     const xl = WALL_L - 3, xr = WALL_R + 3, top = JAR_TOP, bot = floorY + 4, rad = 22;
 
     // interior tint
-    const g = ctx.createLinearGradient(0, DANGER_Y - 10, 0, floorY);
+    const g = ctx.createLinearGradient(0, dangerY() - 10, 0, floorY);
     g.addColorStop(0, 'rgba(66,110,255,0.015)');
     g.addColorStop(0.6, 'rgba(80,120,255,0.05)');
     g.addColorStop(1, 'rgba(110,150,255,0.11)');
@@ -1118,38 +1147,40 @@
 
   function drawDanger() {
     if (G.state === 'start') return;
-    const p = clamp(G.dangerT / DANGER_LIMIT, 0, 1);
+    const dy = dangerY();
+    const p = clamp(G.dangerT / dangerLimit(), 0, 1);
     const pulse = 0.5 + 0.5 * Math.sin(G.visT * (3 + p * 11));
+    const hot = rampT();
 
     // red vignette creeping in from the top
     if (p > 0.01) {
-      const vg = ctx.createLinearGradient(0, 0, 0, DANGER_Y + 46);
+      const vg = ctx.createLinearGradient(0, 0, 0, dy + 46);
       vg.addColorStop(0, 'rgba(255,40,84,' + (0.2 * p + 0.05 * p * pulse).toFixed(3) + ')');
       vg.addColorStop(1, 'rgba(255,40,84,0)');
       ctx.fillStyle = vg;
-      ctx.fillRect(0, 0, W, DANGER_Y + 46);
+      ctx.fillRect(0, 0, W, dy + 46);
     }
 
     ctx.save();
-    ctx.strokeStyle = 'rgba(255,80,110,' + Math.min(1, 0.28 + p * 0.5 + (p > 0 ? pulse * 0.2 : 0)).toFixed(3) + ')';
-    ctx.lineWidth = 2;
+    ctx.strokeStyle = 'rgba(255,80,110,' + Math.min(1, 0.28 + hot * 0.18 + p * 0.5 + (p > 0 ? pulse * 0.2 : 0)).toFixed(3) + ')';
+    ctx.lineWidth = 2 + hot * 0.6;
     ctx.setLineDash([10, 8]);
     ctx.lineDashOffset = -G.visT * 18;
     ctx.beginPath();
-    ctx.moveTo(WALL_L + 2, DANGER_Y);
-    ctx.lineTo(WALL_R - 2, DANGER_Y);
+    ctx.moveTo(WALL_L + 2, dy);
+    ctx.lineTo(WALL_R - 2, dy);
     ctx.stroke();
     ctx.setLineDash([]);
 
     ctx.font = font(700, 10);
     ctx.textAlign = 'right';
     ctx.textBaseline = 'bottom';
-    ctx.fillStyle = 'rgba(255,130,150,' + (0.44 + p * 0.5).toFixed(3) + ')';
-    ctx.fillText(L('danger'), WALL_R - 4, DANGER_Y - 6);
+    ctx.fillStyle = 'rgba(255,130,150,' + (0.44 + p * 0.5 + hot * 0.15).toFixed(3) + ')';
+    ctx.fillText(L('danger'), WALL_R - 4, dy - 6);
 
     // countdown meter when the line is breached
     if (G.dangerT > 0) {
-      const mw = 190, mx = (W - mw) / 2, my = DANGER_Y - 20;
+      const mw = 190, mx = (W - mw) / 2, my = dy - 20;
       ctx.fillStyle = 'rgba(255,255,255,0.14)';
       ctx.fillRect(mx, my, mw, 5);
       ctx.fillStyle = p > 0.65 ? '#ff3b5c' : '#ff9a3d';
@@ -1453,6 +1484,11 @@
     get heldTier() { return G.heldTier; },
     get nextTier() { return G.nextTier; },
     get dangerT() { return G.dangerT; },
+    get runT() { return G.runT; },
+    get ramp() { return rampT(); },
+    get dangerY() { return dangerY(); },
+    get dangerLimit() { return dangerLimit(); },
+    get dropCooldown() { return dropCooldown(); },
     get cooldown() { return G.cooldown; },
     get aim() { return G.aimX; },
     get floorY() { return floorY; },

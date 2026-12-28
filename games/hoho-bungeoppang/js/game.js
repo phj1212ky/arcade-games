@@ -259,22 +259,27 @@
   }
 
   // ------------------------------------------------------------------ difficulty curve
+  // Day 1-2 are the friendly onboarding; from DAY 2 onward the curve turns steep:
+  // faster baking, a narrower golden window, shorter patience and more orders at once.
   function goldenZone() {
-    const w = Math.max(0.20, 0.30 - 0.007 * Math.max(0, G.day - 1));
+    const w = Math.max(0.10, 0.30 - 0.021 * Math.max(0, G.day - 1));
     const g1 = 0.90;
     return { g0: g1 - w, g1: g1 };
   }
   function bakeTime() {
-    const base = Math.max(1.85, 3.55 - 0.14 * Math.max(0, G.day - 1));
-    return base * (G.feverOn ? 0.86 : 1);
+    const d = G.day;
+    const base = d <= 2 ? 3.55 - 0.10 * (d - 1) : Math.max(1.22, 3.35 - 0.27 * (d - 2));
+    return base * (G.feverOn ? 0.84 : 1);
   }
-  function patienceBase() { return Math.max(6.5, 21 - (G.day - 1) * 1.15); }
+  function patienceBase() { return Math.max(4.5, 21 - (G.day - 1) * 1.65); }
+  function patienceDrain() { return 1 + 0.09 * Math.max(0, G.day - 2); }
   function arrivalInterval() {
-    return Math.max(1.4, 5.2 - (G.day - 1) * 0.34) * (0.88 + Math.random() * 0.24);
+    return Math.max(1.05, 5.2 - (G.day - 1) * 0.42) * (0.86 + Math.random() * 0.28);
   }
-  function activeSlots() { return G.day >= 3 ? 3 : 2; }
+  function activeSlots() { return G.day >= 5 ? 4 : (G.day >= 2 ? 3 : 2); }
   function slotX(slot, slots) {
-    if (slots >= 3) return [92, 240, 388][slot] || 388;
+    if (slots >= 4) return [62, 180, 300, 418][slot] || 418;
+    if (slots === 3) return [92, 240, 388][slot] || 388;
     return slot === 0 ? 142 : 338;
   }
   function money(n) { return G.lang === 'ko' ? formatNum(n) + '원' : '₩' + formatNum(n); }
@@ -294,9 +299,9 @@
     const r = Math.random();
     let n;
     if (d < 2) n = r < 0.45 ? 1 : 2;
-    else if (d < 4) n = r < 0.2 ? 1 : r < 0.65 ? 2 : 3;
-    else if (d < 10) n = r < 0.1 ? 1 : r < 0.4 ? 2 : r < 0.8 ? 3 : 4;
-    else n = r < 0.08 ? 1 : r < 0.32 ? 2 : r < 0.66 ? 3 : r < 0.92 ? 4 : 5;
+    else if (d < 3) n = r < 0.25 ? 1 : r < 0.7 ? 2 : 3;
+    else if (d < 7) n = r < 0.1 ? 1 : r < 0.4 ? 2 : r < 0.78 ? 3 : 4;
+    else n = r < 0.06 ? 1 : r < 0.28 ? 2 : r < 0.62 ? 3 : r < 0.9 ? 4 : 5;
     let a = 0, b = 0;
     if (n === 1) { if (Math.random() < 0.5) a = 1; else b = 1; }
     else if (n === 2) {
@@ -342,7 +347,7 @@
     if (typeOverride == null && ti === lastType) ti = (ti + 1 + Math.floor(Math.random() * (CTYPES.length - 1))) % CTYPES.length;
     lastType = ti;
 
-    const pat = patienceOverride != null ? patienceOverride : patienceBase() + n * 1.5;
+    const pat = patienceOverride != null ? patienceOverride : patienceBase() + n * 1.25;
     const tx = slotX(slot, slots);
     const c = {
       id: nextCustId++, type: ti, slot: slot, order: order, n: n,
@@ -480,8 +485,14 @@
     const target = trayTarget(fill);
     flies.push({ x0: c.x, y0: c.y, x1: target.x, y1: target.y, t: 0, dur: 0.42, fill: fill });
     rings.push({ x: c.x, y: c.y, t: 0, dur: 0.42, r0: 18, r1: 62, color: FILL_COLORS[fill].glow });
+    rings.push({ x: c.x, y: c.y, t: 0, dur: 0.56, r0: 12, r1: 88 + Math.min(36, G.combo * 4), color: '#fff3c4' });
     addFloater(c.x, c.y - 14, '+' + pts, '#ffe08a', 20, 0.85);
-    spawnStars(c.x, c.y, 7, FILL_COLORS[fill].light);
+    if (G.combo >= 3) addFloater(c.x, c.y - 40, 'COMBO ×' + G.combo, G.feverOn ? '#ffe14d' : '#fff3c4', 14, 0.75);
+    spawnStars(c.x, c.y, 7 + Math.min(6, G.combo), FILL_COLORS[fill].light);
+    // crispy sparks flying off the griddle + a whisper of steam
+    spawnCrispSparks(c.x, c.y, 10 + Math.min(10, G.combo), FILL_COLORS[fill].glow);
+    spawnSmoke(c.x, c.y + 8, G.combo >= 4 ? 3 : 2, '#ffe7bf');
+    G.shake = Math.max(G.shake, 0.32 + Math.min(0.5, G.combo * 0.035));
     audio.flip(G.combo, G.feverOn);
 
     checkServe();
@@ -531,6 +542,20 @@
         life: 0.42, maxLife: 0.42, size: 5 + Math.random() * 5, color: color, rot: 0, vr: 0
       });
     }
+  }
+  function spawnCrispSparks(x, y, n, color) {
+    for (let k = 0; k < n; k++) {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.6;
+      const sp = 120 + Math.random() * 240;
+      const c = Math.random() < 0.35 ? '#fff3c4' : color;
+      particles.push({
+        kind: 'spark', x: x + (Math.random() - 0.5) * 30, y: y + (Math.random() - 0.5) * 20,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 340,
+        life: 0.26 + Math.random() * 0.2, maxLife: 0.46, size: 2 + Math.random() * 2.2,
+        color: c, rot: 0, vr: 0
+      });
+    }
+    if (particles.length > 260) particles.splice(0, particles.length - 260);
   }
   function spawnSmoke(x, y, n, color) {
     for (let k = 0; k < n; k++) {
@@ -654,7 +679,7 @@
       } else if (c.state === 'wait') {
         c.x += (c.tx - c.x) * Math.min(1, dt * 10);
         if (!overActive) {
-          c.patience -= dt;
+          c.patience -= dt * patienceDrain();
           if (c.patience <= 0) { c.patience = 0; angryLeave(c); }
         }
       } else if (c.state === 'happy' || c.state === 'angry') {
@@ -1663,6 +1688,17 @@
         ctx.fillStyle = rgba(p.color, Math.min(1, a * 2));
         ctx.fillRect(-p.size * 0.5, -p.size * 0.3, p.size, p.size * 0.6);
         ctx.restore();
+      } else if (p.kind === 'spark') {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.strokeStyle = rgba(p.color, a);
+        ctx.lineWidth = p.size * (0.5 + a * 0.5);
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x - p.vx * 0.028, p.y - p.vy * 0.028);
+        ctx.stroke();
+        ctx.restore();
       }
     }
     for (let i = 0; i < floaters.length; i++) {
@@ -1979,6 +2015,9 @@
     get activeCustomers() { return countActive(); },
     get bakeTime() { return bakeTime(); },
     get golden() { return goldenZone(); },
+    get patienceDrain() { return patienceDrain(); },
+    get activeSlots() { return activeSlots(); },
+    get patienceBase() { return patienceBase(); },
     start: uiStart,
     retry: uiRetry,
     pause: pauseGame,

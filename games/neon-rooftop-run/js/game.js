@@ -173,8 +173,8 @@
     if (type === 'tall') return { type: type, x: x, w: 40, top: GROUND - 82, bottom: GROUND, dead: false, scored: false };
     return { type: 'laser', x: x, w: 26, top: 246, bottom: 378, dead: false, scored: false };
   }
-  function difficulty() { return Math.min(1, G.meters / 2600); }
-  function baseSpeed() { return 340 + 330 * (1 - Math.exp(-G.meters / 1500)); }
+  function difficulty() { return clamp((G.meters - 220) / 2100, 0, 1); } // ramp starts after the opening stretch
+  function baseSpeed() { return 340 + 400 * (1 - Math.exp(-Math.max(0, G.meters - 220) / 1100)); }
 
   function resetWorld() {
     G.platforms = []; G.coins = []; G.obstacles = []; G.pickups = []; G.boosts = []; G.particles = []; G.floaters = []; G.trail = [];
@@ -188,7 +188,7 @@
     var r = rng();
     if (diff < 0.1) return r < 0.72 ? 'barrier' : 'laser';
     if (diff < 0.28) return r < 0.42 ? 'barrier' : (r < 0.68 ? 'tall' : 'laser');
-    return r < 0.34 ? 'barrier' : (r < 0.62 ? 'tall' : 'laser');
+    return r < 0.30 ? 'barrier' : (r < 0.58 ? 'tall' : 'laser');
   }
 
   function genNext() {
@@ -197,16 +197,16 @@
     var x0 = G.genX;
 
     // ---- gap (plain pit or a lift platform hovering over it)
-    var useLift = diff > 0.06 && rng() < 0.26;
+    var useLift = diff > 0.06 && rng() < (0.26 + 0.10 * diff);
     var gapW;
     if (useLift) {
       gapW = 172 + Math.round(rng() * 40);
       var lw = 116;
-      G.platforms.push({ x: x0 + (gapW - lw) / 2, w: lw, y0: 389, amp: 30, phase: rng() * 6.283, omega: 1.35 + diff * 0.75, kind: 'lift' });
+      G.platforms.push({ x: x0 + (gapW - lw) / 2, w: lw, y0: 389, amp: 30, phase: rng() * 6.283, omega: 1.35 + diff * 0.95, kind: 'lift' });
       G.coins.push(mkCoin(x0 + gapW / 2, 318));
     } else {
-      gapW = Math.round(lerp(112, 252, diff) + rng() * 30 - 8);
-      gapW = clamp(gapW, 104, 268);
+      gapW = Math.round(lerp(112, 252, diff) + (rng() - 0.4) * (24 + 70 * diff));
+      gapW = clamp(gapW, 104, 292);
       var n = 5, peak = 60 + Math.min(34, gapW * 0.12);
       for (var i = 0; i < n; i++) {
         var tt = (i + 0.5) / n;
@@ -252,10 +252,11 @@
     }
 
     // ---- obstacles
-    var spacing = Math.max(310, v * 0.98);
+    var spacing = Math.max(240, v * (0.98 - 0.20 * diff));
     var ox = cx + 130 + Math.round(rng() * 70);
     var count = 0;
-    while (ox < end - 30 && count < 3) {
+    var maxCount = diff > 0.55 ? 4 : 3;
+    while (ox < end - 30 && count < maxCount) {
       var type = pickObstacle(diff);
       var ob = mkObstacle(type, ox);
       G.obstacles.push(ob);
@@ -266,8 +267,24 @@
         G.coins.push(mkCoin(ox + ob.w / 2, GROUND - 136));
         G.coins.push(mkCoin(ox + ob.w / 2 + 54, GROUND - 106));
       }
-      ox += spacing * (0.95 + rng() * 0.35);
       count++;
+      // late game: double obstacles — a close follow-up 120~170px later
+      if (diff > 0.28 && count < maxCount && rng() < 0.22 + 0.28 * diff && ox + 180 < end - 30) {
+        var ox2 = ox + 118 + Math.round(rng() * 46);
+        var t2 = pickObstacle(diff);
+        if (t2 === type && type === 'laser') t2 = 'barrier';
+        var ob2 = mkObstacle(t2, ox2);
+        G.obstacles.push(ob2);
+        if (t2 === 'laser') {
+          for (var q2 = 0; q2 < 3; q2++) G.coins.push(mkCoin(ox2 - 6 + q2 * 24, GROUND - 18));
+        } else {
+          G.coins.push(mkCoin(ox2 + ob2.w / 2, GROUND - 136));
+        }
+        count++;
+        ox = ox2 + spacing * (0.85 + rng() * 0.3);
+      } else {
+        ox += spacing * (0.95 + rng() * 0.35);
+      }
     }
     if (count === 0 && end - cx > 200) {
       for (var m = 0; m < 6; m++) G.coins.push(mkCoin(cx + 30 + m * 38, GROUND - 34));
@@ -315,9 +332,11 @@
   }
   function fxLand(impact) {
     var p = G.player, wx = G.scrollX + PLAYER_X;
-    var n = Math.min(10, 4 + Math.floor(impact / 180));
-    for (var i = 0; i < n; i++) spark(wx + (rng() - 0.5) * 24, p.py - 2, (rng() - 0.5) * 220, -40 - rng() * 110, 0.3, 'rgba(95,243,255,0.75)', 2.6, 420);
-    ring(wx, p.py - 2, 'rgba(95,243,255,0.8)', 12);
+    var n = Math.min(14, 5 + Math.floor(impact / 160));
+    for (var i = 0; i < n; i++) spark(wx + (rng() - 0.5) * 26, p.py - 2, (rng() - 0.5) * 240, -40 - rng() * 120, 0.32, 'rgba(95,243,255,0.8)', 2.8, 420);
+    ring(wx, p.py - 2, 'rgba(95,243,255,0.85)', 14);
+    ring(wx, p.py - 2, 'rgba(255,95,224,0.55)', 22);
+    G.shake = Math.max(G.shake, Math.min(0.22, impact / 5200));
   }
   function fxCoin(x, y, lucky) {
     for (var i = 0; i < (lucky ? 10 : 6); i++) {
@@ -336,11 +355,12 @@
   }
   function fxSmash(ob, wx) {
     var cx = ob.x + ob.w / 2, cy = ob.type === 'laser' ? 320 : (ob.top + ob.bottom) / 2;
-    for (var i = 0; i < 16; i++) {
-      var a = rng() * 6.283, sp = 90 + rng() * 260;
-      spark(cx, cy, Math.cos(a) * sp, Math.sin(a) * sp - 60, 0.45, i % 2 ? '#ffcc4d' : '#ff5fe0', 3, 380);
+    for (var i = 0; i < 24; i++) {
+      var a = rng() * 6.283, sp = 90 + rng() * 300;
+      spark(cx, cy, Math.cos(a) * sp, Math.sin(a) * sp - 60, 0.5, i % 2 ? '#ffcc4d' : '#ff5fe0', 3.2, 380);
     }
-    ring(cx, cy, 'rgba(255,204,77,0.9)', 16);
+    ring(cx, cy, 'rgba(255,204,77,0.95)', 18);
+    ring(cx, cy, 'rgba(255,95,224,0.75)', 28);
     floater(cx, cy - 24, '+25', '#ffcc4d');
   }
 
@@ -349,21 +369,23 @@
     var p = G.player;
     var y = p.py - (p.sliding && p.grounded ? 14 : 36);
     G.trail.unshift({ x: PLAYER_X - 9, y: y });
-    if (G.trail.length > 14) G.trail.pop();
+    if (G.trail.length > 20) G.trail.pop();
   }
 
   function startFever() {
     G.feverTimer = feverDur();
     G.fever = FEVER_MAX;
     G.banner = { key: 'bannerFever', t: 0, dur: 1.5, hue: true };
-    G.shake = Math.max(G.shake, 0.35);
+    G.shake = Math.max(G.shake, 0.45);
+    G.flash = Math.max(G.flash, 0.18);
     audio.fever();
     var wx = G.scrollX + PLAYER_X;
-    for (var i = 0; i < 30; i++) {
-      var a = rng() * 6.283, sp = 120 + rng() * 300;
-      spark(wx, G.player.py - 32, Math.cos(a) * sp, Math.sin(a) * sp, 0.6, 'hsl(' + (i * 36) + ',100%,66%)', 3.4, 120);
+    for (var i = 0; i < 44; i++) {
+      var a = rng() * 6.283, sp = 120 + rng() * 340;
+      spark(wx, G.player.py - 32, Math.cos(a) * sp, Math.sin(a) * sp, 0.68, 'hsl(' + (i * 24) + ',100%,66%)', 3.8, 120);
     }
-    ring(wx, G.player.py - 32, 'rgba(255,95,224,0.9)', 26);
+    ring(wx, G.player.py - 32, 'rgba(255,95,224,0.95)', 30);
+    ring(wx, G.player.py - 32, 'rgba(95,243,255,0.65)', 46);
   }
   function addFever(n) {
     if (G.feverTimer > 0) return;
@@ -385,13 +407,16 @@
       p.jumps = 1; p.coyote = 0;
       audio.jump();
       var wx = G.scrollX + PLAYER_X;
-      for (var i = 0; i < 5; i++) spark(wx + (rng() - 0.5) * 20, p.py, (rng() - 0.5) * 140, 20 + rng() * 60, 0.28, 'rgba(95,243,255,0.75)', 2.4, 60);
+      for (var i = 0; i < 9; i++) spark(wx + (rng() - 0.5) * 22, p.py, (rng() - 0.5) * 170, 20 + rng() * 80, 0.3, i % 3 === 0 ? 'rgba(255,95,224,0.8)' : 'rgba(95,243,255,0.8)', 2.6, 60);
+      ring(wx, p.py - 2, 'rgba(95,243,255,0.65)', 9);
     } else if (p.jumps < 2) {
       doJump(DJUMP_V);
       p.jumps = 2; p.spinT = 0;
       audio.doubleJump();
-      ring(wxOf(p), p.py - 4, 'rgba(255,95,224,0.85)', 12);
-      for (var j = 0; j < 8; j++) spark(wxOf(p) + (rng() - 0.5) * 26, p.py - 4, (rng() - 0.5) * 180, 40 + rng() * 120, 0.32, 'rgba(255,111,224,0.85)', 2.5, 120);
+      ring(wxOf(p), p.py - 4, 'rgba(255,95,224,0.9)', 16);
+      ring(wxOf(p), p.py - 4, 'rgba(95,243,255,0.6)', 26);
+      G.shake = Math.max(G.shake, 0.12);
+      for (var j = 0; j < 14; j++) spark(wxOf(p) + (rng() - 0.5) * 30, p.py - 4, (rng() - 0.5) * 220, 30 + rng() * 150, 0.34, j % 2 ? 'rgba(255,111,224,0.9)' : 'rgba(95,243,255,0.85)', 2.7, 120);
     }
   }
   function wxOf(p) { return G.scrollX + PLAYER_X; }
@@ -522,7 +547,8 @@
         G.score += 30 * mult();
         addFever(6);
         audio.boost();
-        for (var k = 0; k < 12; k++) spark(b.x + rng() * b.w, GROUND - 8, -160 - rng() * 220, -40 - rng() * 90, 0.4, 'rgba(95,243,255,0.85)', 2.8, 180);
+        for (var k = 0; k < 18; k++) spark(b.x + rng() * b.w, GROUND - 8, -160 - rng() * 240, -40 - rng() * 100, 0.42, 'rgba(95,243,255,0.9)', 3, 180);
+        ring(b.x + b.w / 2, GROUND - 10, 'rgba(95,243,255,0.8)', 22);
       }
     }
   }
@@ -1376,15 +1402,20 @@
     var fever = G.feverTimer > 0;
     ctx.save();
     ctx.lineCap = 'round';
-    for (var i = tr.length - 1; i >= 1; i--) {
-      var a = tr[i], b = tr[i - 1];
-      var k = i / tr.length;
-      var ax = a.x - i * 2.6, ay = a.y + Math.sin(t * 14 - i * 0.7) * 2.2;
-      var bx = b.x - (i - 1) * 2.6, by = b.y + Math.sin(t * 14 - (i - 1) * 0.7) * 2.2;
-      ctx.strokeStyle = fever ? 'hsl(' + ((t * 220 + i * 26) % 360) + ',100%,68%)' : (i % 2 ? '#ffb347' : '#ffcc4d');
-      ctx.globalAlpha = 1 - k * 0.8;
-      ctx.lineWidth = 7 * (1 - k) + 2;
-      ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+    // soft neon afterglow pass under the crisp trail
+    ctx.shadowColor = fever ? '#ff6fe0' : '#ffcc4d';
+    for (var pass = 0; pass < 2; pass++) {
+      ctx.shadowBlur = pass === 0 ? 18 : 0;
+      for (var i = tr.length - 1; i >= 1; i--) {
+        var a = tr[i], b = tr[i - 1];
+        var k = i / tr.length;
+        var ax = a.x - i * 2.9, ay = a.y + Math.sin(t * 14 - i * 0.7) * 2.4;
+        var bx = b.x - (i - 1) * 2.9, by = b.y + Math.sin(t * 14 - (i - 1) * 0.7) * 2.4;
+        ctx.strokeStyle = fever ? 'hsl(' + ((t * 220 + i * 22) % 360) + ',100%,68%)' : (i % 2 ? '#ffb347' : '#ffcc4d');
+        ctx.globalAlpha = pass === 0 ? (1 - k) * 0.45 : (1 - k * 0.82);
+        ctx.lineWidth = pass === 0 ? 13 * (1 - k) + 4 : 7.5 * (1 - k) + 2;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+      }
     }
     ctx.restore();
   }
@@ -1777,6 +1808,8 @@
     get shieldTimer() { return G.shieldTimer; },
     get boostTimer() { return G.boostTimer; },
     get speed() { return G.speed; },
+    get ramp() { return difficulty(); },
+    get baseSpeed() { return baseSpeed(); },
     get lang() { return S.lang; },
     get muted() { return S.muted; },
     get audioState() { return audio && audio.ctx ? audio.ctx.state : 'none'; },

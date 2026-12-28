@@ -1,7 +1,7 @@
 /* ============================================================
    JoyDrop arcade bar — shared by every game page on playjoydrop.netlify.app
-   Adds a slim top bar (JoyDrop home + "다른 게임" chips) and makes
-   room for it inside the three game layouts (#stage sizing overrides).
+   A slim glassy top bar (JoyDrop home + "다른 게임" chips) and the
+   per-game #stage sizing overrides that make room for it.
    ============================================================ */
 :root { --jd-bar-h: 46px; }
 
@@ -16,46 +16,73 @@ body {
   height: calc(var(--jd-bar-h) + env(safe-area-inset-top, 0px));
   padding: env(safe-area-inset-top, 0px) max(10px, env(safe-area-inset-right, 0px)) 0 max(10px, env(safe-area-inset-left, 0px));
   display: flex; align-items: center; gap: 8px;
-  background: rgba(7, 9, 22, .9);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, .10);
+  background:
+    linear-gradient(180deg, rgba(18, 22, 54, .92), rgba(7, 9, 26, .92));
+  -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .9);
   color: #eef3ff;
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
-  font-size: 16px; line-height: 1;
+  font-size: 15px; line-height: 1;
   -webkit-user-select: none; user-select: none;
   overflow: hidden;
 }
+.jd-bar::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 122, 224, .55), rgba(98, 236, 255, .55), transparent);
+  pointer-events: none;
+}
 .jd-brand {
-  display: inline-flex; align-items: center; gap: 6px; flex: none;
-  text-decoration: none; color: #fff; font-weight: 900; font-size: 15px; letter-spacing: -.02em;
-  padding: 6px 8px; border-radius: 10px;
+  display: inline-flex; align-items: center; gap: 7px; flex: none;
+  text-decoration: none; color: #fff; font-weight: 900; font-size: 15.5px; letter-spacing: -.03em;
+  padding: 5px 9px 5px 5px; border-radius: 11px;
+  transition: background .18s, box-shadow .18s;
 }
-.jd-brand:hover { background: rgba(255, 255, 255, .08); }
+.jd-brand:hover { background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
 .jd-brand-ic {
-  width: 22px; height: 22px; border-radius: 7px; display: inline-grid; place-items: center;
+  width: 26px; height: 26px; border-radius: 9px; display: inline-grid; place-items: center;
   background: linear-gradient(135deg, #ff4fd2, #8f6bff 55%, #3fe6ff);
-  font-size: 12px; color: #fff;
+  font-size: 13px; color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(143, 107, 255, .9), inset 0 1px 0 rgba(255, 255, 255, .45);
 }
-.jd-brand small { font-size: 10px; font-weight: 700; color: #8fd8ff; margin-left: 2px; letter-spacing: .04em; display: none; }
+.jd-brand > span:not(.jd-brand-ic) {
+  background: linear-gradient(90deg, #ffffff 20%, #b7f3ff 60%, #d7c4ff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.jd-brand small {
+  font-size: 9px; font-weight: 800; color: #8fd8ff; margin-left: 1px; letter-spacing: .14em;
+  padding: 3px 6px; border-radius: 999px;
+  border: 1px solid rgba(143, 216, 255, .32); background: rgba(143, 216, 255, .07);
+  display: none;
+}
 @media (min-width: 760px) { .jd-brand small { display: inline; } }
 
-.jd-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.jd-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .jd-nav::-webkit-scrollbar { display: none; }
 .jd-chip {
   display: inline-flex; align-items: center; gap: 4px; flex: none;
-  padding: 7px 11px; border-radius: 999px;
+  padding: 7px 12px; border-radius: 999px;
   font-size: 12.5px; font-weight: 800; letter-spacing: 0; white-space: nowrap;
   color: #cfd9f5; text-decoration: none;
-  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .10);
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .09);
+  transition: background .18s, color .18s, border-color .18s, transform .18s, box-shadow .18s;
 }
-.jd-chip:hover { background: rgba(255, 255, 255, .14); color: #fff; }
-.jd-chip.is-current { color: #0a0d1c; background: linear-gradient(135deg, #7de9ff, #b39bff); border-color: transparent; }
-.jd-chip.is-next::after { content: "→"; font-weight: 900; margin-left: 1px; }
+.jd-chip:hover {
+  background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(255, 255, 255, .22);
+  transform: translateY(-1px);
+}
+.jd-chip.is-current {
+  color: #071024; background: linear-gradient(135deg, #7de9ff, #b39bff 55%, #ff8adf);
+  border-color: transparent;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 6px 18px -6px rgba(125, 233, 255, .8);
+}
+.jd-chip.is-next::after { content: "→"; font-weight: 900; margin-left: 1px; opacity: .7; }
 
 @media (max-width: 600px) {
   .jd-chip.is-current { display: none; } /* narrow phones: only "other games" are shown */
-  .jd-chip { padding: 6px 9px; font-size: 11.5px; }
-  .jd-brand { padding: 5px 4px; }
+  .jd-chip { padding: 6px 10px; font-size: 11.5px; }
+  .jd-brand { padding: 4px 4px 4px 2px; font-size: 14.5px; }
+  .jd-brand-ic { width: 24px; height: 24px; border-radius: 8px; font-size: 12px; }
 }
 
 /* ---------------- make room: per-game #stage sizing ---------------- */

@@ -42,6 +42,9 @@
     runner: { extra: 72, radius: 13, dmg: 1, coins: 1 },
     brute:  { extra: 8,  radius: 27, dmg: 3, coins: 4 }
   };
+  // difficulty ramp: stage 1 is the warm-up, stage 2+ gets tougher every stage
+  function stageSpeedScale(stage) { return stage >= 2 ? 1 + 0.07 * (stage - 1) : 1; }
+  function stageHpScale(stage) { return stage >= 2 ? Math.pow(1.78, stage - 1) : 1; }
   var SQUAD_OFFSETS = (function () {
     var rows = [1, 3, 5, 5, 5, 5, 6], out = [];
     for (var r = 0; r < rows.length; r++) {
@@ -115,6 +118,7 @@
       squad: 1, buffs: { rapid: 0, pierce: 0, spread: 0 }, dmg: 1,
       px: 0, targetX: 0, fireTimer: 0.25, prevSpread: 1,
       kills: 0, runCoins: 0,
+      combo: 0, comboT: 0,
       hitstop: 0, shake: 0, flash: 0,
       pendingClear: -1, pendingOver: -1,
       hintT: 0, phase: 'stage'
@@ -248,31 +252,34 @@
 
   function mkEnemy(type, xRoad, hp) {
     var c = ENEMY_CFG[type];
+    var ss = stageSpeedScale((G && G.stage) || 1);
     return {
       kind: 'enemy', id: nid(), type: type, d: VIEW_DIST, xRoad: clamp(xRoad, -0.8, 0.8),
-      hp: hp, maxHp: hp, extra: c.extra, radius: c.radius, dmg: c.dmg, coins: c.coins, hitFlash: 0
+      hp: hp, maxHp: hp, extra: c.extra, spd: (SPEED + c.extra) * ss, radius: c.radius, dmg: c.dmg, coins: c.coins, hitFlash: 0
     };
   }
 
   function enemyWave(stage, hpScale, rnd, small) {
     var out = [], r = rnd(), i, n;
-    var gruntHp = Math.max(2, Math.round((2 + stage * 1.15) * hpScale));
+    var gruntHp = Math.max(2, Math.round((2 + stage * 1.3) * hpScale));
+    var runnerCut = 0.46 + Math.min(4, Math.max(0, stage - 1)) * 0.06; // runner share climbs from stage 2
     if (!small && r < 0.22) {
-      var bh = Math.max(6, Math.round((10 + stage * 3) * hpScale));
+      var bh = Math.max(6, Math.round((10 + stage * 3.4) * hpScale));
       out.push(mkEnemy('brute', (rnd() - 0.5) * 0.5, bh));
       if (stage >= 2) {
         out.push(mkEnemy('grunt', -0.62, gruntHp));
         out.push(mkEnemy('grunt', 0.62, gruntHp));
       }
+      if (stage >= 4) out.push(mkEnemy('runner', 0, Math.max(1, Math.round(gruntHp * 0.6))));
       return out;
     }
-    if (!small && r < 0.46) {
-      n = 2 + Math.floor(rnd() * 3);
-      var rhp = Math.max(1, Math.round((2 + stage * 0.7) * hpScale));
+    if (!small && r < runnerCut) {
+      n = 2 + Math.floor(rnd() * 3) + (stage >= 3 ? 1 : 0);
+      var rhp = Math.max(1, Math.round((2 + stage * 0.8) * hpScale));
       for (i = 0; i < n; i++) out.push(mkEnemy('runner', -0.74 + (1.48 * (i + 0.5)) / n + (rnd() - 0.5) * 0.14, rhp));
       return out;
     }
-    n = small ? 2 + Math.floor(rnd() * 2) : 3 + Math.floor(rnd() * 3);
+    n = small ? 2 + Math.floor(rnd() * 3) : 3 + Math.floor(rnd() * 3);
     for (i = 0; i < n; i++) out.push(mkEnemy('grunt', -0.78 + (1.56 * (i + 0.5)) / n, gruntHp));
     return out;
   }
@@ -280,7 +287,7 @@
   function barrelGroup(stage, rnd) {
     var out = [];
     var n = 1 + (rnd() < 0.35 ? 1 : 0);
-    var hp = Math.max(6, Math.round((8 + stage * 4) * Math.pow(1.35, stage - 1)));
+    var hp = Math.max(6, Math.round((8 + stage * 4) * Math.pow(1.4, stage - 1)));
     for (var i = 0; i < n; i++) {
       out.push({ kind: 'barrel', id: nid(), d: VIEW_DIST, xRoad: (rnd() - 0.5) * 1.0, hp: hp, maxHp: hp, radius: 21, blast: hp * 5, hitFlash: 0 });
     }
@@ -294,7 +301,8 @@
 
   function buildStage(stage) {
     var rnd = rng32((0x9e3779b1 ^ (stage * 7919 + 17)) >>> 0);
-    var hpScale = Math.pow(1.6, stage - 1);
+    var hpScale = stageHpScale(stage);
+    var pace = stage >= 2 ? Math.max(0.78, 1 - 0.055 * (stage - 1)) : 1; // tighter pacing from stage 2
     var events = [];
     // warm-up: three gate pairs before the first enemy wave arrives
     events.push({ at: 150, spawns: openingGates(rnd) });
@@ -306,23 +314,23 @@
       var r = rnd();
       if (r < 0.30) {
         events.push({ at: pos, spawns: gatePair(stage, rnd, false) });
-        pos += 210 + Math.floor(rnd() * 60);
+        pos += (210 + Math.floor(rnd() * 60)) * pace;
       } else if (r < 0.80) {
         events.push({ at: pos, spawns: enemyWave(stage, hpScale, rnd, false) });
-        pos += 150 + Math.floor(rnd() * 55);
+        pos += (150 + Math.floor(rnd() * 55)) * pace;
       } else if (r < 0.92) {
         events.push({ at: pos, spawns: barrelGroup(stage, rnd) });
-        pos += 170 + Math.floor(rnd() * 50);
+        pos += (170 + Math.floor(rnd() * 50)) * pace;
       } else {
         events.push({ at: pos, spawns: crateGroup(stage, rnd) });
-        pos += 160 + Math.floor(rnd() * 40);
+        pos += (160 + Math.floor(rnd() * 40)) * pace;
       }
-      if (pos < end && rnd() < 0.4) {
+      if (pos < end && rnd() < 0.4 + 0.06 * Math.min(4, Math.max(0, stage - 1))) {
         events.push({ at: Math.max(20, pos - 80), spawns: enemyWave(stage, hpScale, rnd, true) });
       }
     }
     events.sort(function (a, b) { return a.at - b.at; });
-    var bossAt = 2600 + Math.floor(rnd() * 150);
+    var bossAt = (stage >= 2 ? 2450 : 2600) + Math.floor(rnd() * 150);
     return { events: events, bossAt: bossAt };
   }
 
@@ -344,8 +352,8 @@
 
   function spawnBoss() {
     G.bossSpawned = true;
-    var hp = Math.round(700 * Math.pow(1.55, G.stage - 1));
-    G.boss = { kind: 'boss', id: nid(), d: VIEW_DIST, xRoad: 0, hp: hp, maxHp: hp, radius: 64, state: 'enter', t: 0, swayT: 0, fireTimer: 1.5, summonT: 5.5, hitFlash: 0 };
+    var hp = Math.round(700 * Math.pow(G.stage >= 2 ? 1.72 : 1.55, G.stage - 1));
+    G.boss = { kind: 'boss', id: nid(), d: VIEW_DIST, xRoad: 0, hp: hp, maxHp: hp, radius: 64, state: 'enter', t: 0, swayT: 0, fireTimer: 1.3, summonT: 4.6, hitFlash: 0 };
     G.phase = 'boss';
     addFloat(W / 2, 330, 'BOSS INCOMING', '#ff6c86', 34, 1.5);
     G.shake = Math.max(G.shake, 7);
@@ -353,11 +361,12 @@
   }
 
   function summonMinions() {
-    var hpScale = Math.pow(1.6, G.stage - 1);
-    var hp = Math.max(2, Math.round((3 + G.stage * 1.15) * hpScale * 0.8));
-    var xs = [-0.6, 0, 0.6];
-    for (var i = 0; i < 3; i++) {
-      var e = mkEnemy(i === 1 ? 'runner' : 'grunt', xs[i], i === 1 ? Math.max(1, Math.round(hp * 0.6)) : hp);
+    var hpScale = stageHpScale(G.stage);
+    var hp = Math.max(2, Math.round((3 + G.stage * 1.25) * hpScale * 0.8));
+    var xs = G.stage >= 3 ? [-0.7, -0.23, 0.23, 0.7] : [-0.6, 0, 0.6];
+    for (var i = 0; i < xs.length; i++) {
+      var isRunner = i === 1;
+      var e = mkEnemy(isRunner ? 'runner' : 'grunt', xs[i], isRunner ? Math.max(1, Math.round(hp * 0.6)) : hp);
       e.d = VIEW_DIST;
       G.entities.push(e);
     }
@@ -402,7 +411,11 @@
     if (changed) {
       GateAudio.play('gateTick', { pitch: g.gtype === 'add' ? g.value : g.value / 25 });
       if (g.gtype === 'add' && g.value === 1 && g.baseValue < 0) {
-        addFloat(b.x, b.y - 10, 'FLIPPED!', '#7dffb0', 18, 0.85);
+        addFloat(b.x, b.y - 10, 'FLIPPED!', '#7dffb0', 20, 0.9);
+        spawnBurst(b.x, b.y, '#7dffb0', 12);
+        spawnRing(b.x, b.y, 78, '#7dffb0', 0.36);
+        G.shake = Math.max(G.shake, 5);
+        G.hitstop = Math.max(G.hitstop, 0.025);
         GateAudio.play('powerup');
       } else {
         addFloat(b.x + (Math.random() * 14 - 7), b.y - 8, g.gtype === 'add' ? '+1' : '+', '#d8fbff', 12, 0.35);
@@ -503,7 +516,7 @@
       if (e.d >= bestD) continue;
       var q = proj(e.d);
       var t = Math.max(0, sy - q.y) / 1000;
-      var dd = e.d - (SPEED + (e.extra || 0)) * t;
+      var dd = e.d - (e.spd || (SPEED + (e.extra || 0))) * t;
       if (dd < 0) dd = 0;
       var xr = e.xRoad;
       if (e.kind === 'enemy') {
@@ -541,14 +554,19 @@
     G.kills++;
     var got = addCoins(e.coins);
     spawnExplosion(ex, ey, sc, e.type === 'runner' ? '#ff6fe0' : (e.type === 'brute' ? '#ffb347' : '#ff5c7a'), e.type === 'brute' ? 1.5 : 1);
+    G.combo = G.comboT > 0 ? G.combo + 1 : 1;
+    G.comboT = 1.6;
     if (e.type === 'brute') {
       G.shake = Math.max(G.shake, 7);
-      G.hitstop = Math.max(G.hitstop, 0.03);
+      G.hitstop = Math.max(G.hitstop, 0.04);
       GateAudio.play('explode');
     } else {
+      G.shake = Math.max(G.shake, 2.2);
+      G.hitstop = Math.max(G.hitstop, 0.012);
       GateAudio.play('gib');
     }
     addFloat(ex, ey - 16 * sc, '+' + got, '#ffe14d', 13 + 8 * sc, 0.6);
+    if (G.combo >= 3) addFloat(ex, ey - 40 * sc, '×' + G.combo + ' CHAIN', '#ffd24a', 15 + Math.min(10, G.combo), 0.7);
   }
 
   function barrelHit(b, dmg, bx, by) {
@@ -573,11 +591,13 @@
     b.dead = true;
     var p = proj(Math.max(0, b.d));
     var bx = W / 2 + b.xRoad * p.half, by = p.y;
-    var R = 130 * p.scale + 36;
-    spawnExplosion(bx, by, p.scale * 1.7, '#ffb347', 1.5);
-    spawnRing(bx, by, R, '#ffd24a', 0.45);
-    G.shake = Math.max(G.shake, 11);
-    G.hitstop = Math.max(G.hitstop, 0.05);
+    var R = 150 * p.scale + 40;
+    spawnExplosion(bx, by, p.scale * 2.0, '#ffb347', 1.7);
+    spawnExplosion(bx + (Math.random() - 0.5) * 18, by + (Math.random() - 0.5) * 14, p.scale * 1.1, '#fff0b0', 0.9);
+    spawnRing(bx, by, R, '#ffd24a', 0.5);
+    G.shake = Math.max(G.shake, 15);
+    G.hitstop = Math.max(G.hitstop, 0.075);
+    G.flash = Math.min(1, G.flash + 0.16);
     GateAudio.play('explode');
     var blast = b.blast;
     for (var i = 0; i < G.entities.length; i++) {
@@ -641,15 +661,15 @@
     }
     if (b.state === 'fight') {
       b.swayT += sdt;
-      b.xRoad = Math.sin(b.swayT * 0.9) * 0.55;
+      b.xRoad = Math.sin(b.swayT * (0.9 + 0.08 * Math.min(4, G.stage - 1))) * 0.55;
       b.fireTimer -= sdt;
       if (b.fireTimer <= 0) {
-        b.fireTimer = Math.max(0.85, 1.7 - G.stage * 0.06);
+        b.fireTimer = Math.max(0.78, 1.55 - G.stage * 0.07);
         fireBossShot(b);
       }
       if (G.stage >= 2) {
         b.summonT -= sdt;
-        if (b.summonT <= 0) { b.summonT = 6.5; summonMinions(); }
+        if (b.summonT <= 0) { b.summonT = Math.max(3.6, 6.5 - 0.5 * G.stage); summonMinions(); }
       }
     }
   }
@@ -659,10 +679,12 @@
     var bx = W / 2 + b.xRoad * p.half, by = p.y + 16 * p.scale;
     var tx = W / 2 + G.px * ROAD_BOT, ty = ANCHOR_Y + 26;
     var base = Math.atan2(ty - by, tx - bx);
-    var n = Math.min(3, 1 + Math.floor((G.stage - 1) / 2));
-    var sp = 235 + G.stage * 9;
+    // 3-way fan from stage 1, 5-way from stage 3, 7-way from stage 5
+    var n = Math.min(7, 3 + 2 * Math.floor(Math.max(0, G.stage - 1) / 2));
+    var fan = 0.20;
+    var sp = 235 + G.stage * 12;
     for (var i = 0; i < n; i++) {
-      var ang = base + (i - (n - 1) / 2) * 0.24;
+      var ang = base + (i - (n - 1) / 2) * fan;
       G.entities.push({ kind: 'proj', id: nid(), x: bx, y: by, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: 10, t: 0, dead: false });
     }
     GateAudio.play('bossShot');
@@ -796,6 +818,7 @@
 
     var sdt = dt;
     if (G.hitstop > 0) { G.hitstop -= dt; sdt = dt * 0.12; }
+    if (G.comboT > 0) { G.comboT -= dt; if (G.comboT <= 0) G.combo = 0; }
 
     // ---- player movement
     var mv = 0;
@@ -837,7 +860,7 @@
         if (e.d < -20) e.dead = true;
       } else if (e.kind === 'enemy') {
         if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - sdt * 8);
-        e.d -= (SPEED + e.extra) * sdt;
+        e.d -= (e.spd || (SPEED + e.extra)) * sdt;
         var hr = e.type === 'runner' ? 0.55 : 0.3;
         var dxp = G.px - e.xRoad;
         if (Math.abs(dxp) > 0.008) e.xRoad += clamp(dxp, -hr * sdt, hr * sdt);
@@ -1741,6 +1764,7 @@
         px: +G.px.toFixed(3), targetX: G.targetX, kills: G.kills, runCoins: G.runCoins,
         coins: save.coins, bestStage: save.bestStage,
         bullets: G.bullets.length, particles: G.particles.length,
+        projs: G.entities.filter(function (e) { return e.kind === 'proj'; }).length,
         gates: gates, enemies: enemies, barrels: barrels,
         boss: G.boss ? { hp: Math.round(G.boss.hp), maxHp: G.boss.maxHp, d: +G.boss.d.toFixed(1), state: G.boss.state } : null,
         pendingOver: G.pendingOver, pendingClear: G.pendingClear,
