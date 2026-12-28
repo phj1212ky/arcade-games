@@ -23,7 +23,7 @@ sys.path.insert(0, "/workspace/.local/lib/python3.12/site-packages")
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 LAUNCH_ARGS = ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--autoplay-policy=no-user-gesture-required"]
-PAGES = ["/", "/about/", "/privacy/", "/terms/", "/games/neon-merge/", "/games/hoho-bungeoppang/", "/games/gate-rush/", "/games/neon-rooftop-run/", "/games/neon-survivor/", "/games/neon-breaker/", "/games/neon-stack/", "/games/neon-2048/", "/games/neon-dodge/"]
+PAGES = ["/", "/about/", "/privacy/", "/terms/", "/games/neon-merge/", "/games/hoho-bungeoppang/", "/games/gate-rush/", "/games/neon-rooftop-run/", "/games/neon-survivor/", "/games/neon-breaker/", "/games/neon-stack/", "/games/neon-2048/", "/games/neon-dodge/", "/games/neon-snake/", "/games/neon-striker/"]
 # state expression evaluated in the page after clicking PLAY
 GAMES = {
     "neon-merge": "window.__NEON__ && (window.__NEON__.state !== undefined ? window.__NEON__.state : null)",
@@ -35,6 +35,8 @@ GAMES = {
     "neon-stack": "window.__NEONSTACK__ && window.__NEONSTACK__.getState()",
     "neon-2048": "window.__BLOCK2048__ && window.__BLOCK2048__.state",
     "neon-dodge": "window.__DODGE__ && window.__DODGE__.state",
+    "neon-snake": "window.__SNAKE__ && window.__SNAKE__.state",
+    "neon-striker": "window.__STRIKER__ && window.__STRIKER__.state",
 }
 
 
@@ -86,7 +88,7 @@ def main():
         # ---------- 2. landing hub ----------
         page.goto(url + "/", wait_until="domcontentloaded")
         page.wait_for_timeout(300)
-        check("home 9 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 9)
+        check("home 11 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 11)
         check("home AdSense slot script in head", page.locator("head script[src*='adsbygoogle']").count() == 1)
         page.screenshot(path=os.path.join(SHOTS, "home-desktop.png"), full_page=True)
         # filter
@@ -95,19 +97,20 @@ def main():
         check("filter 퍼즐 → only puzzle cards", vis == ["puzzle", "puzzle", "puzzle", "puzzle"], vis)
         page.click(".filter[data-filter='shooter']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 슈팅 → only shooter card", vis == ["shooter"], vis)
+        check("filter 슈팅 → only shooter cards", vis == ["shooter", "shooter"], vis)
         page.click(".filter[data-filter='runner']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
         check("filter 러너 → only runner card", vis == ["runner"], vis)
         page.click(".filter[data-filter='survival']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 서바이벌 → only survival cards", vis == ["survival", "survival"], vis)
+        check("filter 서바이벌 → only survival cards", vis == ["survival", "survival", "survival"], vis)
         page.click(".filter[data-filter='all']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 전체 → 10 cards (9 + coming soon)", len(vis) == 10, vis)
+        check("filter 전체 → 12 cards (11 + coming soon)", len(vis) == 12, vis)
 
         # best records from localStorage
         page.evaluate("""() => {
+          localStorage.removeItem('joydrop.clicks.v1');
           localStorage.setItem('neonmerge.best', JSON.stringify(1234));
           localStorage.setItem('hoho.best', JSON.stringify(5600));
           localStorage.setItem('gateRushSave_v1', JSON.stringify({coins: 10, bestStage: 3, upg:{dmg:0,squad:0,coin:0}, muted:false, plays:2}));
@@ -117,11 +120,63 @@ def main():
           localStorage.setItem('neonstack.save.v1', JSON.stringify({v:1, bestFloor:12, bestScore:2345, bestCombo:5, muted:false, lang:'ko'}));
           localStorage.setItem('neonblock2048.save.v1', JSON.stringify({v:1, bestTime:3456, bestClassic:0, bestTimeTile:512, bestClassicTile:0, plays:1, muted:false, lang:'ko'}));
           localStorage.setItem('neondodge.save.v1', JSON.stringify({v:1, bestTime:45.6, bestScore:1234, bestCombo:12, bestGraze:20, bestTier:1, plays:2, muted:false, lang:'ko'}));
+          localStorage.setItem('neonsnake.save.v1', JSON.stringify({v:1, bestScore:3210, bestLength:120, bestRank:2, totalKills:4, runs:1, muted:false, lang:'ko'}));
+          localStorage.setItem('neonstriker.save.v1', JSON.stringify({v:1, best:4567, bestStage:2, plays:1, muted:false, lang:'ko'}));
         }""")
         page.reload(wait_until="domcontentloaded")
         page.wait_for_timeout(300)
-        bests = page.eval_on_selector_all("[data-best]", "els => els.map(e => e.textContent)")
-        check("home shows personal bests", bests == ["최고 1,234점", "최고 판매액 5,600원", "최고 스테이지 3", "최고 2,345점", "최고 생존 02:34", "최고 3,456점", "최고 2,345점", "최고 3,456점", "최고 생존 45.6초"], bests)
+        bests = page.eval_on_selector_all("[data-best]", "els => Object.fromEntries(els.map(e => [e.dataset.best, e.textContent]))")
+        expected_bests = {
+            "neon": "최고 1,234점", "hoho": "최고 판매액 5,600원", "gate": "최고 스테이지 3", "runner": "최고 2,345점",
+            "survivor": "최고 생존 02:34", "breaker": "최고 3,456점", "stack": "최고 2,345점", "block2048": "최고 3,456점",
+            "dodge": "최고 생존 45.6초", "snake": "최고 3,210점", "striker": "최고 4,567점",
+        }
+        check("home shows personal bests (11 games)", bests == expected_bests, bests)
+
+        # ---- click-popularity sort (default = 인기순) ----
+        on_sort = page.eval_on_selector(".sort.is-on", "el => [el.dataset.sort, el.getAttribute('aria-pressed')]")
+        check("default sort = 인기순 (popular, pressed)", on_sort == ["popular", "true"], on_sort)
+        order0 = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
+        check("popular default order = base popularity desc",
+              order0 == ["neon-survivor", "neon-rooftop-run", "neon-snake", "neon-merge", "neon-striker", "hoho-bungeoppang", "gate-rush", "neon-breaker", "neon-stack", "neon-2048", "neon-dodge"], order0)
+        # stored clicks lift a game to the top (stack base 40 + 8 clicks × 10 = 120 > survivor 100)
+        page.evaluate("localStorage.setItem('joydrop.clicks.v1', JSON.stringify({ 'neon-stack': 8 }))")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(300)
+        order1 = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
+        lbl = page.eval_on_selector("[data-clicks='neon-stack']", "el => el.textContent")
+        check("clicks in localStorage reorder popular list (neon-stack → #1)", order1[0] == "neon-stack", order1[:4])
+        check("click counter label reflects stored clicks", lbl == "8", lbl)
+        # real click on a card link increments joydrop.clicks.v1 and persists across navigation
+        page.evaluate("localStorage.removeItem('joydrop.clicks.v1')")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(300)
+        page.click(".card[data-slug='neon-dodge'] .btn-play")
+        page.wait_for_url("**/games/neon-dodge/**", timeout=5000)
+        page.wait_for_timeout(200)
+        stored = page.evaluate("localStorage.getItem('joydrop.clicks.v1')")
+        check("clicking a game card increments joydrop.clicks.v1", stored is not None and json.loads(stored).get("neon-dodge") == 1, stored)
+        page.goto(url + "/", wait_until="domcontentloaded")
+        page.wait_for_timeout(300)
+        lbl2 = page.eval_on_selector("[data-clicks='neon-dodge']", "el => el.textContent")
+        check("hub shows the recorded click count after returning", lbl2 == "1", lbl2)
+        # more clicks push neon-dodge up the popular order (20 + 9×10 = 110 → #1)
+        page.evaluate("localStorage.setItem('joydrop.clicks.v1', JSON.stringify({ 'neon-dodge': 9 }))")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(300)
+        order2 = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
+        check("high click count lifts game to top of popular sort", order2[0] == "neon-dodge", order2[:4])
+        # existing 추천 / 신작 sort buttons still work
+        page.click(".sort[data-sort='pick']")
+        order_pick = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
+        check("추천 sort still works (source order)", order_pick[0] == "neon-merge" and len(order_pick) == 11, order_pick[:4])
+        page.click(".sort[data-sort='new']")
+        order_new = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
+        check("신작 sort still works (newest first)", order_new[0] == "neon-striker" and order_new[1] == "neon-snake", order_new[:4])
+        page.click(".sort[data-sort='popular']")
+        page.evaluate("localStorage.removeItem('joydrop.clicks.v1')")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(200)
         # Netlify free-plan badge guard: simulate the injected HUD iframe + tag and confirm removal
         page.evaluate("""() => {
           const f = document.createElement('iframe');

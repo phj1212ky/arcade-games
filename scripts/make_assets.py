@@ -93,30 +93,42 @@ def og_brand(dst):
 
     sub = "1분 킬링타임 무료 미니게임 아케이드"
     sb = d.textbbox((0, 0), sub, font=f_sub)
-    d.text(((W - (sb[2] - sb[0])) // 2 - sb[0], 282), sub, font=f_sub, fill=rgb("#e9eeff"))
+    d.text(((W - (sb[2] - sb[0])) // 2 - sb[0], 262), sub, font=f_sub, fill=rgb("#e9eeff"))
 
-    # 9 genre pills, three rows of three
+    # 11 genre pills, three rows (4 / 4 / 3) — font auto-shrinks to fit the frame
     rows = [
-        [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547"), ("슈팅 · GATE RUSH", "#7dffb0")],
-        [("러너 · ROOFTOP RUN", "#ff7ae0"), ("서바이벌 · SURVIVOR", "#b39bff"), ("벽돌깨기 · BREAKER", "#5ff3ff")],
-        [("퍼즐 · TOWER STACK", "#ffd24a"), ("퍼즐 · BLOCK 2048", "#7dffb0"), ("서바이벌 · DODGE", "#ff8adf")],
+        [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547"), ("슈팅 · GATE RUSH", "#7dffb0"), ("러너 · ROOFTOP RUN", "#ff7ae0")],
+        [("서바이벌 · SURVIVOR", "#b39bff"), ("벽돌깨기 · BREAKER", "#5ff3ff"), ("퍼즐 · TOWER STACK", "#ffd24a"), ("퍼즐 · BLOCK 2048", "#7dffb0")],
+        [("서바이벌 · DODGE", "#ff8adf"), ("서바이벌 · SNAKE DX", "#ff7ae0"), ("슈팅 · STRIKER 1999", "#5ff3ff")],
     ]
-    gap = 16
-    row_h = 50
-    y = 336
+    gap = 12
+    row_h = 46
+    for fs in (25, 24, 23, 22, 21, 20):
+        f_test = ImageFont.truetype(FONT_KR, fs)
+        widest = 0
+        for row in rows:
+            widths = []
+            for label, _ in row:
+                b = d.textbbox((0, 0), label, font=f_test)
+                widths.append(b[2] - b[0] + 32)
+            widest = max(widest, sum(widths) + gap * (len(row) - 1))
+        if widest <= 1130:
+            break
+    f_pill = f_test
+    y = 330
     for row in rows:
         widths = []
         for label, _ in row:
             b = d.textbbox((0, 0), label, font=f_pill)
-            widths.append(b[2] - b[0] + 40)
+            widths.append(b[2] - b[0] + 32)
         total = sum(widths) + gap * (len(row) - 1)
         x = (W - total) // 2
         for (label, col), pw in zip(row, widths):
-            d.rounded_rectangle((x, y, x + pw, y + row_h), radius=25, fill=rgb("#11152c"), outline=rgb(col), width=3)
+            d.rounded_rectangle((x, y, x + pw, y + row_h), radius=23, fill=rgb("#11152c"), outline=rgb(col), width=3)
             b = d.textbbox((0, 0), label, font=f_pill)
             d.text((x + (pw - (b[2] - b[0])) // 2 - b[0], y + (row_h - (b[3] - b[1])) // 2 - b[1]), label, font=f_pill, fill=rgb("#ffffff"))
             x += pw + gap
-        y += row_h + 12
+        y += row_h + 10
 
     foot = "playjoydrop.netlify.app  ·  설치·회원가입 없이 브라우저에서 바로"
     fb = d.textbbox((0, 0), foot, font=f_small)
@@ -147,3 +159,7 @@ if __name__ == "__main__":
     og_from_screen(SH / "html5-2048/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-2048.png")
     card(SH / "html5-dodge/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-dodge.jpg")
     og_from_screen(SH / "html5-dodge/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-dodge.png")
+    card(SH / "html5-snake/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-snake.jpg")
+    og_from_screen(SH / "html5-snake/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-snake.png")
+    card(SH / "html5-striker/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-striker.jpg")
+    og_from_screen(SH / "html5-striker/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-striker.png")

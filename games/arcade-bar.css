@@ -129,11 +129,13 @@ body.game-survivor #stage {
               934px) !important;
 }
 
-/* NEON BREAKER · NEON TOWER STACK · NEON BLOCK 2048 · NEON DODGE (540:840 = 0.642857 portrait stage, width<=560) */
+/* NEON BREAKER · NEON TOWER STACK · NEON BLOCK 2048 · NEON DODGE · NEON SNAKE DX · NEON STRIKER 1999 (540:840 = 0.642857 portrait stage, width<=560) */
 body.game-breaker #stage,
 body.game-stack #stage,
 body.game-2048 #stage,
-body.game-dodge #stage {
+body.game-dodge #stage,
+body.game-snake #stage,
+body.game-striker #stage {
   width: min(calc(100vw - 6px),
              calc((100dvh - 6px - var(--jd-bar-h) - env(safe-area-inset-top, 0px)) * 0.642857),
              560px) !important;

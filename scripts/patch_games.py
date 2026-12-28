@@ -80,8 +80,20 @@ GAME_META = {
         "icon": "🌀",
         "og": "og-neon-dodge.png",
     },
+    "neon-snake": {
+        "cls": "game-snake",
+        "name": "NEON SNAKE DX",
+        "icon": "🐍",
+        "og": "og-neon-snake.png",
+    },
+    "neon-striker": {
+        "cls": "game-striker",
+        "name": "NEON STRIKER 1999",
+        "icon": "✈️",
+        "og": "og-neon-striker.png",
+    },
 }
-ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run", "neon-survivor", "neon-breaker", "neon-stack", "neon-2048", "neon-dodge"]
+ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run", "neon-survivor", "neon-breaker", "neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker"]
 
 
 def bar_html(current: str) -> str:
@@ -132,7 +144,7 @@ def patch(slug: str):
         s = once(s, '<body data-state="start">', '<body class="game-runner" data-state="start">', 1, f"{slug} body")
     elif slug == "neon-survivor":
         s = once(s, '<body data-state="start">', '<body class="game-survivor" data-state="start">', 1, f"{slug} body")
-    elif slug in ("neon-breaker", "neon-stack", "neon-2048", "neon-dodge"):
+    elif slug in ("neon-breaker", "neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker"):
         s = once(s, '<body data-state="start">', f'<body class="{meta["cls"]}" data-state="start">', 1, f"{slug} body")
     else:
         s = once(s, "<body>", f'<body class="{meta["cls"]}">', 1, f"{slug} body")
@@ -504,7 +516,7 @@ def patch(slug: str):
             1, "breaker over more",
         )
 
-    elif slug in ("neon-stack", "neon-2048", "neon-dodge"):
+    elif slug in ("neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker"):
         # all three share the same head skeleton as neon-breaker: a deploy-domain
         # comment, a theme-color meta, an alternateName JSON-LD line and the
         # coherence "성하송" publisher; only the strings differ per game.
@@ -526,6 +538,18 @@ def patch(slug: str):
                 "alt": '"alternateName": "네온 닷지: 네온 탄막 회피 챌린지",',
                 "tw": '  <meta name="twitter:description" content="스치듯 피하고, 피버로 쓸어라! 무료 HTML5 탄막 회피 아케이드 게임.">\n',
                 "keys": '        <p class="keys-hint" data-i18n="keysHint">드래그/마우스/WASD 이동 · P 일시정지 · M 소리</p>\n',
+            },
+            "neon-snake": {
+                "theme": '#05031a',
+                "alt": '"alternateName": "네온 아레나 스네이크",',
+                "tw": '  <meta name="twitter:description" content="먹고, 끊고, 거대해져라! 무료 HTML5 배틀 로얄 스네이크.">\n',
+                "keys": '        <p class="keys-hint" data-i18n="keysHint">마우스·방향키 조종 · 클릭/Space 부스트 · P 일시정지 · M 소리</p>\n',
+            },
+            "neon-striker": {
+                "theme": '#0a0420',
+                "alt": '"alternateName": "네온 스트라이커 1999: 레트로 전투기 탄막 슈팅",',
+                "tw": '  <meta name="twitter:description" content="옛날 문방구 오락기 감성의 종스크롤 탄막 슈팅. 자동 연사·필살기 BOMB·파워업·3페이즈 보스!">\n',
+                "keys": '        <p class="keys-hint" data-i18n="keysHint">드래그/WASD 이동 · 자동 연사 · Space 폭탄 · P 일시정지 · M 소리</p>\n',
             },
         }[slug]
         s = once(

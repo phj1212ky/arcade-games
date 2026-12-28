@@ -5,7 +5,7 @@
 
 - **라이브 주소**: https://playjoydrop.netlify.app/ (Netlify 사이트 `playjoydrop`)
 - **저장소**: `phj1212ky/arcade-games` (public) → Netlify GitHub 연동 (main 푸시 시 자동 배포)
-- **게임 9종**
+- **게임 11종**
   - 🧩 **NEON MERGE** (퍼즐) — `/games/neon-merge/`
   - 🐟 **호호 붕어빵** (타이쿤) — `/games/hoho-bungeoppang/`
   - 🔫 **GATE RUSH: Squad Shooter** (슈팅) — `/games/gate-rush/`
@@ -15,10 +15,12 @@
   - 🗼 **NEON TOWER STACK** (퍼즐 · 하드코어 네온 타워 쌓기) — `/games/neon-stack/`
   - 🔢 **NEON BLOCK 2048** (퍼즐 · 무한 네온 2048, 75초 타임어택) — `/games/neon-2048/`
   - 🌀 **NEON DODGE** (서바이벌 · 네온 탄막 회피 챌린지) — `/games/neon-dodge/`
-- **카테고리 집계**: 전체 9 · 퍼즐 4 · 슈팅 1 · 서바이벌 2 · 타이쿤 1 · 러너 1
+  - 🐍 **NEON SNAKE DX** (서바이벌 · 네온 아레나 배틀 로얄 스네이크) — `/games/neon-snake/`
+  - ✈️ **NEON STRIKER 1999** (슈팅 · 레트로 전투기 탄막 슈팅) — `/games/neon-striker/`
+- **카테고리 집계**: 전체 11 · 퍼즐 4 · 슈팅 2 · 서바이벌 3 · 타이쿤 1 · 러너 1
 - **광고**: Google AdSense 게시자 `ca-pub-4272237842586103` — 모든 페이지 `<head>` 스니펫 + 루트 `ads.txt` 포함
-- **버전**: 2026-12-28 (7·8·9호 NEON TOWER STACK · NEON BLOCK 2048 · NEON DODGE 일괄 편입 — 9종 라인업)
-- **이전 버전**: 2026-12-28 (디자인 리뉴얼 · 카테고리 필터/검색/정렬 · 5종 난이도·퀄리티 업그레이드 · 6호 NEON BREAKER 편입 · 하드코어 2차 밸런스 · Netlify 배지 가드)
+- **버전**: 2026-12-28 (10·11호 NEON SNAKE DX · NEON STRIKER 1999 편입 — 11종 라인업 · 클릭 기반 인기순 기본 정렬)
+- **이전 버전**: 2026-12-28 (7·8·9호 NEON TOWER STACK · NEON BLOCK 2048 · NEON DODGE 일괄 편입 — 9종 라인업 / 디자인 리뉴얼 · 카테고리 필터/검색/정렬 · 5종 난이도·퀄리티 업그레이드 · 6호 NEON BREAKER 편입 · 하드코어 2차 밸런스 · Netlify 배지 가드)
 
 ---
 
@@ -26,7 +28,7 @@
 
 ```
 arcade-site/
-├─ index.html              랜딩 허브 — 히어로 + 장르 필터 + 게임 카드 9종 + "다음 게임 준비 중" + 특징 4종
+├─ index.html              랜딩 허브 — 히어로 + 장르 필터 + 게임 카드 11종 + "다음 게임 준비 중" + 특징 4종 (기본 정렬 = 인기순)
 ├─ badge-guard.js          ★ Netlify 무료 플랜이 자동 주입하는 "Powered by Netlify" HUD 배지 제거 가드 (전 페이지 <head> 로드)
 ├─ style.css               허브·소개·약관 공용 스타일 (다크 네온 테마, 반응형)
 ├─ 404.html                커스텀 404 (게임 목록으로 유도)
@@ -35,7 +37,7 @@ arcade-site/
 ├─ robots.txt / sitemap.xml
 ├─ about/ privacy/ terms/  소개 · 개인정보처리방침 · 이용약관 (모두 AdSense 스니펫 포함)
 ├─ assets/
-│   ├─ card-*.jpg          게임 카드 썸네일 9종 (800px)
+│   ├─ card-*.jpg          게임 카드 썸네일 11종 (800px)
 │   ├─ og-joydrop.png      허브 OG 이미지 1200×630
 │   └─ og-*.png            게임별 OG 이미지 1200×630 (og-neon-stack / og-neon-2048 / og-neon-dodge 포함)
 ├─ games/
@@ -49,12 +51,14 @@ arcade-site/
 │   └─ neon-breaker/       ← work/side-hustle/html5-brick/ 복사 + 아케이드 패치 (v1.1.0 하드코어)
 │   ├─ neon-stack/         ← work/side-hustle/html5-stack/ 복사 + 아케이드 패치 (7호)
 │   ├─ neon-2048/          ← work/side-hustle/html5-2048/ 복사 + 아케이드 패치 (8호)
-│   └─ neon-dodge/         ← work/side-hustle/html5-dodge/ 복사 + 아케이드 패치 (9호)
+│   ├─ neon-dodge/         ← work/side-hustle/html5-dodge/ 복사 + 아케이드 패치 (9호)
+│   ├─ neon-snake/         ← work/side-hustle/html5-snake/ 복사 + 아케이드 패치 (11호)
+│   └─ neon-striker/       ← work/side-hustle/html5-striker/ 복사 + 아케이드 패치 (12호)
 ├─ scripts/
 │   ├─ patch_games.py      게임 index.html 패치(캐노니컬·OG·AdSense·상단 바·게임 간 링크·모아툴 제거)
 │   ├─ refresh_bars.py     기존 게임들의 상단 바·화면 내 "다른 게임" 링크를 현재 ORDER 기준으로 다시 채움
 │   ├─ make_assets.py      카드·OG 이미지 재생성 (Pillow)
-│   └─ verify.py           Playwright 헤드리스 검증 182체크 (허브·필터·기록·9게임·모바일·ads.txt·배지 가드)
+│   └─ verify.py           Playwright 헤드리스 검증 225체크 (허브·필터·기록·11게임·인기순 정렬·모바일·ads.txt·배지 가드)
 └─ test/
     ├─ report.json         verify.py 결과
     └─ shots/              허브·게임 스크린샷 (데스크톱/모바일)
@@ -65,7 +69,8 @@ arcade-site/
 - **허브 (2026-12-28 리뉴얼)**: 글래스모피즘·오로라 글로우 히어로, 실제 플레이 스크린샷 카드(3열 그리드), 호버 리프트·네온 그라데이션 보더,
   장르 태그 + `⏱ 약 1분` + 난이도 별점 배지(★★★☆☆ ~ ★★★★★), `내 최고 기록` 골드 배지(기록이 있으면 자동 강조).
   - **카테고리 필터 바(히어로 바로 아래, 스크롤 시 상단 고정)**: `전체 · 🧩 퍼즐 · 🔫 슈팅 · 💥 서바이벌 · 🐟 타이쿤 · 🏃 러너` — 각 카테고리별 게임 수 배지 + 네온 액티브 상태.
-  - **검색 · 정렬**: 게임 이름/장르 실시간 검색, `추천 / 인기 / 신작` 정렬, 결과 수 표시, 결과 없음 빈 상태.
+  - **검색 · 정렬**: 게임 이름/장르 실시간 검색, **`인기 / 추천 / 신작` 정렬 — 기본은 `인기순`**, 결과 수 표시, 결과 없음 빈 상태.
+  - **클릭 기반 인기순 상위 노출(기본)**: 게임 카드(썸네일·제목·바로 플레이 버튼 중 아무 곳)를 클릭해 플레이할 때마다 `localStorage['joydrop.clicks.v1']`의 게임별 클릭 수가 +1 누적됩니다. 각 카드의 `data-base`(기본 인기 점수) + `data-weight`(클릭 가중치 10) × 클릭 수 = 인기 점수로 줄을 세워, 클릭이 많이 쌓인 게임일수록 자동으로 상단으로 올라옵니다. 카드마다 `🔥 N` 클릭 카운터가 표시되며, 뒤로 가기(`pageshow`)·다른 탭(`storage`)·탭 복귀(`visibilitychange`) 때도 최신 클릭 수로 다시 정렬됩니다. 정적 사이트라 클릭 수는 방문자 브라우저별로 저장됩니다.
   - 모바일에서는 카테고리 탭이 가로 스와이프(스냅)로 정렬되고, 검색·정렬은 아래 줄에 깔끔하게 배치.
   - 각 카드에는 `localStorage`에서 읽어 온 **내 최고 기록**(최고 점수 / 최고 판매액 / 최고 스테이지 / 최고 점수 / 최고 생존 시간)이 표시됩니다.
 - **게임 페이지 상단 바**: 모든 게임 위에 고정된 슬림 글래스 **JoyDrop 바** — `JoyDrop` 로고(허브로 이동) + **다른 게임 바로 해보기 칩 4개**(현재 게임은 네온 그라데이션 강조, 좁은 폰에서는 현재 칩만 숨기고 나머지는 가로 스크롤).
@@ -110,6 +115,19 @@ arcade-site/
 - `sitemap.xml` · `assets/card-*.jpg` · `assets/og-*.png` · 허브 카드 3장(07·08·09) · `about/` 목록 · `og-joydrop.png`(9종 필) 갱신.
 - 검증 API: `__NEONSTACK__.getState()`(NEON TOWER STACK), `__BLOCK2048__.state`(NEON BLOCK 2048), `__DODGE__.state`(NEON DODGE).
 
+## 2-4. 10·11호 일괄 편입 + 클릭 기반 인기순 (2026-12-28)
+
+| 슬러그 | 게임 | 장르 | 원본 | 최고 기록 키 · 허브 표시 |
+|---|---|---|---|---|
+| `neon-snake` | 🐍 **NEON SNAKE DX** (네온 아레나 스네이크 · 배틀 로얄) | 서바이벌 | `work/side-hustle/html5-snake/` | `neonsnake.save.v1` → `bestScore` → `최고 N점` |
+| `neon-striker` | ✈️ **NEON STRIKER 1999** (레트로 전투기 탄막 슈팅) | 슈팅 | `work/side-hustle/html5-striker/` | `neonstriker.save.v1` → `best` → `최고 N점` |
+
+- 전 게임 `badge-guard.js`·`arcade-bar.css`(540:840 `#stage` 규칙 공유)·`refresh_bars.py`로 11종 상단 바·게임 간 링크 반영(카테고리 자동 집계: 전체 11 · 퍼즐 4 · 슈팅 2 · 서바이벌 3 · 타이쿤 1 · 러너 1).
+- `sitemap.xml` · `assets/card-*.jpg` · `assets/og-*.png` · 허브 카드 2장(10·11) · `about/` 목록 · `og-joydrop.png`(11종 필) 갱신.
+- 허브 기본 정렬을 **인기순**으로 변경 — `data-base` + `data-weight × localStorage['joydrop.clicks.v1'][slug]` 점수 내림차순, 카드 클릭 시 실시간 누적·재정렬, `추천/신작` 버튼 유지.
+- 검증 API: `__SNAKE__.state`(NEON SNAKE DX), `__STRIKER__.state`(NEON STRIKER 1999).
+- `scripts/verify.py` **225/225 PASS**.
+
 ## 3. 게임 추가하는 법 (다음 게임)
 
 1. 새 게임 폴더를 `work/side-hustle/<새-게임>/`에서 `arcade-site/games/<slug>/`로 복사
@@ -136,12 +154,12 @@ python3 scripts/make_assets.py
 # 게임 페이지 패치 (이미 패치된 페이지는 건너뜀)
 python3 scripts/patch_games.py
 
-# Playwright 검증 (182 체크 → test/report.json, test/shots/*.png)
+# Playwright 검증 (225 체크 → test/report.json, test/shots/*.png)
 LD_LIBRARY_PATH=/workspace/tmp/aptx/root/usr/lib/x86_64-linux-gnu python3 scripts/verify.py
 ```
 
-검증 항목 요약: 전 페이지 200 · AdSense 스니펫 · `phj1212ky`/`모아툴`/`MoaTool` 잔존 0 · 허브 카드 9종·필터(퍼즐 4·슈팅 1·서바이벌 2·타이쿤 1·러너 1)·
-localStorage 최고 기록(9게임) · 9게임 × 데스크톱/모바일 상단 바·스테이지 배치·가로 넘침 0·PLAY 시작·콘솔 에러 0 ·
+검증 항목 요약: 전 페이지 200 · AdSense 스니펫 · `phj1212ky`/`모아툴`/`MoaTool` 잔존 0 · 허브 카드 11종·필터(퍼즐 4·슈팅 2·서바이벌 3·타이쿤 1·러너 1)·
+인기순 기본 정렬·클릭 누적 재정렬(225체크) · localStorage 최고 기록(11게임) · 11게임 × 데스크톱/모바일 상단 바·스테이지 배치·가로 넘침 0·PLAY 시작·콘솔 에러 0 ·
 게임 간 링크 내부 링크 · `ads.txt`/`robots.txt` · Netlify 배지 가드(주입 시뮬레이션 제거 확인).
 
 난이도·업그레이드 동작 확인용 API: `__NEON__.ramp/dangerY/dangerLimit/dropCooldown`(NEON MERGE), `__NEON__.ramp/baseSpeed`(RUNNER),
@@ -151,5 +169,5 @@ localStorage 최고 기록(9게임) · 9게임 × 데스크톱/모바일 상단 
 
 - GitHub `phj1212ky/arcade-games` (public) → Netlify 프로젝트 **`playjoydrop`** → https://playjoydrop.netlify.app
   (Netlify GitHub 연동, main 푸시마다 자동 배포)
-- 배포 후 확인: `/` · `/games/neon-merge/` · `/games/hoho-bungeoppang/` · `/games/gate-rush/` · `/games/neon-rooftop-run/` · `/games/neon-survivor/` · `/games/neon-breaker/` · `/games/neon-stack/` · `/games/neon-2048/` · `/games/neon-dodge/` · `/badge-guard.js` · `/ads.txt`
+- 배포 후 확인: `/` · `/games/neon-merge/` · `/games/hoho-bungeoppang/` · `/games/gate-rush/` · `/games/neon-rooftop-run/` · `/games/neon-survivor/` · `/games/neon-breaker/` · `/games/neon-stack/` · `/games/neon-2048/` · `/games/neon-dodge/` · `/games/neon-snake/` · `/games/neon-striker/` · `/badge-guard.js` · `/ads.txt`
 - AdSense: 같은 게시자 계정에서 사이트 `playjoydrop.netlify.app` 추가 + 검토 요청 (`ads.txt` 포함 확인)

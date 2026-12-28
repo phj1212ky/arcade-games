@@ -1,0 +1,55 @@
+NEON SNAKE DX — 네온 아레나 스네이크 (v1.0.0)
+==============================================
+
+An original neon battle-royale snake game for the browser.
+
+Code, game design (360° steering, boost that burns length, 14 aggressive AI snakes with
+cut-off interception and avoidance, kill bursts into energy orbs, electric wall, golden
+orb, chain multiplier, TOP 5 leaderboard, minimap), particles, UI and sound (synthesized
+live with the Web Audio API, including the background loop) are original work created
+for this game in December 2026.
+No third-party libraries, fonts, images, characters or audio files are used.
+No names, characters, graphics, sounds or UI of existing games are reproduced.
+(Inspired only by the public "eat and grow" snake genre; all code and art are original.)
+
+Engine ............ vanilla JavaScript + Canvas 2D + Web Audio API
+Input ............. mouse aim (desktop), touch drag virtual joystick (mobile),
+                    WASD / Arrow keys, boost by holding mouse click, Space, the on-screen
+                    BOOST button, or a second finger while dragging. P / Esc pauses, M mutes.
+Saving ............ best score, best length, best rank, total kills, runs, mute and
+                    language in localStorage key 'neonsnake.save.v1'
+                    (optional; degrades gracefully)
+Text .............. Korean (default) and English
+
+Controls
+  Steer ............. move the mouse | drag anywhere on the arena (virtual joystick)
+                      | WASD / Arrow keys
+  Boost ............. hold left mouse button | hold Space | hold BOOST button
+                      | hold a second finger while dragging (mobile)
+  Pause ............. pause button | P or Esc
+  Mute .............. speaker button | M
+  Language .......... English / 한국어 chip on the start screen
+  Start / retry ..... 플레이 시작 button | Enter or Space
+
+Rules
+  Arena ............. circular neon arena, radius 1,400 px. The electric wall kills on touch.
+  Movement .......... 360° steering, turn-rate limited (bigger snakes turn slower)
+  Boost ............. 1.7x speed, burns 6.5 length per second (drops orbs behind the tail),
+                      cannot boost below length 16
+  Orbs .............. eat energy cores (+1~3 length, +10 pts per mass × chain multiplier)
+  Chain ............. consecutive eats within 2.4s raise the score multiplier:
+                      x1 (1-4) · x2 (5-8) · x3 (9-12) · x4 (13-16) · x5 (17-20) · x6 (21+)
+  Golden orb ........ appears every 12-18s for 9s: +40 length, +400 pts × multiplier
+  Killing ........... your head touches an AI snake -> you die.
+                      An AI head touches your body -> that AI explodes into a heap of
+                      orbs (80% of its length, up to 90 orbs) + you get KILL +250 pts
+  Head-on ........... two heads collide -> both die
+  AI snakes ......... 14 rivals. 40% hunters (aggression 0.86-1.0). Spawn lengths:
+                      34% 14-30 · 27% 35-95 · 24% 105-220 · 15% giants 240-480.
+                      They eat, grow, avoid bodies/walls with turn-rate aware lookahead,
+                      hunt smaller snakes (players weighted), and boost to cut across
+                      your nose. Dead AI respawn in 1.0-2.2s.
+  Leaderboard ....... live TOP 5 (length) + your rank out of all living snakes
+  Minimap ........... bottom-right, shows all snakes, the golden orb and your view window
+
+© 2026 성하송 (Seongha Song). All rights reserved.

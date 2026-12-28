@@ -1,8 +1,8 @@
 {
   "summary": {
-    "passed": 182,
+    "passed": 225,
     "failed": 0,
-    "total": 182
+    "total": 225
   },
   "results": [
     {
@@ -266,7 +266,47 @@
       "detail": []
     },
     {
-      "name": "home 9 game cards",
+      "name": "/games/neon-snake/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-snake/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-snake/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-snake/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/games/neon-striker/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-striker/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-striker/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-striker/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "home 11 game cards",
       "ok": true,
       "detail": ""
     },
@@ -286,9 +326,10 @@
       ]
     },
     {
-      "name": "filter 슈팅 → only shooter card",
+      "name": "filter 슈팅 → only shooter cards",
       "ok": true,
       "detail": [
+        "shooter",
         "shooter"
       ]
     },
@@ -304,18 +345,21 @@
       "ok": true,
       "detail": [
         "survival",
+        "survival",
         "survival"
       ]
     },
     {
-      "name": "filter 전체 → 10 cards (9 + coming soon)",
+      "name": "filter 전체 → 12 cards (11 + coming soon)",
       "ok": true,
       "detail": [
-        "puzzle",
-        "cooking",
-        "shooter",
+        "survival",
         "runner",
         "survival",
+        "puzzle",
+        "shooter",
+        "cooking",
+        "shooter",
         "puzzle",
         "puzzle",
         "puzzle",
@@ -324,18 +368,100 @@
       ]
     },
     {
-      "name": "home shows personal bests",
+      "name": "home shows personal bests (11 games)",
+      "ok": true,
+      "detail": {
+        "survivor": "최고 생존 02:34",
+        "runner": "최고 2,345점",
+        "snake": "최고 3,210점",
+        "neon": "최고 1,234점",
+        "striker": "최고 4,567점",
+        "hoho": "최고 판매액 5,600원",
+        "gate": "최고 스테이지 3",
+        "breaker": "최고 3,456점",
+        "stack": "최고 2,345점",
+        "block2048": "최고 3,456점",
+        "dodge": "최고 생존 45.6초"
+      }
+    },
+    {
+      "name": "default sort = 인기순 (popular, pressed)",
       "ok": true,
       "detail": [
-        "최고 1,234점",
-        "최고 판매액 5,600원",
-        "최고 스테이지 3",
-        "최고 2,345점",
-        "최고 생존 02:34",
-        "최고 3,456점",
-        "최고 2,345점",
-        "최고 3,456점",
-        "최고 생존 45.6초"
+        "popular",
+        "true"
+      ]
+    },
+    {
+      "name": "popular default order = base popularity desc",
+      "ok": true,
+      "detail": [
+        "neon-survivor",
+        "neon-rooftop-run",
+        "neon-snake",
+        "neon-merge",
+        "neon-striker",
+        "hoho-bungeoppang",
+        "gate-rush",
+        "neon-breaker",
+        "neon-stack",
+        "neon-2048",
+        "neon-dodge"
+      ]
+    },
+    {
+      "name": "clicks in localStorage reorder popular list (neon-stack → #1)",
+      "ok": true,
+      "detail": [
+        "neon-stack",
+        "neon-survivor",
+        "neon-rooftop-run",
+        "neon-snake"
+      ]
+    },
+    {
+      "name": "click counter label reflects stored clicks",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "clicking a game card increments joydrop.clicks.v1",
+      "ok": true,
+      "detail": "{\"neon-dodge\":1}"
+    },
+    {
+      "name": "hub shows the recorded click count after returning",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "high click count lifts game to top of popular sort",
+      "ok": true,
+      "detail": [
+        "neon-dodge",
+        "neon-survivor",
+        "neon-rooftop-run",
+        "neon-snake"
+      ]
+    },
+    {
+      "name": "추천 sort still works (source order)",
+      "ok": true,
+      "detail": [
+        "neon-merge",
+        "hoho-bungeoppang",
+        "gate-rush",
+        "neon-rooftop-run"
+      ]
+    },
+    {
+      "name": "신작 sort still works (newest first)",
+      "ok": true,
+      "detail": [
+        "neon-striker",
+        "neon-snake",
+        "neon-dodge",
+        "neon-2048"
       ]
     },
     {
@@ -385,6 +511,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
@@ -393,6 +521,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -402,6 +532,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -457,6 +589,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
         "../neon-rooftop-run/",
@@ -465,6 +599,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -474,6 +610,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -524,6 +662,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../gate-rush/",
         "../neon-rooftop-run/",
@@ -532,6 +672,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../gate-rush/",
@@ -541,6 +683,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -596,6 +740,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../gate-rush/",
         "../neon-rooftop-run/",
@@ -604,6 +750,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../gate-rush/",
@@ -613,6 +761,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -663,6 +813,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
@@ -671,6 +823,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -680,6 +834,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -689,6 +845,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -744,6 +902,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../neon-rooftop-run/",
@@ -752,6 +912,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -761,6 +923,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -770,6 +934,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -820,6 +986,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -828,6 +996,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -837,6 +1007,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -892,6 +1064,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -900,6 +1074,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -909,6 +1085,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -959,6 +1137,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -967,6 +1147,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -976,6 +1158,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -1031,6 +1215,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -1039,6 +1225,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -1048,6 +1236,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -1098,6 +1288,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -1106,6 +1298,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -1115,6 +1309,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -1170,6 +1366,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -1178,6 +1376,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -1187,6 +1387,8 @@
         "../neon-stack/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -1237,6 +1439,8 @@
         "../neon-breaker/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -1245,6 +1449,8 @@
         "../neon-breaker/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -1254,6 +1460,8 @@
         "../neon-breaker/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -1309,6 +1517,8 @@
         "../neon-breaker/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -1317,6 +1527,8 @@
         "../neon-breaker/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -1326,6 +1538,8 @@
         "../neon-breaker/",
         "../neon-2048/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -1376,6 +1590,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -1384,6 +1600,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -1393,6 +1611,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -1448,6 +1668,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -1456,6 +1678,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -1465,6 +1689,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -1515,6 +1741,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-2048/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -1523,6 +1751,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-2048/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -1532,6 +1762,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-2048/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -1587,6 +1819,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-2048/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
@@ -1595,6 +1829,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-2048/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
@@ -1604,6 +1840,8 @@
         "../neon-breaker/",
         "../neon-stack/",
         "../neon-2048/",
+        "../neon-snake/",
+        "../neon-striker/",
         "../../"
       ]
     },
@@ -1614,6 +1852,308 @@
     },
     {
       "name": "neon-dodge [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-snake [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-snake [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 49,
+        "h": 748,
+        "w": 480.8,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-snake [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-snake [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-striker/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-striker/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-striker/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-snake [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-snake [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-snake [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-snake [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-snake [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 146.3,
+        "h": 597.3,
+        "w": 384,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-snake [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-snake [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-striker/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-striker/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-striker/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-snake [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-snake [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-striker [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-striker [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 49,
+        "h": 748,
+        "w": 480.8,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-striker [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-striker [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-snake/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-snake/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-striker [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-striker [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-striker [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-striker [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-striker [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 146.3,
+        "h": 597.3,
+        "w": 384,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-striker [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-striker [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-snake/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-snake/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
+        "../neon-breaker/",
+        "../neon-stack/",
+        "../neon-2048/",
+        "../neon-dodge/",
+        "../neon-snake/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-striker [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-striker [mobile] no console errors",
       "ok": true,
       "detail": []
     },
