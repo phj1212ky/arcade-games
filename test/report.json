@@ -1,0 +1,507 @@
+{
+  "summary": {
+    "passed": 73,
+    "failed": 0,
+    "total": 73
+  },
+  "results": [
+    {
+      "name": "/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/about/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/about/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/about/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/about/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/privacy/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/privacy/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/privacy/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/privacy/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/terms/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/terms/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/terms/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/terms/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/games/neon-merge/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-merge/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-merge/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-merge/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/games/hoho-bungeoppang/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/hoho-bungeoppang/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/hoho-bungeoppang/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/hoho-bungeoppang/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/games/gate-rush/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/gate-rush/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/gate-rush/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/gate-rush/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "home 3 game cards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "home AdSense slot script in head",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "filter 퍼즐 → only puzzle card",
+      "ok": true,
+      "detail": [
+        "puzzle"
+      ]
+    },
+    {
+      "name": "filter 슈팅 → only shooter card",
+      "ok": true,
+      "detail": [
+        "shooter"
+      ]
+    },
+    {
+      "name": "filter 전체 → 4 cards (3 + coming soon)",
+      "ok": true,
+      "detail": [
+        "puzzle",
+        "cooking",
+        "shooter",
+        "soon"
+      ]
+    },
+    {
+      "name": "home shows personal bests",
+      "ok": true,
+      "detail": [
+        "최고 1,234점",
+        "최고 판매액 5,600원",
+        "최고 스테이지 3"
+      ]
+    },
+    {
+      "name": "home mobile: no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-merge [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-merge [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 50,
+        "h": 746,
+        "w": 560,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-merge [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-merge [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../../",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-merge [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-merge [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-merge [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-merge [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 127.9,
+        "h": 634.1,
+        "w": 382,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-merge [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-merge [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../../",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-merge [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-merge [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "hoho-bungeoppang [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "hoho-bungeoppang [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 50,
+        "h": 746.0,
+        "w": 497.3,
+        "vh": 800
+      }
+    },
+    {
+      "name": "hoho-bungeoppang [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "hoho-bungeoppang [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../gate-rush/",
+        "../neon-merge/",
+        "../gate-rush/",
+        "../../",
+        "../neon-merge/",
+        "../gate-rush/",
+        "../../"
+      ]
+    },
+    {
+      "name": "hoho-bungeoppang [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "hoho-bungeoppang [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "hoho-bungeoppang [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "hoho-bungeoppang [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 158.5,
+        "h": 573,
+        "w": 382,
+        "vh": 844
+      }
+    },
+    {
+      "name": "hoho-bungeoppang [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "hoho-bungeoppang [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../gate-rush/",
+        "../neon-merge/",
+        "../gate-rush/",
+        "../../",
+        "../neon-merge/",
+        "../gate-rush/",
+        "../../"
+      ]
+    },
+    {
+      "name": "hoho-bungeoppang [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "hoho-bungeoppang [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "gate-rush [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "gate-rush [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 49,
+        "h": 748,
+        "w": 420.4,
+        "vh": 800
+      }
+    },
+    {
+      "name": "gate-rush [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "gate-rush [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../../"
+      ]
+    },
+    {
+      "name": "gate-rush [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "gate-rush [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "gate-rush [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "gate-rush [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 103.4,
+        "h": 683.1,
+        "w": 384,
+        "vh": 844
+      }
+    },
+    {
+      "name": "gate-rush [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "gate-rush [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../../"
+      ]
+    },
+    {
+      "name": "gate-rush [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "gate-rush [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "ads.txt 200 + publisher line",
+      "ok": true,
+      "detail": "google.com, pub-4272237842586103, DIRECT, f08c47fec0942fa0"
+    },
+    {
+      "name": "robots.txt 200 + sitemap",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

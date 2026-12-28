@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JoyDrop — 1분 킬링타임 무료 미니게임 아케이드</title>
+  <meta name="description" content="설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드 JoyDrop. 네온 머지 퍼즐 NEON MERGE, 겨울 포장마차 타이쿤 호호 붕어빵, 인스타 스타일 슈팅 GATE RUSH까지 — 한 판 1분, PC와 모바일 모두 OK!">
+  <meta name="keywords" content="무료 게임, 미니게임, 웹게임, HTML5 게임, 킬링타임, 퍼즐, 타이쿤, 슈팅, NEON MERGE, 호호 붕어빵, GATE RUSH, JoyDrop">
+  <link rel="canonical" href="https://joydrop.pages.dev/">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#0a0b1c">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JoyDrop">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="JoyDrop — 1분 킬링타임 무료 미니게임 아케이드">
+  <meta property="og:description" content="퍼즐 · 타이쿤 · 슈팅까지 — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 3종. 한 판 1분 킬링타임!">
+  <meta property="og:url" content="https://joydrop.pages.dev/">
+  <meta property="og:image" content="https://joydrop.pages.dev/assets/og-joydrop.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JoyDrop — 1분 킬링타임 무료 미니게임 아케이드">
+  <meta name="twitter:description" content="퍼즐 · 타이쿤 · 슈팅까지 — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 3종.">
+  <meta name="twitter:image" content="https://joydrop.pages.dev/assets/og-joydrop.png">
+
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://joydrop.pages.dev/#website",
+        "name": "JoyDrop",
+        "url": "https://joydrop.pages.dev/",
+        "inLanguage": "ko-KR",
+        "description": "설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드 — 퍼즐, 타이쿤, 슈팅 3종."
+      },
+      {
+        "@type": "ItemList",
+        "name": "JoyDrop 미니게임",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "NEON MERGE — 네온 물리 머지 퍼즐", "url": "https://joydrop.pages.dev/games/neon-merge/" },
+          { "@type": "ListItem", "position": 2, "name": "호호 붕어빵 — 겨울 포장마차 타이밍 아케이드", "url": "https://joydrop.pages.dev/games/hoho-bungeoppang/" },
+          { "@type": "ListItem", "position": 3, "name": "GATE RUSH: Squad Shooter — 게이트 슈터 아케이드", "url": "https://joydrop.pages.dev/games/gate-rush/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#games">게임 목록으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="JoyDrop 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="26" height="26"><use href="#jd-logo"/></svg>
+        </span>
+        <span class="brand-word">Joy<span>Drop</span></span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#games">🎮 게임 목록</a>
+        <a href="about/">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="jd-logo" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="jd-g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff4fd2"/>
+          <stop offset=".55" stop-color="#8f6bff"/>
+          <stop offset="1" stop-color="#3fe6ff"/>
+        </linearGradient>
+      </defs>
+      <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#jd-g)"/>
+      <path d="M22 24h20a10 10 0 0 1 10 10v3a6.4 6.4 0 0 1-12 3.4l-1.6-2.4H25.6L24 40.4A6.4 6.4 0 0 1 12 37v-3a10 10 0 0 1 10-10z" fill="#fff"/>
+      <path d="M21 29.5v6M18 32.5h6" stroke="#6a4bff" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="41.5" cy="31" r="2.4" fill="#6a4bff"/>
+      <circle cx="46.5" cy="35.6" r="2.4" fill="#6a4bff"/>
+    </symbol>
+  </svg>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">FREE MINI-GAME ARCADE · 1분 킬링타임</p>
+          <h1>한 판에 1분,<br><span class="grad">킬링타임</span>은 여기서.</h1>
+          <p class="lead">퍼즐 · 타이쿤 · 슈팅까지 — 설치도 회원가입도 없이 브라우저에서 바로 즐기는 무료 미니게임 3종. 잠깐의 틈, 스크롤 대신 한 판 어때요?</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#games">🎮 지금 바로 놀기</a>
+            <a class="btn btn-ghost" href="about/">JoyDrop은?</a>
+          </div>
+          <ul class="hero-chips" aria-label="JoyDrop 특징">
+            <li>⏱ 한 판 1분</li>
+            <li>📱 모바일 · PC</li>
+            <li>🚫 설치·가입 없음</li>
+            <li>✨ 100% 오리지널</li>
+          </ul>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <img class="hv hv1" src="assets/card-neon-merge.jpg" alt="" width="800" height="500">
+          <img class="hv hv2" src="assets/card-hoho-bungeoppang.jpg" alt="" width="800" height="538">
+          <img class="hv hv3" src="assets/card-gate-rush.jpg" alt="" width="800" height="500">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GAMES ================= -->
+    <section id="games" class="games">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>오늘 뭐 하고 놀지?</h2>
+          <p>장르를 골라 한 판 — 플레이 기록은 이 브라우저에만 저장돼요.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="장르 필터">
+          <button class="filter is-on" type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button class="filter" type="button" data-filter="puzzle" aria-pressed="false">🧩 퍼즐</button>
+          <button class="filter" type="button" data-filter="cooking" aria-pressed="false">🐟 타이쿤</button>
+          <button class="filter" type="button" data-filter="shooter" aria-pressed="false">🔫 슈팅</button>
+        </div>
+
+        <div class="cards">
+          <!-- NEON MERGE -->
+          <article class="card card-neon" data-genre="puzzle">
+            <a class="card-media" href="games/neon-merge/" aria-label="NEON MERGE 바로 플레이">
+              <img src="assets/card-neon-merge.jpg" alt="NEON MERGE 플레이 화면 — 빛나는 오브가 항아리 안에서 합쳐지는 장면" width="800" height="500">
+              <span class="tag tag-genre">🧩 퍼즐</span>
+              <span class="tag tag-time">⏱ 약 1분</span>
+            </a>
+            <div class="card-body">
+              <h3><a href="games/neon-merge/">NEON MERGE</a></h3>
+              <p class="card-sub">네온 물리 머지 퍼즐</p>
+              <p class="card-desc">빛나는 오브를 떨어뜨려 똑같은 것끼리 합치고, 콤보를 이어 최고 점수에 도전!</p>
+              <ul class="card-meta">
+                <li>🖱 드래그·탭 · ←→ / Space</li>
+                <li>🏆 <span data-best="neon">첫 도전을 기다려요</span></li>
+              </ul>
+              <a class="btn btn-play" href="games/neon-merge/">바로 플레이 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- 호호 붕어빵 -->
+          <article class="card card-hoho" data-genre="cooking">
+            <a class="card-media" href="games/hoho-bungeoppang/" aria-label="호호 붕어빵 바로 플레이">
+              <img src="assets/card-hoho-bungeoppang.jpg" alt="호호 붕어빵 플레이 화면 — 겨울밤 포장마차에서 붕어빵을 굽는 장면" width="800" height="538" loading="lazy">
+              <span class="tag tag-genre">🐟 타이쿤</span>
+              <span class="tag tag-time">⏱ 약 1분</span>
+            </a>
+            <div class="card-body">
+              <h3><a href="games/hoho-bungeoppang/">호호 붕어빵</a></h3>
+              <p class="card-sub">겨울 포장마차 타이밍 아케이드</p>
+              <p class="card-desc">반죽을 붓고 황금 구간에서 뒤집어 손님에게 서빙! 콤보와 FEVER로 전국구 맛집에 도전.</p>
+              <ul class="card-meta">
+                <li>👆 탭 · 1~6 키 · P 일시정지</li>
+                <li>🏆 <span data-best="hoho">첫 도전을 기다려요</span></li>
+              </ul>
+              <a class="btn btn-play" href="games/hoho-bungeoppang/">바로 플레이 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- GATE RUSH -->
+          <article class="card card-gate" data-genre="shooter">
+            <a class="card-media" href="games/gate-rush/" aria-label="GATE RUSH 바로 플레이">
+              <img src="assets/card-gate-rush.jpg" alt="GATE RUSH 플레이 화면 — 네온 도로 위에서 분대가 총을 쏘는 장면" width="800" height="500" loading="lazy">
+              <span class="tag tag-genre">🔫 슈팅</span>
+              <span class="tag tag-time">⏱ 약 1분</span>
+            </a>
+            <div class="card-body">
+              <h3><a href="games/gate-rush/">GATE RUSH</a></h3>
+              <p class="card-sub">Squad Shooter · 게이트 슈터</p>
+              <p class="card-desc">좌우로 움직이며 자동 사격! 게이트를 쏘고 통과해 분대를 불리고 보스를 격파하세요.</p>
+              <ul class="card-meta">
+                <li>🕹 드래그 · ←→ / A·D</li>
+                <li>🏆 <span data-best="gate">첫 도전을 기다려요</span></li>
+              </ul>
+              <a class="btn btn-play" href="games/gate-rush/">바로 플레이 <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <!-- COMING SOON -->
+          <article class="card card-soon" data-genre="soon">
+            <div class="soon-inner">
+              <span class="soon-badge">COMING SOON</span>
+              <h3>다음 게임도 준비 중!</h3>
+              <p>러너·퍼즐 장르의 새 미니게임이 차례로 합류해요.<br>조금만 기다려 주세요 🚀</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= WHY ================= -->
+    <section class="why">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>JoyDrop에서 이렇게 놀아요</h2>
+        </div>
+        <ul class="why-grid">
+          <li>
+            <span class="why-ic" aria-hidden="true">⚡</span>
+            <b>클릭 한 번, 바로 시작</b>
+            <p>설치·로그인 없이 게임 카드를 누르면 바로 플레이. 로딩도 짧아요.</p>
+          </li>
+          <li>
+            <span class="why-ic" aria-hidden="true">⏳</span>
+            <b>한 판 1분 킬링타임</b>
+            <p>출퇴근길, 대기 시간, 잠깐의 틈에 딱 맞는 짧은 라운드.</p>
+          </li>
+          <li>
+            <span class="why-ic" aria-hidden="true">🏆</span>
+            <b>기록은 내 브라우저에</b>
+            <p>최고 점수는 브라우저에만 저장 — 계정도, 개인정보도 필요 없어요.</p>
+          </li>
+          <li>
+            <span class="why-ic" aria-hidden="true">📱</span>
+            <b>PC·모바일 모두 OK</b>
+            <p>터치·마우스·키보드 지원. 세로 화면에 딱 맞춘 아케이드.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="JoyDrop 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="24" height="24"><use href="#jd-logo"/></svg>
+          </span>
+          <span class="brand-word">Joy<span>Drop</span></span>
+        </a>
+        <p>1분 킬링타임 무료 미니게임 아케이드</p>
+      </div>
+      <nav class="footer-nav" aria-label="바닥글 메뉴">
+        <a href="#games">게임 목록</a>
+        <a href="about/">소개</a>
+        <a href="privacy/">개인정보처리방침</a>
+        <a href="terms/">이용약관</a>
+        <a href="mailto:phj1212ky@gmail.com">문의</a>
+      </nav>
+      <p class="footer-copy">© 2026 JoyDrop · 모든 게임은 직접 만든 오리지널 작품입니다.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+    // ---- genre filter ----
+    var filters = document.querySelectorAll('.filter');
+    var cards = document.querySelectorAll('.card[data-genre]');
+    function applyFilter(key) {
+      filters.forEach(function (b) {
+        var on = b.getAttribute('data-filter') === key;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      cards.forEach(function (c) {
+        c.hidden = !(key === 'all' || c.getAttribute('data-genre') === key);
+      });
+    }
+    filters.forEach(function (b) {
+      b.addEventListener('click', function () { applyFilter(b.getAttribute('data-filter')); });
+    });
+
+    // ---- personal best (read from localStorage written by each game) ----
+    function read(key) {
+      try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
+    }
+    function setBest(kind, text) {
+      var el = document.querySelector('[data-best="' + kind + '"]');
+      if (el) el.textContent = text;
+    }
+    var nb = Number(read('neonmerge.best'));
+    if (nb > 0) setBest('neon', '최고 ' + nb.toLocaleString('ko-KR') + '점');
+    var hb = Number(read('hoho.best'));
+    if (hb > 0) setBest('hoho', '최고 판매액 ' + hb.toLocaleString('ko-KR') + '원');
+    var gs = read('gateRushSave_v1');
+    if (gs && Number(gs.bestStage) > 0) setBest('gate', '최고 스테이지 ' + Number(gs.bestStage));
+  })();
+  </script>
+</body>
+</html>

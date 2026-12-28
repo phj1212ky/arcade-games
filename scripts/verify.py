@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""JoyDrop arcade-site smoke check in headless Chromium (Playwright).
+
+Serves ../arcade-site on a local port and checks:
+  - every page returns 200, loads the AdSense snippet, has no MoaTool / phj1212ky leftovers
+  - landing hub: 3 game cards, genre filter, personal-best read from localStorage
+  - each game page: fixed JoyDrop bar + #stage fits below it (desktop & mobile), clicking
+    PLAY actually starts the game, "다른 게임" links point to the other games
+  - ads.txt served at /ads.txt with pub-4272237842586103
+"""
+import functools
+import http.server
+import json
+import os
+import sys
+import threading
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHOTS = os.path.join(ROOT, "test", "shots")
+os.makedirs(SHOTS, exist_ok=True)
+
+sys.path.insert(0, "/workspace/.local/lib/python3.12/site-packages")
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+LAUNCH_ARGS = ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--autoplay-policy=no-user-gesture-required"]
+PAGES = ["/", "/about/", "/privacy/", "/terms/", "/games/neon-merge/", "/games/hoho-bungeoppang/", "/games/gate-rush/"]
+GAMES = {"neon-merge": "__NEON__", "hoho-bungeoppang": "__HOHO__", "gate-rush": "__GATE__"}
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def start_server():
+    handler = functools.partial(Quiet, directory=ROOT)
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+results = []
+
+
+def check(name, ok, detail=""):
+    results.append({"name": name, "ok": bool(ok), "detail": detail})
+    print(("PASS " if ok else "FAIL ") + name + ((" — " + str(detail)) if detail else ""))
+
+
+def main():
+    srv = start_server()
+    url = f"http://127.0.0.1:{srv.server_address[1]}"
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True, args=LAUNCH_ARGS)
+
+        # ---------- 1. pages: 200, adsense, no leftovers, no console errors ----------
+        ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        page = ctx.new_page()
+        errors = []
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        for path in PAGES:
+            errors.clear()
+            resp = page.goto(url + path, wait_until="domcontentloaded")
+            page.wait_for_timeout(400)
+            check(f"{path} → 200", resp is not None and resp.status == 200, resp.status if resp else "no response")
+            html = page.content()
+            check(f"{path} AdSense snippet", "adsbygoogle.js?client=ca-pub-4272237842586103" in html)
+            html_wo_email = html.replace("phj1212ky@gmail.com", "")
+            check(f"{path} no phj1212ky / 모아툴 / MoaTool", all(x not in html_wo_email for x in ("phj1212ky", "모아툴", "MoaTool")))
+            # external script requests other than AdSense should be zero
+            real_err = [e for e in errors if "adsbygoogle" not in e.lower() and "pagead2" not in e.lower()]
+            check(f"{path} no console/page errors", not real_err, real_err[:2])
+
+        # ---------- 2. landing hub ----------
+        page.goto(url + "/", wait_until="domcontentloaded")
+        page.wait_for_timeout(300)
+        check("home 3 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 3)
+        check("home AdSense slot script in head", page.locator("head script[src*='adsbygoogle']").count() == 1)
+        page.screenshot(path=os.path.join(SHOTS, "home-desktop.png"), full_page=True)
+        # filter
+        page.click(".filter[data-filter='puzzle']")
+        vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
+        check("filter 퍼즐 → only puzzle card", vis == ["puzzle"], vis)
+        page.click(".filter[data-filter='shooter']")
+        vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
+        check("filter 슈팅 → only shooter card", vis == ["shooter"], vis)
+        page.click(".filter[data-filter='all']")
+        vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
+        check("filter 전체 → 4 cards (3 + coming soon)", len(vis) == 4, vis)
+
+        # best records from localStorage
+        page.evaluate("""() => {
+          localStorage.setItem('neonmerge.best', JSON.stringify(1234));
+          localStorage.setItem('hoho.best', JSON.stringify(5600));
+          localStorage.setItem('gateRushSave_v1', JSON.stringify({coins: 10, bestStage: 3, upg:{dmg:0,squad:0,coin:0}, muted:false, plays:2}));
+        }""")
+        page.reload(wait_until="domcontentloaded")
+        page.wait_for_timeout(300)
+        bests = page.eval_on_selector_all("[data-best]", "els => els.map(e => e.textContent)")
+        check("home shows personal bests", bests == ["최고 1,234점", "최고 판매액 5,600원", "최고 스테이지 3"], bests)
+        # mobile hub
+        mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+        mp = mctx.new_page()
+        mp.goto(url + "/", wait_until="domcontentloaded")
+        mp.wait_for_timeout(300)
+        overflow = mp.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+        check("home mobile: no horizontal overflow", overflow <= 1, overflow)
+        mp.screenshot(path=os.path.join(SHOTS, "home-mobile.png"), full_page=True)
+        mctx.close()
+
+        # ---------- 3. game pages: bar + stage fit + play ----------
+        for slug, api in GAMES.items():
+            for label, vp in (("desktop", {"width": 1280, "height": 800}), ("mobile", {"width": 390, "height": 844})):
+                c = browser.new_context(viewport=vp, device_scale_factor=2 if label == "mobile" else 1)
+                pg = c.new_page()
+                errs = []
+                pg.on("pageerror", lambda e: errs.append(str(e)))
+                pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+                pg.goto(f"{url}/games/{slug}/", wait_until="load")
+                pg.wait_for_timeout(500)
+
+                bar = pg.locator(".jd-bar").bounding_box()
+                st = pg.locator("#stage").bounding_box()
+                vh = vp["height"]
+                check(f"{slug} [{label}] jd-bar visible at top", bar is not None and bar["y"] == 0 and 40 <= bar["height"] <= 52, bar)
+                check(f"{slug} [{label}] #stage below bar & inside viewport",
+                      st is not None and st["y"] >= 44 and st["y"] + st["height"] <= vh + 0.5 and st["width"] > 200,
+                      {"y": round(st["y"], 1) if st else None, "h": round(st["height"], 1) if st else None, "w": round(st["width"], 1) if st else None, "vh": vh})
+                # horizontal overflow?
+                ov = pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+                check(f"{slug} [{label}] no horizontal overflow", ov <= 1, ov)
+                # other-game links
+                links = pg.eval_on_selector_all(".jd-bar a.jd-chip, .jd-more a, .game-links a, .site-links a", "els => els.map(e => e.getAttribute('href'))")
+                expect_ok = all(h and ("phj1212ky" not in h) and (h.startswith("../") or h.startswith("../../")) for h in links)
+                check(f"{slug} [{label}] other-game links present & internal", len(links) >= 2 and expect_ok, links)
+
+                # start the game with a real click on PLAY
+                pg.click("#btn-play")
+                pg.wait_for_timeout(500)
+                state = pg.evaluate(f"window.{api} && (window.{api}.state !== undefined ? window.{api}.state : (window.{api}.snapshot ? window.{api}.snapshot().state : null))")
+                check(f"{slug} [{label}] PLAY starts the game", state in ("playing", "play", 1, True) or str(state) == "playing", state)
+                pg.screenshot(path=os.path.join(SHOTS, f"{slug}-{label}.png"))
+                real_err = [e for e in errs if "adsbygoogle" not in e.lower() and "pagead2" not in e.lower() and "favicon" not in e.lower()]
+                check(f"{slug} [{label}] no console errors", not real_err, real_err[:2])
+                c.close()
+
+        # ---------- 4. ads.txt ----------
+        resp = page.request.get(url + "/ads.txt")
+        txt = resp.text()
+        check("ads.txt 200 + publisher line", resp.status == 200 and "google.com, pub-4272237842586103, DIRECT, f08c47fec0942fa0" in txt, txt.strip().splitlines()[-1])
+        resp = page.request.get(url + "/robots.txt")
+        check("robots.txt 200 + sitemap", resp.status == 200 and "https://joydrop.pages.dev/sitemap.xml" in resp.text())
+
+        browser.close()
+    srv.shutdown()
+
+    passed = sum(1 for r in results if r["ok"])
+    failed = [r for r in results if not r["ok"]]
+    out = {"passed": passed, "failed": len(failed), "total": len(results)}
+    with open(os.path.join(ROOT, "test", "report.json"), "w", encoding="utf-8") as f:
+        json.dump({"summary": out, "results": results}, f, ensure_ascii=False, indent=2)
+    print(f"\n== {passed}/{len(results)} checks passed, {len(failed)} failed")
+    if failed:
+        for r in failed:
+            print("FAILED:", r["name"], "—", r["detail"])
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

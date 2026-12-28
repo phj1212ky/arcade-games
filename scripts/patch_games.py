@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Apply the JoyDrop arcade-site patches to the copied game pages.
+
+Run after copying fresh game sources from ../html5-game, ../html5-korean-classic,
+../html5-shooter into ./games/<slug>/. Idempotent: skips files already patched.
+
+What it does for each game index.html:
+  * rewrites canonical / og:url / og:image / JSON-LD to https://joydrop.pages.dev
+  * adds the Google AdSense snippet (ca-pub-4272237842586103) to <head>
+  * loads ../arcade-bar.css and inserts the JoyDrop top bar (home + other-game chips)
+  * removes every MoaTool link; in-game "more games" rows point to the other JoyDrop games
+"""
+from pathlib import Path
+import re
+import sys
+
+HERE = Path(__file__).resolve().parent
+SITE = HERE.parent
+GAMES = SITE / "games"
+BASE = "https://joydrop.pages.dev"
+PUB = "ca-pub-4272237842586103"
+
+ADSENSE = (
+    '  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->\n'
+    f'  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={PUB}" crossorigin="anonymous"></script>\n'
+)
+
+GAME_META = {
+    "neon-merge": {
+        "cls": "game-neon",
+        "name": "NEON MERGE",
+        "icon": "✦",
+        "og": "og-neon-merge.png",
+    },
+    "hoho-bungeoppang": {
+        "cls": "game-hoho",
+        "name": "호호 붕어빵",
+        "icon": "🐟",
+        "og": "og-hoho-bungeoppang.png",
+    },
+    "gate-rush": {
+        "cls": "game-gate",
+        "name": "GATE RUSH",
+        "icon": "🔫",
+        "og": "og-gate-rush.png",
+    },
+}
+ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush"]
+
+
+def bar_html(current: str) -> str:
+    chips = []
+    for slug in ORDER:
+        m = GAME_META[slug]
+        label = f'{m["icon"]} {m["name"]}'
+        if slug == current:
+            chips.append(f'      <span class="jd-chip is-current" aria-current="page">{label}</span>')
+        else:
+            chips.append(f'      <a class="jd-chip is-next" href="../{slug}/">{label}</a>')
+    nav = "\n".join(chips)
+    return (
+        '  <!-- JoyDrop arcade bar -->\n'
+        '  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">\n'
+        '    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">\n'
+        '      <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>\n'
+        '    </a>\n'
+        '    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">\n'
+        f'{nav}\n'
+        '    </nav>\n'
+        '  </header>\n'
+    )
+
+
+def once(text: str, old: str, new: str, count: int = 1, label: str = "") -> str:
+    n = text.count(old)
+    if n != count:
+        raise SystemExit(f"patch failed ({label}): expected {count} occurrence(s), found {n}\n---\n{old[:160]}")
+    return text.replace(old, new)
+
+
+def must_absent(text: str, needle: str, slug: str):
+    if needle in text:
+        raise SystemExit(f"[{slug}] leftover forbidden string found: {needle!r}")
+
+
+def patch(slug: str):
+    p = GAMES / slug / "index.html"
+    s = p.read_text(encoding="utf-8")
+    if "jd-bar" in s:
+        print(f"[skip] {slug} already patched")
+        return
+    meta = GAME_META[slug]
+
+    # 1) body class
+    s = once(s, "<body>", f'<body class="{meta["cls"]}">', 1, f"{slug} body")
+
+    # 2) arcade-bar.css after style.css
+    s = once(
+        s,
+        '  <link rel="stylesheet" href="style.css">\n',
+        '  <link rel="stylesheet" href="style.css">\n  <link rel="stylesheet" href="../arcade-bar.css">\n',
+        1,
+        f"{slug} css",
+    )
+
+    # 3) AdSense snippet in <head> (hoho & gate already have it)
+    if "adsbygoogle.js" not in s:
+        s = once(s, "</head>", ADSENSE + "</head>", 1, f"{slug} adsense")
+
+    # 4) top bar after #bg
+    bg = '  <div id="bg" aria-hidden="true"></div>\n'
+    s = once(s, bg, bg + "\n" + bar_html(slug), 1, f"{slug} bar")
+
+    # ---- per game head + link rewrites ----
+    if slug == "neon-merge":
+        old_head = (
+            '  <meta name="theme-color" content="#05060f">\n'
+            '  <meta property="og:title" content="NEON MERGE — Physics Merge Puzzle">\n'
+            '  <meta property="og:description" content="Drop the orbs. Fuse the light. A 60-second neon physics merge arcade game.">\n'
+            '  <meta property="og:type" content="website">\n'
+        )
+        new_head = (
+            '  <meta name="theme-color" content="#05060f">\n'
+            f'  <link rel="canonical" href="{BASE}/games/neon-merge/">\n'
+            '  <meta property="og:title" content="NEON MERGE — Physics Merge Puzzle">\n'
+            '  <meta property="og:description" content="Drop the orbs. Fuse the light. A 60-second neon physics merge arcade game.">\n'
+            '  <meta property="og:type" content="website">\n'
+            f'  <meta property="og:url" content="{BASE}/games/neon-merge/">\n'
+            f'  <meta property="og:image" content="{BASE}/assets/og-neon-merge.png">\n'
+            '  <meta property="og:image:width" content="1200">\n'
+            '  <meta property="og:image:height" content="630">\n'
+            '  <meta name="twitter:card" content="summary_large_image">\n'
+            '  <meta name="twitter:title" content="NEON MERGE — Physics Merge Puzzle">\n'
+            '  <meta name="twitter:description" content="Drop the orbs. Fuse the light. A 60-second neon physics merge arcade game.">\n'
+            f'  <meta name="twitter:image" content="{BASE}/assets/og-neon-merge.png">\n'
+        )
+        s = once(s, old_head, new_head, 1, "neon head")
+        ld = (
+            '  <script type="application/ld+json">\n'
+            '  {"@context":"https://schema.org","@type":"VideoGame","name":"NEON MERGE",'
+            f'"url":"{BASE}/games/neon-merge/",'
+            '"description":"Fast neon physics merge puzzle: drop glowing orbs, fuse matching ones, chain combos and beat your best score.",'
+            '"genre":["Arcade","Puzzle"],"gamePlatform":["Web Browser"],"applicationCategory":"Game","operatingSystem":"Any",'
+            '"inLanguage":["en","ko"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},'
+            f'"publisher":{{"@type":"Organization","name":"JoyDrop","url":"{BASE}/"}}}}\n'
+            '  </script>\n'
+        )
+        s = once(s, "</head>", ld + "</head>", 1, "neon ld")
+        more = (
+            '\n        <nav class="jd-more" aria-label="다른 게임 바로 해보기">'
+            '<a href="../hoho-bungeoppang/">호호 붕어빵</a><span aria-hidden="true">·</span>'
+            '<a href="../gate-rush/">GATE RUSH</a><span aria-hidden="true">·</span>'
+            '<a href="../../">아케이드 홈</a></nav>'
+        )
+        s = once(
+            s,
+            '        <p class="keys-hint" data-i18n="keysHint">Enter / Space start · P pause · M mute</p>\n',
+            '        <p class="keys-hint" data-i18n="keysHint">Enter / Space start · P pause · M mute</p>' + more + "\n",
+            1,
+            "neon start more",
+        )
+        s = once(
+            s,
+            '        <p class="keys-hint" data-i18n="retryHint">Enter / Space to retry</p>\n',
+            '        <p class="keys-hint" data-i18n="retryHint">Enter / Space to retry</p>' + more + "\n",
+            1,
+            "neon over more",
+        )
+
+    elif slug == "hoho-bungeoppang":
+        s = once(
+            s,
+            '<link rel="canonical" href="https://phj1212ky.github.io/games/hoho-bungeoppang/">',
+            f'<link rel="canonical" href="{BASE}/games/hoho-bungeoppang/">',
+            1, "hoho canonical",
+        )
+        s = once(
+            s,
+            '<meta property="og:url" content="https://phj1212ky.github.io/games/hoho-bungeoppang/">',
+            f'<meta property="og:url" content="{BASE}/games/hoho-bungeoppang/">',
+            1, "hoho og:url",
+        )
+        s = once(
+            s,
+            '<meta property="og:image" content="https://phj1212ky.github.io/games/hoho-bungeoppang/cover.png">',
+            f'<meta property="og:image" content="{BASE}/assets/og-hoho-bungeoppang.png">\n  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">',
+            1, "hoho og:image",
+        )
+        s = once(
+            s,
+            '<meta name="twitter:image" content="https://phj1212ky.github.io/games/hoho-bungeoppang/cover.png">',
+            f'<meta name="twitter:image" content="{BASE}/assets/og-hoho-bungeoppang.png">',
+            1, "hoho tw:image",
+        )
+        s = once(
+            s,
+            '"url": "https://phj1212ky.github.io/games/hoho-bungeoppang/",',
+            f'"url": "{BASE}/games/hoho-bungeoppang/",',
+            1, "hoho ld url",
+        )
+        s = once(
+            s,
+            '"publisher": { "@type": "Organization", "name": "모아툴 (MoaTool)" }',
+            f'"publisher": {{ "@type": "Organization", "name": "JoyDrop", "url": "{BASE}/" }}',
+            1, "hoho ld publisher",
+        )
+        old_nav = (
+            '        <nav class="game-links" aria-label="더 보기">\n'
+            '          <a href="https://phj1212ky.github.io/" target="_blank" rel="noopener" data-i18n="linkHome">모아툴 홈</a>\n'
+            '          <span aria-hidden="true">·</span>\n'
+            '          <a href="https://phj1212ky.github.io/games/neon-merge/" target="_blank" rel="noopener">NEON MERGE</a>\n'
+            '        </nav>'
+        )
+        new_nav = (
+            '        <nav class="game-links" aria-label="다른 게임 바로 해보기">\n'
+            '          <a href="../neon-merge/">NEON MERGE</a>\n'
+            '          <span aria-hidden="true">·</span>\n'
+            '          <a href="../gate-rush/">GATE RUSH</a>\n'
+            '          <span aria-hidden="true">·</span>\n'
+            '          <a href="../../">JoyDrop 홈</a>\n'
+            '        </nav>'
+        )
+        s = once(s, old_nav, new_nav, 2, "hoho navs")
+
+    elif slug == "gate-rush":
+        if 'rel="canonical"' in s:
+            s = once(
+                s,
+                '<link rel="canonical" href="https://phj1212ky.github.io/games/gate-rush/">',
+                f'<link rel="canonical" href="{BASE}/games/gate-rush/">',
+                1, "gate canonical",
+            )
+        else:
+            s = once(
+                s,
+                '  <meta name="theme-color" content="#05060f">\n',
+                '  <meta name="theme-color" content="#05060f">\n'
+                f'  <link rel="canonical" href="{BASE}/games/gate-rush/">\n',
+                1, "gate canonical (insert)",
+            )
+        s = once(
+            s,
+            '<meta property="og:type" content="website">\n',
+            '<meta property="og:type" content="website">\n'
+            f'  <meta property="og:url" content="{BASE}/games/gate-rush/">\n'
+            f'  <meta property="og:image" content="{BASE}/assets/og-gate-rush.png">\n'
+            '  <meta property="og:image:width" content="1200">\n'
+            '  <meta property="og:image:height" content="630">\n',
+            1, "gate og",
+        )
+        s = once(
+            s,
+            '<meta name="twitter:description" content="Shoot the gates, grow your squad, shred the boss.">\n',
+            '<meta name="twitter:description" content="Shoot the gates, grow your squad, shred the boss.">\n'
+            f'  <meta name="twitter:image" content="{BASE}/assets/og-gate-rush.png">\n',
+            1, "gate tw:image",
+        )
+        s = once(
+            s,
+            '"name":"GATE RUSH: Squad Shooter","description":',
+            f'"name":"GATE RUSH: Squad Shooter","url":"{BASE}/games/gate-rush/","description":',
+            1, "gate ld url",
+        )
+        s = once(
+            s,
+            '"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}',
+            '"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},'
+            f'"publisher":{{"@type":"Organization","name":"JoyDrop","url":"{BASE}/"}}}}',
+            1, "gate ld publisher",
+        )
+        old_nav = (
+            '      <nav class="site-links" aria-label="More from MoaTool">\n'
+            '        <a href="https://phj1212ky.github.io/" target="_blank" rel="noopener">모아툴 홈</a>\n'
+            '        <a href="https://phj1212ky.github.io/games/neon-merge/" target="_blank" rel="noopener">NEON MERGE</a>\n'
+            '      </nav>'
+        )
+        new_nav = (
+            '      <nav class="site-links" aria-label="More games on JoyDrop">\n'
+            '        <a href="../neon-merge/">NEON MERGE</a>\n'
+            '        <a href="../hoho-bungeoppang/">호호 붕어빵</a>\n'
+            '        <a href="../../">JoyDrop 홈</a>\n'
+            '      </nav>'
+        )
+        s = once(s, old_nav, new_nav, 3, "gate navs")
+
+    # 5) forbidden leftovers
+    must_absent(s, "phj1212ky", slug)
+    must_absent(s, "모아툴", slug)
+    must_absent(s, "MoaTool", slug)
+
+    p.write_text(s, encoding="utf-8")
+    print(f"[ok]  {slug} patched ({len(s):,} chars)")
+
+
+if __name__ == "__main__":
+    for slug in (sys.argv[1:] or ORDER):
+        patch(slug)

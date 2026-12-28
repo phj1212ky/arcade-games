@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Build JoyDrop arcade-site image assets (card thumbnails + OG images).
+
+Sources live in sibling folders:
+  ../html5-game/            (NEON MERGE)
+  ../html5-korean-classic/  (호호 붕어빵)
+  ../html5-shooter/         (GATE RUSH)
+"""
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = Path(__file__).resolve().parent
+SITE = HERE.parent
+SH = SITE.parent  # work/side-hustle
+ASSETS = SITE / "assets"
+ASSETS.mkdir(parents=True, exist_ok=True)
+
+FONT_KR = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.ttf"
+
+
+def rgb(hexstr):
+    hexstr = hexstr.lstrip("#")
+    return tuple(int(hexstr[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def card(src, dst, width=800, quality=84):
+    im = Image.open(src).convert("RGB")
+    h = round(im.height * width / im.width)
+    im = im.resize((width, h), Image.LANCZOS)
+    im.save(dst, "JPEG", quality=quality, optimize=True, progressive=True)
+    print("card ", dst.name, im.size)
+
+
+def og_from_screen(src, dst):
+    im = Image.open(src).convert("RGB")
+    # center-crop to 1200:630 aspect, then resize
+    target = 1200 / 630
+    w, h = im.size
+    if w / h > target:
+        nw = round(h * target)
+        x = (w - nw) // 2
+        im = im.crop((x, 0, x + nw, h))
+    else:
+        nh = round(w / target)
+        y = (h - nh) // 2
+        im = im.crop((0, y, w, y + nh))
+    im = im.resize((1200, 630), Image.LANCZOS)
+    im.save(dst, "PNG", optimize=True)
+    print("og   ", dst.name, im.size)
+
+
+def og_brand(dst):
+    W, H = 1200, 630
+    base = Image.new("RGB", (W, H), rgb("#070917"))
+    # soft colour glows
+    glow = Image.new("RGB", (W, H), "#070917")
+    d = ImageDraw.Draw(glow)
+    d.ellipse((-160, -220, 520, 300), fill=rgb("#ff4fd2"))
+    d.ellipse((760, 360, 1420, 900), fill=rgb("#3fe6ff"))
+    d.ellipse((360, 240, 900, 760), fill=rgb("#7b52ff"))
+    glow = glow.filter(ImageFilter.GaussianBlur(150))
+    base = Image.blend(base, glow, 0.55)
+    d = ImageDraw.Draw(base)
+
+    # thin rounded frame
+    d.rounded_rectangle((26, 26, W - 26, H - 26), radius=34, outline=(255, 255, 255, 40), width=2)
+
+    f_brand = ImageFont.truetype(FONT_KR, 168)
+    f_sub = ImageFont.truetype(FONT_KR, 42)
+    f_pill = ImageFont.truetype(FONT_KR, 28)
+    f_small = ImageFont.truetype(FONT_KR, 25)
+
+    # brand wordmark with gradient fill
+    text = "JoyDrop"
+    bbox = d.textbbox((0, 0), text, font=f_brand, stroke_width=3)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    tx = (W - tw) // 2 - bbox[0]
+    ty = 108 - bbox[1]
+    mask = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(mask).text((tx, ty), text, font=f_brand, fill=255, stroke_width=3, stroke_fill=255)
+    grad = Image.new("RGB", (W, H), "#ffffff")
+    gd = ImageDraw.Draw(grad)
+    for x in range(W):
+        t = x / W
+        if t < 0.5:
+            c = [round(a + (b - a) * (t / 0.5)) for a, b in zip(rgb("#ff7ae0"), rgb("#a58bff"))]
+        else:
+            c = [round(a + (b - a) * ((t - 0.5) / 0.5)) for a, b in zip(rgb("#a58bff"), rgb("#62ecff"))]
+        gd.line([(x, 0), (x, H)], fill=tuple(c))
+    base.paste(grad, (0, 0), mask)
+
+    sub = "1분 킬링타임 무료 미니게임 아케이드"
+    sb = d.textbbox((0, 0), sub, font=f_sub)
+    d.text(((W - (sb[2] - sb[0])) // 2 - sb[0], 322), sub, font=f_sub, fill=rgb("#e9eeff"))
+
+    pills = [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547"), ("슈팅 · GATE RUSH", "#7dffb0")]
+    widths = []
+    for label, _ in pills:
+        b = d.textbbox((0, 0), label, font=f_pill)
+        widths.append(b[2] - b[0] + 56)
+    gap = 22
+    total = sum(widths) + gap * (len(pills) - 1)
+    x = (W - total) // 2
+    y0, y1 = 428, 500
+    for (label, col), pw in zip(pills, widths):
+        d.rounded_rectangle((x, y0, x + pw, y1), radius=36, fill=rgb("#11152c"), outline=rgb(col), width=3)
+        b = d.textbbox((0, 0), label, font=f_pill)
+        d.text((x + (pw - (b[2] - b[0])) // 2 - b[0], y0 + (y1 - y0 - (b[3] - b[1])) // 2 - b[1]), label, font=f_pill, fill=rgb("#ffffff"))
+        x += pw + gap
+
+    foot = "joydrop.pages.dev  ·  설치·회원가입 없이 브라우저에서 바로"
+    fb = d.textbbox((0, 0), foot, font=f_small)
+    d.text(((W - (fb[2] - fb[0])) // 2 - fb[0], 545), foot, font=f_small, fill=rgb("#9fb0d8"))
+
+    base.save(dst, "PNG", optimize=True)
+    print("og    dst", dst.name, base.size)
+
+
+if __name__ == "__main__":
+    card(SH / "html5-game/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-merge.jpg")
+    card(SH / "html5-korean-classic/screenshots/02-gameplay-desktop.png", ASSETS / "card-hoho-bungeoppang.jpg")
+    card(SH / "html5-shooter/screenshots/02-gameplay-desktop.png", ASSETS / "card-gate-rush.jpg")
+    og_brand(ASSETS / "og-joydrop.png")
+    og_from_screen(SH / "html5-game/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-merge.png")
+    Image.open(SH / "html5-korean-classic/cover.png").convert("RGB").save(ASSETS / "og-hoho-bungeoppang.png", "PNG", optimize=True)
+    print("og     og-hoho-bungeoppang.png copied")
+    og_from_screen(SH / "html5-shooter/screenshots/02-gameplay-desktop.png", ASSETS / "og-gate-rush.png")
