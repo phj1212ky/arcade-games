@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NEON SMASH — 하이퍼 네온 에어하키 | 아케이드 HTML5 웹게임</title>
+  <meta name="description" content="패들을 앞으로 밀치며 때리는 무료 HTML5 네온 에어하키. 파이어 스매시·커브 스핀·3목숨 무한 라운드, 스피드 링·범퍼·더블 퍽 이벤트로 손에 땀을 쥐는 1인 vs AI 아케이드. PC·모바일 즉시 플레이.">
+  <meta name="keywords" content="NEON SMASH, 하이퍼 네온 에어하키, 에어하키, 탁구 게임, 핑퐁, 아케이드 게임, HTML5 게임, 무료 웹게임, 킬링타임, 모바일 게임, 스매시, 커브 샷, 네온 게임">
+  <meta name="theme-color" content="#06031a">
+  <link rel="canonical" href="https://playjoydrop.netlify.app/games/neon-smash/">
+  <meta property="og:url" content="https://playjoydrop.netlify.app/games/neon-smash/">
+  <meta property="og:image" content="https://playjoydrop.netlify.app/assets/og-neon-smash.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="NEON SMASH — 하이퍼 네온 에어하키">
+  <meta property="og:description" content="밀치며 치면 파이어 스매시, 스치면 커브 스핀! 3목숨 무한 라운드 네온 에어하키.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON SMASH — 하이퍼 네온 에어하키">
+  <meta name="twitter:description" content="밀치며 치면 파이어 스매시, 스치면 커브 스핀! 3목숨 무한 라운드 네온 에어하키.">
+  <meta name="twitter:image" content="https://playjoydrop.netlify.app/assets/og-neon-smash.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2306031a'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%235ff3ff' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23ff5fe0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-bar.css">
+  <link rel="stylesheet" href="../../assets/next-game.css">
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "NEON SMASH",
+    "alternateName": "NEON SMASH: 하이퍼 네온 에어하키",
+    "url": "https://playjoydrop.netlify.app/games/neon-smash/",
+    "description": "1인 vs AI 네온 에어하키 아케이드. 패들을 앞으로 밀치며 맞히면 초고속 파이어 스매시, 비스듬히 스치면 커브 스핀 샷. 3목숨 서바이벌로 라운드 1~10+ 무한 챌린지에 도전하며, 스피드 링·범퍼·더블 퍽·무빙 게이트 이벤트가 등장한다.",
+    "genre": ["Arcade", "Sports", "Air Hockey"],
+    "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+    "inLanguage": ["ko", "en"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "JoyDrop", "url": "https://playjoydrop.netlify.app/" }
+  }
+  </script>
+  <script src="../../badge-guard.js"></script>
+</head>
+<body class="game-smash" data-state="start">
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- JoyDrop arcade bar -->
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+      <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
+    </a>
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+      <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
+      <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
+      <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
+      <a class="jd-chip is-next" href="../neon-breaker/">🧱 NEON BREAKER</a>
+      <a class="jd-chip is-next" href="../neon-stack/">🗼 NEON TOWER STACK</a>
+      <a class="jd-chip is-next" href="../neon-2048/">🔢 NEON BLOCK 2048</a>
+      <a class="jd-chip is-next" href="../neon-dodge/">🌀 NEON DODGE</a>
+      <a class="jd-chip is-next" href="../neon-snake/">🐍 NEON SNAKE DX</a>
+      <a class="jd-chip is-next" href="../neon-striker/">✈️ NEON STRIKER 1999</a>
+      <a class="jd-chip is-next" href="../neon-slug/">🔫 NEON SLUG</a>
+      <span class="jd-chip is-current" aria-current="page">⚡ NEON SMASH</span>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="540" height="840" aria-label="NEON SMASH 게임 화면"></canvas>
+
+    <div id="hud-btns">
+      <button id="btn-pause" class="icon-btn hidden" type="button" aria-label="일시정지" title="일시정지 (P)">
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.5"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.5"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.7 0-2.2L9.3 3.6c-.8-.5-1.8.1-1.8 1z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 (M)">
+        <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.2 9.1c1 .8 1.6 1.8 1.6 2.9s-.6 2.1-1.6 2.9"/>
+          <path class="line" d="M17.7 6.7c1.7 1.3 2.8 3.2 2.8 5.3s-1.1 4-2.8 5.3"/>
+        </svg>
+        <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6"/>
+        </svg>
+      </button>
+    </div>
+
+    <button id="btn-lang" class="chip" type="button" aria-label="Switch to English">English</button>
+
+    <!-- START -->
+    <section id="screen-start" class="screen">
+      <div class="screen-inner start-inner">
+        <div class="logo" aria-label="NEON SMASH">
+          <span class="logo-neon">N E O N</span>
+          <span class="logo-main">SMASH</span>
+          <span class="logo-sub" data-i18n="logoSub">하이퍼 네온 에어하키</span>
+        </div>
+        <p class="tagline" data-i18n="tagline">패들을 앞으로 밀치며 때려라! 파이어 스매시와 커브로 AI를 뚫어라.</p>
+
+        <div class="how" role="list">
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/><path d="M4.2 12H1.8M22.2 12h-2.4M2.6 9.8L1.8 12l.8 2.2M21.4 9.8l.8 2.2-.8 2.2"/></svg></div>
+            <b data-i18n="how1t">패들 이동</b>
+            <span data-i18n="how1d">드래그 · 마우스 · 방향키</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V8.5"/><path d="M12 3.2l3.6 5.4h-2.2l2.2 3.4h-7.2l2.2-3.4H8.4z"/><path d="M6.5 19.5l-2-2.2M17.5 19.5l2-2.2"/></svg></div>
+            <b data-i18n="how2t">파이어 스매시</b>
+            <span data-i18n="how2d">앞으로 밀치며 맞히면 초고속!</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20c1.5-6.5 5.5-8.5 9.5-8.5 2.2 0 3.8-1.2 4.5-3.5"/><path d="M16 4.5l3.2 3.5-3.6 2.8"/><circle cx="5" cy="20" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+            <b data-i18n="how3t">커브 스핀</b>
+            <span data-i18n="how3d">비스듬히 스치면 휘어지는 샷</span>
+          </div>
+        </div>
+
+        <div class="feats" role="list">
+          <span class="feat feat-pink" role="listitem" data-i18n="feat1">3목숨 서바이벌</span>
+          <span class="feat feat-gold" role="listitem" data-i18n="feat2">무한 라운드 10+</span>
+          <span class="feat feat-cyan" role="listitem" data-i18n="feat3">스피드 링 · 범퍼 · 더블 퍽</span>
+        </div>
+
+        <div class="best-line">
+          <span data-i18n="bestRound">최고 라운드</span> <strong id="start-best-round">0</strong>
+          <span class="sep">·</span>
+          <span data-i18n="bestStreak">최고 연승</span> <strong id="start-best-streak">0</strong>
+          <span class="sep">·</span>
+          <span data-i18n="bestScore">최고 점수</span> <strong id="start-best-score">0</strong>
+        </div>
+        <div class="start-btns">
+          <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">스매시 시작</button>
+        </div>
+        <p class="keys-hint" data-i18n="keysHint">드래그/마우스 · WASD/방향키 · Space 대시 · P 일시정지 · M 소리</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- PAUSE -->
+    <section id="screen-pause" class="screen hidden" aria-live="polite">
+      <div class="screen-inner">
+        <h2 class="heading" data-i18n="paused">일시정지</h2>
+        <p class="pause-note" data-i18n="pauseNote">잠깐 숨을 고르는 중…</p>
+        <div class="start-btns">
+          <button id="btn-resume" class="btn btn-primary" type="button" data-i18n="resume">계속하기</button>
+          <button id="btn-restart-pause" class="btn btn-ghost" type="button" data-i18n="restart">처음부터</button>
+        </div>
+        <button id="btn-menu-pause" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+        <p class="keys-hint" data-i18n="pauseHint">P / Esc 로 계속하기</p>
+      </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="screen-over" class="screen hidden" aria-live="polite">
+      <div class="screen-inner over-inner">
+        <div id="new-best" class="badge hidden" data-i18n="newBest">신기록!</div>
+        <h2 class="heading" data-i18n="gameOver">GAME OVER</h2>
+        <p id="over-reason" class="pause-note" data-i18n="overReason">3목숨을 모두 잃었어요!</p>
+        <div class="result">
+          <div class="result-col"><span data-i18n="finalRound">도달 라운드</span><strong id="final-round">1</strong></div>
+          <div class="result-col"><span data-i18n="finalScore">점수</span><strong id="final-score">0</strong></div>
+          <div class="result-col"><span data-i18n="maxStreak">최고 연승</span><strong id="final-streak">0</strong></div>
+        </div>
+        <div class="best-line">
+          <span data-i18n="bestRound">최고 라운드</span> <strong id="final-best-round">0</strong>
+          <span class="sep">·</span>
+          <span data-i18n="bestStreak">최고 연승</span> <strong id="final-best-streak">0</strong>
+          <span class="sep">·</span>
+          <span data-i18n="bestScore">최고 점수</span> <strong id="final-best-score">0</strong>
+        </div>
+        <div class="start-btns">
+          <button id="btn-retry" class="btn btn-primary" type="button" data-i18n="retry">한 판 더!</button>
+        </div>
+        <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p style="color:#fff;text-align:center;padding:2em">NEON SMASH는 JavaScript가 켜져 있어야 실행됩니다.</p></noscript>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="../../assets/count.js" defer></script>
+  <script src="../../assets/next-game.js" defer></script>
+</body>
+</html>

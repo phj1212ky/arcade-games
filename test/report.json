@@ -1,8 +1,8 @@
 {
   "summary": {
-    "passed": 225,
+    "passed": 348,
     "failed": 0,
-    "total": 225
+    "total": 348
   },
   "results": [
     {
@@ -306,7 +306,47 @@
       "detail": []
     },
     {
-      "name": "home 11 game cards",
+      "name": "/games/neon-slug/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-slug/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-slug/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-slug/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/games/neon-smash/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-smash/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-smash/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-smash/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "home 13 game cards",
       "ok": true,
       "detail": ""
     },
@@ -314,6 +354,24 @@
       "name": "home AdSense slot script in head",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "home hub.js loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "filter counts reflect 13 games (incl. action 1)",
+      "ok": true,
+      "detail": {
+        "all": "13",
+        "puzzle": "4",
+        "shooter": "3",
+        "survival": "3",
+        "cooking": "1",
+        "runner": "1",
+        "action": "1"
+      }
     },
     {
       "name": "filter 퍼즐 → only puzzle cards",
@@ -326,11 +384,19 @@
       ]
     },
     {
-      "name": "filter 슈팅 → only shooter cards",
+      "name": "filter 슈팅 → 3 shooter cards incl. NEON SLUG",
       "ok": true,
       "detail": [
         "shooter",
+        "shooter",
         "shooter"
+      ]
+    },
+    {
+      "name": "filter 액션 → NEON SMASH only",
+      "ok": true,
+      "detail": [
+        "neon-smash"
       ]
     },
     {
@@ -350,25 +416,12 @@
       ]
     },
     {
-      "name": "filter 전체 → 12 cards (11 + coming soon)",
+      "name": "filter 전체 → 14 cards (13 + coming soon)",
       "ok": true,
-      "detail": [
-        "survival",
-        "runner",
-        "survival",
-        "puzzle",
-        "shooter",
-        "cooking",
-        "shooter",
-        "puzzle",
-        "puzzle",
-        "puzzle",
-        "survival",
-        "soon"
-      ]
+      "detail": 14
     },
     {
-      "name": "home shows personal bests (11 games)",
+      "name": "home shows personal bests (13 games)",
       "ok": true,
       "detail": {
         "survivor": "최고 생존 02:34",
@@ -376,7 +429,9 @@
         "snake": "최고 3,210점",
         "neon": "최고 1,234점",
         "striker": "최고 4,567점",
+        "slug": "최고 5,678점",
         "hoho": "최고 판매액 5,600원",
+        "smash": "최고 6,789점",
         "gate": "최고 스테이지 3",
         "breaker": "최고 3,456점",
         "stack": "최고 2,345점",
@@ -393,24 +448,28 @@
       ]
     },
     {
-      "name": "popular default order = base popularity desc",
+      "name": "static popular.json fallback order applied",
       "ok": true,
       "detail": [
         "neon-survivor",
         "neon-rooftop-run",
         "neon-snake",
         "neon-merge",
-        "neon-striker",
-        "hoho-bungeoppang",
-        "gate-rush",
-        "neon-breaker",
-        "neon-stack",
-        "neon-2048",
-        "neon-dodge"
+        "neon-striker"
       ]
     },
     {
-      "name": "clicks in localStorage reorder popular list (neon-stack → #1)",
+      "name": "static popular.json covers 13 slugs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "popular hint explains global count fallback",
+      "ok": true,
+      "detail": "전체 방문자 클릭이 인기순에 반영돼요 · 카드를 누르면 바로 플레이"
+    },
+    {
+      "name": "local clicks lift a game in popular sort (neon-stack ×20 → #1)",
       "ok": true,
       "detail": [
         "neon-stack",
@@ -422,7 +481,7 @@
     {
       "name": "click counter label reflects stored clicks",
       "ok": true,
-      "detail": "8"
+      "detail": "20"
     },
     {
       "name": "clicking a game card increments joydrop.clicks.v1",
@@ -430,19 +489,24 @@
       "detail": "{\"neon-dodge\":1}"
     },
     {
+      "name": "hub click sends sendBeacon POST /api/popular (src hub)",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-dodge",
+          "src": "hub"
+        }
+      ]
+    },
+    {
+      "name": "hub click marks session so game page does not double count",
+      "ok": true,
+      "detail": "hub"
+    },
+    {
       "name": "hub shows the recorded click count after returning",
       "ok": true,
       "detail": "1"
-    },
-    {
-      "name": "high click count lifts game to top of popular sort",
-      "ok": true,
-      "detail": [
-        "neon-dodge",
-        "neon-survivor",
-        "neon-rooftop-run",
-        "neon-snake"
-      ]
     },
     {
       "name": "추천 sort still works (source order)",
@@ -455,13 +519,13 @@
       ]
     },
     {
-      "name": "신작 sort still works (newest first)",
+      "name": "신작 sort still works (newest first: SMASH, SLUG)",
       "ok": true,
       "detail": [
+        "neon-smash",
+        "neon-slug",
         "neon-striker",
-        "neon-snake",
-        "neon-dodge",
-        "neon-2048"
+        "neon-snake"
       ]
     },
     {
@@ -470,9 +534,59 @@
       "detail": 0
     },
     {
+      "name": "static fallback hub: no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
       "name": "home mobile: no horizontal overflow",
       "ok": true,
       "detail": 0
+    },
+    {
+      "name": "live /api/popular global scores reorder the hub (dodge → #1)",
+      "ok": true,
+      "detail": [
+        "neon-dodge",
+        "neon-survivor",
+        "neon-rooftop-run",
+        "hoho-bungeoppang"
+      ]
+    },
+    {
+      "name": "live hint shows global click total + weekly #1",
+      "ok": true,
+      "detail": "전체 방문자 클릭 49회 집계 · 이번 주 1위 NEON DODGE"
+    },
+    {
+      "name": "live snapshot cached in localStorage (10-min TTL)",
+      "ok": true,
+      "detail": "{\"ts\":1798439067601,\"data\":{\"v\":1,\"updatedAt\":\"2026-12-28T06:10:00Z\",\"scores\":{\""
+    },
+    {
+      "name": "localStorage cache fallback keeps last live order when fetch fails",
+      "ok": true,
+      "detail": [
+        "neon-dodge",
+        "neon-survivor",
+        "neon-rooftop-run",
+        "hoho-bungeoppang"
+      ]
+    },
+    {
+      "name": "recommendation click sends beacon (src recommend)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "recommendation click marks target session as recommend",
+      "ok": true,
+      "detail": "recommend"
+    },
+    {
+      "name": "direct play count.js does not double count after recommendation",
+      "ok": true,
+      "detail": []
     },
     {
       "name": "neon-merge [desktop] jd-bar visible at top",
@@ -502,40 +616,38 @@
     {
       "name": "neon-merge [desktop] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-merge [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-stack/?from=neon-merge&pos=start",
+            "slug": "neon-stack"
+          },
+          {
+            "href": "../neon-2048/?from=neon-merge&pos=start",
+            "slug": "neon-2048"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-stack/?from=neon-merge&pos=over",
+            "slug": "neon-stack"
+          },
+          {
+            "href": "../neon-2048/?from=neon-merge&pos=over",
+            "slug": "neon-2048"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-merge [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-merge [desktop] Netlify badge guard removes injected frame",
@@ -546,6 +658,16 @@
       "name": "neon-merge [desktop] PLAY starts the game",
       "ok": true,
       "detail": "playing"
+    },
+    {
+      "name": "neon-merge [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-merge",
+          "src": "play"
+        }
+      ]
     },
     {
       "name": "neon-merge [desktop] no console errors",
@@ -580,40 +702,38 @@
     {
       "name": "neon-merge [mobile] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-merge [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-stack/?from=neon-merge&pos=start",
+            "slug": "neon-stack"
+          },
+          {
+            "href": "../neon-2048/?from=neon-merge&pos=start",
+            "slug": "neon-2048"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-stack/?from=neon-merge&pos=over",
+            "slug": "neon-stack"
+          },
+          {
+            "href": "../neon-2048/?from=neon-merge&pos=over",
+            "slug": "neon-2048"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-merge [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-merge [mobile] PLAY starts the game",
@@ -653,40 +773,38 @@
     {
       "name": "hoho-bungeoppang [desktop] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "hoho-bungeoppang [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-dodge/?from=hoho-bungeoppang&pos=start",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-merge/?from=hoho-bungeoppang&pos=start",
+            "slug": "neon-merge"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-dodge/?from=hoho-bungeoppang&pos=over",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-merge/?from=hoho-bungeoppang&pos=over",
+            "slug": "neon-merge"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hoho-bungeoppang [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "hoho-bungeoppang [desktop] Netlify badge guard removes injected frame",
@@ -697,6 +815,16 @@
       "name": "hoho-bungeoppang [desktop] PLAY starts the game",
       "ok": true,
       "detail": "playing"
+    },
+    {
+      "name": "hoho-bungeoppang [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "hoho-bungeoppang",
+          "src": "play"
+        }
+      ]
     },
     {
       "name": "hoho-bungeoppang [desktop] no console errors",
@@ -731,40 +859,38 @@
     {
       "name": "hoho-bungeoppang [mobile] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "hoho-bungeoppang [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-dodge/?from=hoho-bungeoppang&pos=start",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-merge/?from=hoho-bungeoppang&pos=start",
+            "slug": "neon-merge"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-dodge/?from=hoho-bungeoppang&pos=over",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-merge/?from=hoho-bungeoppang&pos=over",
+            "slug": "neon-merge"
+          }
+        ]
+      }
+    },
+    {
+      "name": "hoho-bungeoppang [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "hoho-bungeoppang [mobile] PLAY starts the game",
@@ -804,51 +930,38 @@
     {
       "name": "gate-rush [desktop] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 27
+    },
+    {
+      "name": "gate-rush [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-survivor/?from=gate-rush&pos=start",
+            "slug": "neon-survivor"
+          },
+          {
+            "href": "../neon-striker/?from=gate-rush&pos=start",
+            "slug": "neon-striker"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-survivor/?from=gate-rush&pos=over",
+            "slug": "neon-survivor"
+          },
+          {
+            "href": "../neon-striker/?from=gate-rush&pos=over",
+            "slug": "neon-striker"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gate-rush [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "gate-rush [desktop] Netlify badge guard removes injected frame",
@@ -859,6 +972,16 @@
       "name": "gate-rush [desktop] PLAY starts the game",
       "ok": true,
       "detail": "playing"
+    },
+    {
+      "name": "gate-rush [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "gate-rush",
+          "src": "play"
+        }
+      ]
     },
     {
       "name": "gate-rush [desktop] no console errors",
@@ -893,51 +1016,38 @@
     {
       "name": "gate-rush [mobile] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 27
+    },
+    {
+      "name": "gate-rush [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-survivor/?from=gate-rush&pos=start",
+            "slug": "neon-survivor"
+          },
+          {
+            "href": "../neon-striker/?from=gate-rush&pos=start",
+            "slug": "neon-striker"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-survivor/?from=gate-rush&pos=over",
+            "slug": "neon-survivor"
+          },
+          {
+            "href": "../neon-striker/?from=gate-rush&pos=over",
+            "slug": "neon-striker"
+          }
+        ]
+      }
+    },
+    {
+      "name": "gate-rush [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "gate-rush [mobile] PLAY starts the game",
@@ -977,40 +1087,38 @@
     {
       "name": "neon-rooftop-run [desktop] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-rooftop-run [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-dodge/?from=neon-rooftop-run&pos=start",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-snake/?from=neon-rooftop-run&pos=start",
+            "slug": "neon-snake"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-dodge/?from=neon-rooftop-run&pos=over",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-snake/?from=neon-rooftop-run&pos=over",
+            "slug": "neon-snake"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-rooftop-run [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-rooftop-run [desktop] Netlify badge guard removes injected frame",
@@ -1021,6 +1129,16 @@
       "name": "neon-rooftop-run [desktop] PLAY starts the game",
       "ok": true,
       "detail": "playing"
+    },
+    {
+      "name": "neon-rooftop-run [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-rooftop-run",
+          "src": "play"
+        }
+      ]
     },
     {
       "name": "neon-rooftop-run [desktop] no console errors",
@@ -1055,40 +1173,38 @@
     {
       "name": "neon-rooftop-run [mobile] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-rooftop-run [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-dodge/?from=neon-rooftop-run&pos=start",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-snake/?from=neon-rooftop-run&pos=start",
+            "slug": "neon-snake"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-dodge/?from=neon-rooftop-run&pos=over",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-snake/?from=neon-rooftop-run&pos=over",
+            "slug": "neon-snake"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-rooftop-run [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-rooftop-run [mobile] PLAY starts the game",
@@ -1128,40 +1244,38 @@
     {
       "name": "neon-survivor [desktop] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-survivor [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-breaker/?from=neon-survivor&pos=start",
+            "slug": "neon-breaker"
+          },
+          {
+            "href": "../neon-dodge/?from=neon-survivor&pos=start",
+            "slug": "neon-dodge"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-breaker/?from=neon-survivor&pos=over",
+            "slug": "neon-breaker"
+          },
+          {
+            "href": "../neon-dodge/?from=neon-survivor&pos=over",
+            "slug": "neon-dodge"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-survivor [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-survivor [desktop] Netlify badge guard removes injected frame",
@@ -1172,6 +1286,16 @@
       "name": "neon-survivor [desktop] PLAY starts the game",
       "ok": true,
       "detail": "playing"
+    },
+    {
+      "name": "neon-survivor [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-survivor",
+          "src": "play"
+        }
+      ]
     },
     {
       "name": "neon-survivor [desktop] no console errors",
@@ -1206,40 +1330,38 @@
     {
       "name": "neon-survivor [mobile] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-survivor [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-breaker/?from=neon-survivor&pos=start",
+            "slug": "neon-breaker"
+          },
+          {
+            "href": "../neon-dodge/?from=neon-survivor&pos=start",
+            "slug": "neon-dodge"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-breaker/?from=neon-survivor&pos=over",
+            "slug": "neon-breaker"
+          },
+          {
+            "href": "../neon-dodge/?from=neon-survivor&pos=over",
+            "slug": "neon-dodge"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-survivor [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-survivor [mobile] PLAY starts the game",
@@ -1279,40 +1401,38 @@
     {
       "name": "neon-breaker [desktop] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-breaker [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../gate-rush/?from=neon-breaker&pos=start",
+            "slug": "gate-rush"
+          },
+          {
+            "href": "../neon-2048/?from=neon-breaker&pos=start",
+            "slug": "neon-2048"
+          }
+        ],
+        "over": [
+          {
+            "href": "../gate-rush/?from=neon-breaker&pos=over",
+            "slug": "gate-rush"
+          },
+          {
+            "href": "../neon-2048/?from=neon-breaker&pos=over",
+            "slug": "neon-2048"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-breaker [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-breaker [desktop] Netlify badge guard removes injected frame",
@@ -1323,6 +1443,16 @@
       "name": "neon-breaker [desktop] PLAY starts the game",
       "ok": true,
       "detail": "playing"
+    },
+    {
+      "name": "neon-breaker [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-breaker",
+          "src": "play"
+        }
+      ]
     },
     {
       "name": "neon-breaker [desktop] no console errors",
@@ -1357,40 +1487,38 @@
     {
       "name": "neon-breaker [mobile] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-breaker [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../gate-rush/?from=neon-breaker&pos=start",
+            "slug": "gate-rush"
+          },
+          {
+            "href": "../neon-2048/?from=neon-breaker&pos=start",
+            "slug": "neon-2048"
+          }
+        ],
+        "over": [
+          {
+            "href": "../gate-rush/?from=neon-breaker&pos=over",
+            "slug": "gate-rush"
+          },
+          {
+            "href": "../neon-2048/?from=neon-breaker&pos=over",
+            "slug": "neon-2048"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-breaker [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-breaker [mobile] PLAY starts the game",
@@ -1430,40 +1558,38 @@
     {
       "name": "neon-stack [desktop] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-stack [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-merge/?from=neon-stack&pos=start",
+            "slug": "neon-merge"
+          },
+          {
+            "href": "../neon-2048/?from=neon-stack&pos=start",
+            "slug": "neon-2048"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-merge/?from=neon-stack&pos=over",
+            "slug": "neon-merge"
+          },
+          {
+            "href": "../neon-2048/?from=neon-stack&pos=over",
+            "slug": "neon-2048"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-stack [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-stack [desktop] Netlify badge guard removes injected frame",
@@ -1474,6 +1600,16 @@
       "name": "neon-stack [desktop] PLAY starts the game",
       "ok": true,
       "detail": "playing"
+    },
+    {
+      "name": "neon-stack [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-stack",
+          "src": "play"
+        }
+      ]
     },
     {
       "name": "neon-stack [desktop] no console errors",
@@ -1508,40 +1644,38 @@
     {
       "name": "neon-stack [mobile] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-stack [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-merge/?from=neon-stack&pos=start",
+            "slug": "neon-merge"
+          },
+          {
+            "href": "../neon-2048/?from=neon-stack&pos=start",
+            "slug": "neon-2048"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-merge/?from=neon-stack&pos=over",
+            "slug": "neon-merge"
+          },
+          {
+            "href": "../neon-2048/?from=neon-stack&pos=over",
+            "slug": "neon-2048"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-stack [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-stack [mobile] PLAY starts the game",
@@ -1581,40 +1715,38 @@
     {
       "name": "neon-2048 [desktop] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-2048 [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-merge/?from=neon-2048&pos=start",
+            "slug": "neon-merge"
+          },
+          {
+            "href": "../neon-stack/?from=neon-2048&pos=start",
+            "slug": "neon-stack"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-merge/?from=neon-2048&pos=over",
+            "slug": "neon-merge"
+          },
+          {
+            "href": "../neon-stack/?from=neon-2048&pos=over",
+            "slug": "neon-stack"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-2048 [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-2048 [desktop] Netlify badge guard removes injected frame",
@@ -1625,6 +1757,16 @@
       "name": "neon-2048 [desktop] PLAY starts the game",
       "ok": true,
       "detail": "playing"
+    },
+    {
+      "name": "neon-2048 [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-2048",
+          "src": "play"
+        }
+      ]
     },
     {
       "name": "neon-2048 [desktop] no console errors",
@@ -1659,40 +1801,38 @@
     {
       "name": "neon-2048 [mobile] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-2048 [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-merge/?from=neon-2048&pos=start",
+            "slug": "neon-merge"
+          },
+          {
+            "href": "../neon-stack/?from=neon-2048&pos=start",
+            "slug": "neon-stack"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-merge/?from=neon-2048&pos=over",
+            "slug": "neon-merge"
+          },
+          {
+            "href": "../neon-stack/?from=neon-2048&pos=over",
+            "slug": "neon-stack"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-2048 [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-2048 [mobile] PLAY starts the game",
@@ -1732,40 +1872,38 @@
     {
       "name": "neon-dodge [desktop] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-dodge [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-rooftop-run/?from=neon-dodge&pos=start",
+            "slug": "neon-rooftop-run"
+          },
+          {
+            "href": "../neon-survivor/?from=neon-dodge&pos=start",
+            "slug": "neon-survivor"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-rooftop-run/?from=neon-dodge&pos=over",
+            "slug": "neon-rooftop-run"
+          },
+          {
+            "href": "../neon-survivor/?from=neon-dodge&pos=over",
+            "slug": "neon-survivor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-dodge [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-dodge [desktop] Netlify badge guard removes injected frame",
@@ -1776,6 +1914,16 @@
       "name": "neon-dodge [desktop] PLAY starts the game",
       "ok": true,
       "detail": "playing"
+    },
+    {
+      "name": "neon-dodge [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-dodge",
+          "src": "play"
+        }
+      ]
     },
     {
       "name": "neon-dodge [desktop] no console errors",
@@ -1810,40 +1958,38 @@
     {
       "name": "neon-dodge [mobile] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-snake/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-dodge [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-rooftop-run/?from=neon-dodge&pos=start",
+            "slug": "neon-rooftop-run"
+          },
+          {
+            "href": "../neon-survivor/?from=neon-dodge&pos=start",
+            "slug": "neon-survivor"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-rooftop-run/?from=neon-dodge&pos=over",
+            "slug": "neon-rooftop-run"
+          },
+          {
+            "href": "../neon-survivor/?from=neon-dodge&pos=over",
+            "slug": "neon-survivor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-dodge [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-dodge [mobile] PLAY starts the game",
@@ -1883,40 +2029,38 @@
     {
       "name": "neon-snake [desktop] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-snake [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-survivor/?from=neon-snake&pos=start",
+            "slug": "neon-survivor"
+          },
+          {
+            "href": "../neon-dodge/?from=neon-snake&pos=start",
+            "slug": "neon-dodge"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-survivor/?from=neon-snake&pos=over",
+            "slug": "neon-survivor"
+          },
+          {
+            "href": "../neon-dodge/?from=neon-snake&pos=over",
+            "slug": "neon-dodge"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-snake [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-snake [desktop] Netlify badge guard removes injected frame",
@@ -1927,6 +2071,16 @@
       "name": "neon-snake [desktop] PLAY starts the game",
       "ok": true,
       "detail": "playing"
+    },
+    {
+      "name": "neon-snake [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-snake",
+          "src": "play"
+        }
+      ]
     },
     {
       "name": "neon-snake [desktop] no console errors",
@@ -1961,40 +2115,38 @@
     {
       "name": "neon-snake [mobile] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-striker/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-striker/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-striker/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-snake [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-survivor/?from=neon-snake&pos=start",
+            "slug": "neon-survivor"
+          },
+          {
+            "href": "../neon-dodge/?from=neon-snake&pos=start",
+            "slug": "neon-dodge"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-survivor/?from=neon-snake&pos=over",
+            "slug": "neon-survivor"
+          },
+          {
+            "href": "../neon-dodge/?from=neon-snake&pos=over",
+            "slug": "neon-dodge"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-snake [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-snake [mobile] PLAY starts the game",
@@ -2034,40 +2186,38 @@
     {
       "name": "neon-striker [desktop] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-striker [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../gate-rush/?from=neon-striker&pos=start",
+            "slug": "gate-rush"
+          },
+          {
+            "href": "../neon-slug/?from=neon-striker&pos=start",
+            "slug": "neon-slug"
+          }
+        ],
+        "over": [
+          {
+            "href": "../gate-rush/?from=neon-striker&pos=over",
+            "slug": "gate-rush"
+          },
+          {
+            "href": "../neon-slug/?from=neon-striker&pos=over",
+            "slug": "neon-slug"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-striker [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-striker [desktop] Netlify badge guard removes injected frame",
@@ -2078,6 +2228,16 @@
       "name": "neon-striker [desktop] PLAY starts the game",
       "ok": true,
       "detail": "playing"
+    },
+    {
+      "name": "neon-striker [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-striker",
+          "src": "play"
+        }
+      ]
     },
     {
       "name": "neon-striker [desktop] no console errors",
@@ -2112,40 +2272,38 @@
     {
       "name": "neon-striker [mobile] other-game links present & internal",
       "ok": true,
-      "detail": [
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../../",
-        "../neon-merge/",
-        "../hoho-bungeoppang/",
-        "../gate-rush/",
-        "../neon-rooftop-run/",
-        "../neon-survivor/",
-        "../neon-breaker/",
-        "../neon-stack/",
-        "../neon-2048/",
-        "../neon-dodge/",
-        "../neon-snake/",
-        "../../"
-      ]
+      "detail": 22
+    },
+    {
+      "name": "neon-striker [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../gate-rush/?from=neon-striker&pos=start",
+            "slug": "gate-rush"
+          },
+          {
+            "href": "../neon-slug/?from=neon-striker&pos=start",
+            "slug": "neon-slug"
+          }
+        ],
+        "over": [
+          {
+            "href": "../gate-rush/?from=neon-striker&pos=over",
+            "slug": "gate-rush"
+          },
+          {
+            "href": "../neon-slug/?from=neon-striker&pos=over",
+            "slug": "neon-slug"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-striker [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "neon-striker [mobile] PLAY starts the game",
@@ -2154,6 +2312,320 @@
     },
     {
       "name": "neon-striker [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-slug [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-slug [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 65.2,
+        "h": 715.5,
+        "w": 1272,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-slug [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-slug [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": 22
+    },
+    {
+      "name": "neon-slug [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-smash/?from=neon-slug&pos=start",
+            "slug": "neon-smash"
+          },
+          {
+            "href": "../neon-striker/?from=neon-slug&pos=start",
+            "slug": "neon-striker"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-smash/?from=neon-slug&pos=over",
+            "slug": "neon-smash"
+          },
+          {
+            "href": "../neon-striker/?from=neon-slug&pos=over",
+            "slug": "neon-striker"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-slug [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-slug [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-slug [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-slug [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-slug",
+          "src": "play"
+        }
+      ]
+    },
+    {
+      "name": "neon-slug [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-slug [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-slug [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 337.6,
+        "h": 214.9,
+        "w": 382,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-slug [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-slug [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": 22
+    },
+    {
+      "name": "neon-slug [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-smash/?from=neon-slug&pos=start",
+            "slug": "neon-smash"
+          },
+          {
+            "href": "../neon-striker/?from=neon-slug&pos=start",
+            "slug": "neon-striker"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-smash/?from=neon-slug&pos=over",
+            "slug": "neon-smash"
+          },
+          {
+            "href": "../neon-striker/?from=neon-slug&pos=over",
+            "slug": "neon-striker"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-slug [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-slug [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-slug [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-smash [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-smash [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 49,
+        "h": 748,
+        "w": 480.8,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-smash [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-smash [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": 22
+    },
+    {
+      "name": "neon-smash [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-slug/?from=neon-smash&pos=start",
+            "slug": "neon-slug"
+          },
+          {
+            "href": "../neon-snake/?from=neon-smash&pos=start",
+            "slug": "neon-snake"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-slug/?from=neon-smash&pos=over",
+            "slug": "neon-slug"
+          },
+          {
+            "href": "../neon-snake/?from=neon-smash&pos=over",
+            "slug": "neon-snake"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-smash [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-smash [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-smash [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-smash [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-smash",
+          "src": "play"
+        }
+      ]
+    },
+    {
+      "name": "neon-smash [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-smash [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-smash [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 146.3,
+        "h": 597.3,
+        "w": 384,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-smash [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-smash [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": 22
+    },
+    {
+      "name": "neon-smash [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-slug/?from=neon-smash&pos=start",
+            "slug": "neon-slug"
+          },
+          {
+            "href": "../neon-snake/?from=neon-smash&pos=start",
+            "slug": "neon-snake"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-slug/?from=neon-smash&pos=over",
+            "slug": "neon-slug"
+          },
+          {
+            "href": "../neon-snake/?from=neon-smash&pos=over",
+            "slug": "neon-snake"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-smash [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-smash [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-smash [mobile] no console errors",
       "ok": true,
       "detail": []
     },
@@ -2169,6 +2641,63 @@
     },
     {
       "name": "badge-guard.js 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "assets/popular.json 200 + 13 slugs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap includes NEON SLUG + NEON SMASH",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Netlify Function popular.mjs present (path /api/popular + Blobs)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "package.json declares @netlify/blobs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "popular-core.mjs present with 7-day half-life",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "core: 7-day half-life weights previous week ×0.5",
+      "ok": true,
+      "detail": 28.5
+    },
+    {
+      "name": "core: order puts clicked game first",
+      "ok": true,
+      "detail": [
+        "neon-dodge",
+        "neon-merge",
+        "neon-survivor"
+      ]
+    },
+    {
+      "name": "core: addToDay keeps count + weighted total",
+      "ok": true,
+      "detail": "{\"n\":3,\"w\":3.55}"
+    },
+    {
+      "name": "core: legacy numeric day value normalizes",
+      "ok": true,
+      "detail": {
+        "n": 7,
+        "w": 7
+      }
+    },
+    {
+      "name": "privacy policy discloses anonymous play-click aggregation",
       "ok": true,
       "detail": ""
     }

@@ -1,0 +1,75 @@
+/* ============================================================
+   JoyDrop next-game recommendations — shown inside game lobby and game-over screens.
+   Shared by every game page (loaded after the game's own stylesheet).
+   ============================================================ */
+.next-game {
+  width: 100%;
+  max-width: 46em;
+  margin: .25em auto 0;
+  padding-top: .72em;
+  border-top: 1px dashed rgba(143, 216, 255, .24);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+  font-size: .76em;
+  line-height: 1.32;
+  color: #eef3ff;
+  text-align: center;
+}
+.next-game .ng-head {
+  margin: 0 0 .55em;
+  font-size: 1.02em;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  color: #fff;
+  text-shadow: 0 0 18px rgba(125, 233, 255, .28);
+}
+.next-game .ng-head.is-record { color: #ffe08a; text-shadow: 0 0 18px rgba(255, 211, 92, .35); }
+.next-game .ng-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55em;
+}
+.next-game .ng-card {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  min-width: 0;
+  padding: .55em .62em;
+  border-radius: .85em;
+  text-decoration: none;
+  color: #eef3ff;
+  background: linear-gradient(135deg, rgba(125, 233, 255, .10), rgba(179, 155, 255, .08) 55%, rgba(255, 138, 223, .08));
+  border: 1px solid rgba(143, 216, 255, .24);
+  box-shadow: 0 .35em 1em -.65em rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.next-game .ng-card:hover,
+.next-game .ng-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: rgba(125, 233, 255, .65);
+  box-shadow: 0 .55em 1.4em -.65em rgba(125, 233, 255, .65), inset 0 1px 0 rgba(255, 255, 255, .12);
+  background: linear-gradient(135deg, rgba(125, 233, 255, .17), rgba(179, 155, 255, .13) 55%, rgba(255, 138, 223, .13));
+}
+.next-game .ng-ic {
+  flex: none;
+  width: 1.85em;
+  height: 1.85em;
+  display: grid;
+  place-items: center;
+  border-radius: .62em;
+  font-size: 1.05em;
+  background: rgba(7, 12, 32, .65);
+  border: 1px solid rgba(255, 255, 255, .12);
+}
+.next-game .ng-txt { flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: .08em; }
+.next-game .ng-txt b {
+  font-size: 1.06em; font-weight: 900; letter-spacing: -.01em; color: #fff;
+  overflow-wrap: anywhere;
+}
+.next-game .ng-txt small { font-size: .86em; font-weight: 700; color: #9fd9ff; }
+.next-game .ng-txt em { font-style: normal; font-size: .84em; color: #b9c8ef; line-height: 1.28; }
+.next-game .ng-arrow { flex: none; font-size: 1.05em; font-weight: 900; color: #8fd8ff; }
+@media (max-width: 560px) {
+  .next-game { font-size: .68em; }
+  .next-game .ng-card { padding: .5em .52em; gap: .38em; }
+  .next-game .ng-txt em { display: none; }
+}

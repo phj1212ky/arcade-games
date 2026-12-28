@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """JoyDrop arcade-site smoke check in headless Chromium (Playwright).
 
-Serves ../arcade-site on a local port and checks:
-  - every page returns 200, loads the AdSense snippet, has no MoaTool / phj1212ky leftovers
-  - landing hub: 3 game cards, genre filter, personal-best read from localStorage
-  - each game page: fixed JoyDrop bar + #stage fits below it (desktop & mobile), clicking
-    PLAY actually starts the game, "다른 게임" links point to the other games
-  - ads.txt served at /ads.txt with pub-4272237842586103
+Covers the 13-game hub, filters/search/sorts, personal bests, global click-based
+popularity (live Function mocked / static popular.json / localStorage fallback),
+the next-game recommendation banner on every game page, PLAY start, stage layout,
+badge guard, and API/seo hygiene.
 """
 import functools
 import http.server
@@ -23,8 +21,13 @@ sys.path.insert(0, "/workspace/.local/lib/python3.12/site-packages")
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 LAUNCH_ARGS = ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--autoplay-policy=no-user-gesture-required"]
-PAGES = ["/", "/about/", "/privacy/", "/terms/", "/games/neon-merge/", "/games/hoho-bungeoppang/", "/games/gate-rush/", "/games/neon-rooftop-run/", "/games/neon-survivor/", "/games/neon-breaker/", "/games/neon-stack/", "/games/neon-2048/", "/games/neon-dodge/", "/games/neon-snake/", "/games/neon-striker/"]
-# state expression evaluated in the page after clicking PLAY
+PAGES = [
+    "/", "/about/", "/privacy/", "/terms/",
+    "/games/neon-merge/", "/games/hoho-bungeoppang/", "/games/gate-rush/",
+    "/games/neon-rooftop-run/", "/games/neon-survivor/", "/games/neon-breaker/",
+    "/games/neon-stack/", "/games/neon-2048/", "/games/neon-dodge/",
+    "/games/neon-snake/", "/games/neon-striker/", "/games/neon-slug/", "/games/neon-smash/",
+]
 GAMES = {
     "neon-merge": "window.__NEON__ && (window.__NEON__.state !== undefined ? window.__NEON__.state : null)",
     "hoho-bungeoppang": "window.__HOHO__ && (window.__HOHO__.state !== undefined ? window.__HOHO__.state : null)",
@@ -37,10 +40,20 @@ GAMES = {
     "neon-dodge": "window.__DODGE__ && window.__DODGE__.state",
     "neon-snake": "window.__SNAKE__ && window.__SNAKE__.state",
     "neon-striker": "window.__STRIKER__ && window.__STRIKER__.state",
+    "neon-slug": "window.__SLUG__ && window.__SLUG__.state",
+    "neon-smash": "window.__NEONSMASH__ && window.__NEONSMASH__.getState()",
 }
+STATIC_POP = json.loads(open(os.path.join(ROOT, "assets", "popular.json"), encoding="utf-8").read())
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
+    extensions_map = {
+        **http.server.SimpleHTTPRequestHandler.extensions_map,
+        ".mjs": "text/javascript; charset=utf-8",
+        ".js": "text/javascript; charset=utf-8",
+        ".json": "application/json; charset=utf-8",
+    }
+
     def log_message(self, *args):
         pass
 
@@ -60,6 +73,29 @@ def check(name, ok, detail=""):
     print(("PASS " if ok else "FAIL ") + name + ((" — " + str(detail)) if detail else ""))
 
 
+def install_popular_route(ctx, live=None, posts=None):
+    """Mock /api/popular: POST 204 (capture payload), GET live JSON or 503 offline."""
+    def handle(route, request):
+        if request.method == "POST":
+            if posts is not None:
+                try:
+                    posts.append(json.loads(request.post_data or "{}"))
+                except Exception:
+                    posts.append({"raw": request.post_data})
+            route.fulfill(status=204, body="")
+        else:
+            if live is not None:
+                route.fulfill(status=200, content_type="application/json", body=json.dumps(live))
+            else:
+                route.fulfill(status=503, content_type="application/json", body='{"error":"offline"}')
+    ctx.route("**/api/popular", handle)
+
+
+def is_expected_console_noise(err):
+    e = err.lower()
+    return any(x in e for x in ("adsbygoogle", "pagead2", "api/popular", "status of 503", "favicon"))
+
+
 def main():
     srv = start_server()
     url = f"http://127.0.0.1:{srv.server_address[1]}"
@@ -68,6 +104,7 @@ def main():
 
         # ---------- 1. pages: 200, adsense, no leftovers, no console errors ----------
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        install_popular_route(ctx)
         page = ctx.new_page()
         errors = []
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -75,29 +112,44 @@ def main():
         for path in PAGES:
             errors.clear()
             resp = page.goto(url + path, wait_until="domcontentloaded")
-            page.wait_for_timeout(400)
+            page.wait_for_timeout(550)
             check(f"{path} → 200", resp is not None and resp.status == 200, resp.status if resp else "no response")
             html = page.content()
             check(f"{path} AdSense snippet", "adsbygoogle.js?client=ca-pub-4272237842586103" in html)
             html_wo_email = html.replace("phj1212ky@gmail.com", "")
             check(f"{path} no phj1212ky / 모아툴 / MoaTool", all(x not in html_wo_email for x in ("phj1212ky", "모아툴", "MoaTool")))
-            # external script requests other than AdSense should be zero
-            real_err = [e for e in errors if "adsbygoogle" not in e.lower() and "pagead2" not in e.lower()]
+            real_err = [e for e in errors if not is_expected_console_noise(e)]
             check(f"{path} no console/page errors", not real_err, real_err[:2])
+        ctx.close()
 
-        # ---------- 2. landing hub ----------
+        # ---------- 2. landing hub — static popular.json fallback + local clicks ----------
+        ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        posts = []
+        install_popular_route(ctx, live=None, posts=posts)
+        page = ctx.new_page()
+        hub_errors = []
+        page.on("pageerror", lambda e: hub_errors.append(str(e)))
+        page.on("console", lambda m: hub_errors.append(m.text) if m.type == "error" else None)
         page.goto(url + "/", wait_until="domcontentloaded")
-        page.wait_for_timeout(300)
-        check("home 11 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 11)
+        page.wait_for_timeout(800)
+        check("home 13 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 13)
         check("home AdSense slot script in head", page.locator("head script[src*='adsbygoogle']").count() == 1)
+        check("home hub.js loaded", page.locator("script[src='assets/hub.js']").count() == 1)
         page.screenshot(path=os.path.join(SHOTS, "home-desktop.png"), full_page=True)
-        # filter
+
+        # filters and dynamic counts
+        counts_ui = page.eval_on_selector_all(".f-count", "els => Object.fromEntries(els.map(e => [e.dataset.count, e.textContent]))")
+        expected_counts = {"all": "13", "puzzle": "4", "shooter": "3", "survival": "3", "cooking": "1", "runner": "1", "action": "1"}
+        check("filter counts reflect 13 games (incl. action 1)", counts_ui == expected_counts, counts_ui)
         page.click(".filter[data-filter='puzzle']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
         check("filter 퍼즐 → only puzzle cards", vis == ["puzzle", "puzzle", "puzzle", "puzzle"], vis)
         page.click(".filter[data-filter='shooter']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 슈팅 → only shooter cards", vis == ["shooter", "shooter"], vis)
+        check("filter 슈팅 → 3 shooter cards incl. NEON SLUG", vis == ["shooter", "shooter", "shooter"], vis)
+        page.click(".filter[data-filter='action']")
+        vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.slug)")
+        check("filter 액션 → NEON SMASH only", vis == ["neon-smash"], vis)
         page.click(".filter[data-filter='runner']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
         check("filter 러너 → only runner card", vis == ["runner"], vis)
@@ -106,11 +158,12 @@ def main():
         check("filter 서바이벌 → only survival cards", vis == ["survival", "survival", "survival"], vis)
         page.click(".filter[data-filter='all']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 전체 → 12 cards (11 + coming soon)", len(vis) == 12, vis)
+        check("filter 전체 → 14 cards (13 + coming soon)", len(vis) == 14, len(vis))
 
         # best records from localStorage
         page.evaluate("""() => {
           localStorage.removeItem('joydrop.clicks.v1');
+          localStorage.removeItem('joydrop.popular.v1');
           localStorage.setItem('neonmerge.best', JSON.stringify(1234));
           localStorage.setItem('hoho.best', JSON.stringify(5600));
           localStorage.setItem('gateRushSave_v1', JSON.stringify({coins: 10, bestStage: 3, upg:{dmg:0,squad:0,coin:0}, muted:false, plays:2}));
@@ -122,62 +175,68 @@ def main():
           localStorage.setItem('neondodge.save.v1', JSON.stringify({v:1, bestTime:45.6, bestScore:1234, bestCombo:12, bestGraze:20, bestTier:1, plays:2, muted:false, lang:'ko'}));
           localStorage.setItem('neonsnake.save.v1', JSON.stringify({v:1, bestScore:3210, bestLength:120, bestRank:2, totalKills:4, runs:1, muted:false, lang:'ko'}));
           localStorage.setItem('neonstriker.save.v1', JSON.stringify({v:1, best:4567, bestStage:2, plays:1, muted:false, lang:'ko'}));
+          localStorage.setItem('neonslug.save.v1', JSON.stringify({v:1, bestScore:5678, bestStage:2, totalKills:10, runs:2, continues:0, muted:false, lang:'ko'}));
+          localStorage.setItem('neonsmash.save.v1', JSON.stringify({v:1, bestRound:4, bestStreak:3, bestScore:6789, muted:false, lang:'ko'}));
         }""")
         page.reload(wait_until="domcontentloaded")
-        page.wait_for_timeout(300)
+        page.wait_for_timeout(700)
         bests = page.eval_on_selector_all("[data-best]", "els => Object.fromEntries(els.map(e => [e.dataset.best, e.textContent]))")
         expected_bests = {
             "neon": "최고 1,234점", "hoho": "최고 판매액 5,600원", "gate": "최고 스테이지 3", "runner": "최고 2,345점",
             "survivor": "최고 생존 02:34", "breaker": "최고 3,456점", "stack": "최고 2,345점", "block2048": "최고 3,456점",
             "dodge": "최고 생존 45.6초", "snake": "최고 3,210점", "striker": "최고 4,567점",
+            "slug": "최고 5,678점", "smash": "최고 6,789점",
         }
-        check("home shows personal bests (11 games)", bests == expected_bests, bests)
+        check("home shows personal bests (13 games)", bests == expected_bests, bests)
 
-        # ---- click-popularity sort (default = 인기순) ----
+        # ---- default sort + static popular.json fallback order ----
         on_sort = page.eval_on_selector(".sort.is-on", "el => [el.dataset.sort, el.getAttribute('aria-pressed')]")
         check("default sort = 인기순 (popular, pressed)", on_sort == ["popular", "true"], on_sort)
         order0 = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
-        check("popular default order = base popularity desc",
-              order0 == ["neon-survivor", "neon-rooftop-run", "neon-snake", "neon-merge", "neon-striker", "hoho-bungeoppang", "gate-rush", "neon-breaker", "neon-stack", "neon-2048", "neon-dodge"], order0)
-        # stored clicks lift a game to the top (stack base 40 + 8 clicks × 10 = 120 > survivor 100)
-        page.evaluate("localStorage.setItem('joydrop.clicks.v1', JSON.stringify({ 'neon-stack': 8 }))")
+        check("static popular.json fallback order applied", order0 == STATIC_POP["order"], order0[:5])
+        check("static popular.json covers 13 slugs", len(STATIC_POP["scores"]) == 13 and len(STATIC_POP["order"]) == 13)
+        hint0 = page.locator("#popular-hint").text_content() or ""
+        check("popular hint explains global count fallback", "전체 방문자 클릭" in hint0, hint0)
+
+        # local clicks still personalize the order (weight 0.25 each)
+        page.evaluate("localStorage.setItem('joydrop.clicks.v1', JSON.stringify({ 'neon-stack': 20 }))")
         page.reload(wait_until="domcontentloaded")
-        page.wait_for_timeout(300)
+        page.wait_for_timeout(700)
         order1 = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
         lbl = page.eval_on_selector("[data-clicks='neon-stack']", "el => el.textContent")
-        check("clicks in localStorage reorder popular list (neon-stack → #1)", order1[0] == "neon-stack", order1[:4])
-        check("click counter label reflects stored clicks", lbl == "8", lbl)
-        # real click on a card link increments joydrop.clicks.v1 and persists across navigation
+        check("local clicks lift a game in popular sort (neon-stack ×20 → #1)", order1[0] == "neon-stack", order1[:4])
+        check("click counter label reflects stored clicks", lbl == "20", lbl)
+
+        # real click increments local count + sends one hub beacon
         page.evaluate("localStorage.removeItem('joydrop.clicks.v1')")
+        posts.clear()
         page.reload(wait_until="domcontentloaded")
-        page.wait_for_timeout(300)
+        page.wait_for_timeout(700)
         page.click(".card[data-slug='neon-dodge'] .btn-play")
         page.wait_for_url("**/games/neon-dodge/**", timeout=5000)
-        page.wait_for_timeout(200)
+        page.wait_for_timeout(250)
         stored = page.evaluate("localStorage.getItem('joydrop.clicks.v1')")
         check("clicking a game card increments joydrop.clicks.v1", stored is not None and json.loads(stored).get("neon-dodge") == 1, stored)
+        check("hub click sends sendBeacon POST /api/popular (src hub)",
+              any(x.get("slug") == "neon-dodge" and x.get("src") == "hub" for x in posts), posts)
+        ses = page.evaluate("sessionStorage.getItem('jd.cnt.neon-dodge')")
+        check("hub click marks session so game page does not double count", ses == "hub", ses)
         page.goto(url + "/", wait_until="domcontentloaded")
-        page.wait_for_timeout(300)
+        page.wait_for_timeout(700)
         lbl2 = page.eval_on_selector("[data-clicks='neon-dodge']", "el => el.textContent")
         check("hub shows the recorded click count after returning", lbl2 == "1", lbl2)
-        # more clicks push neon-dodge up the popular order (20 + 9×10 = 110 → #1)
-        page.evaluate("localStorage.setItem('joydrop.clicks.v1', JSON.stringify({ 'neon-dodge': 9 }))")
-        page.reload(wait_until="domcontentloaded")
-        page.wait_for_timeout(300)
-        order2 = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
-        check("high click count lifts game to top of popular sort", order2[0] == "neon-dodge", order2[:4])
+
         # existing 추천 / 신작 sort buttons still work
         page.click(".sort[data-sort='pick']")
         order_pick = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
-        check("추천 sort still works (source order)", order_pick[0] == "neon-merge" and len(order_pick) == 11, order_pick[:4])
+        check("추천 sort still works (source order)", order_pick[0] == "neon-merge" and len(order_pick) == 13, order_pick[:4])
         page.click(".sort[data-sort='new']")
         order_new = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
-        check("신작 sort still works (newest first)", order_new[0] == "neon-striker" and order_new[1] == "neon-snake", order_new[:4])
+        check("신작 sort still works (newest first: SMASH, SLUG)",
+              order_new[0] == "neon-smash" and order_new[1] == "neon-slug", order_new[:4])
         page.click(".sort[data-sort='popular']")
-        page.evaluate("localStorage.removeItem('joydrop.clicks.v1')")
-        page.reload(wait_until="domcontentloaded")
-        page.wait_for_timeout(200)
-        # Netlify free-plan badge guard: simulate the injected HUD iframe + tag and confirm removal
+
+        # Netlify free-plan badge guard
         page.evaluate("""() => {
           const f = document.createElement('iframe');
           f.id = 'nl-badge-frame'; f.title = 'Powered by Netlify';
@@ -189,27 +248,88 @@ def main():
         page.wait_for_timeout(150)
         left = page.evaluate("document.querySelectorAll('#nl-badge-frame, iframe[title*=\"Netlify\" i], script[data-nf-variant]').length")
         check("home: Netlify badge guard removes injected frame/tag", left == 0, left)
+        hub_real = [e for e in hub_errors if not is_expected_console_noise(e)]
+        check("static fallback hub: no console/page errors", not hub_real, hub_real[:2])
 
         # mobile hub
         mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
+        install_popular_route(mctx)
         mp = mctx.new_page()
         mp.goto(url + "/", wait_until="domcontentloaded")
-        mp.wait_for_timeout(300)
+        mp.wait_for_timeout(700)
         overflow = mp.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check("home mobile: no horizontal overflow", overflow <= 1, overflow)
         mp.screenshot(path=os.path.join(SHOTS, "home-mobile.png"), full_page=True)
         mctx.close()
+        ctx.close()
 
-        # ---------- 3. game pages: bar + stage fit + play ----------
+        # ---------- 2b. live /api/popular ordering + localStorage cache fallback ----------
+        live = json.loads(json.dumps(STATIC_POP))
+        live["updatedAt"] = "2026-12-28T06:10:00Z"
+        live["scores"]["neon-dodge"] = 12.0
+        live["scores"]["hoho-bungeoppang"] = 4.4
+        live["counts"] = {s: 0 for s in STATIC_POP["order"]}
+        live["counts"]["neon-dodge"] = 42
+        live["counts"]["neon-slug"] = 7
+        live["order"] = ["neon-dodge", "hoho-bungeoppang"] + [s for s in STATIC_POP["order"] if s not in ("neon-dodge", "hoho-bungeoppang")]
+        lctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        install_popular_route(lctx, live=live)
+        lp = lctx.new_page()
+        lp.goto(url + "/", wait_until="domcontentloaded")
+        lp.wait_for_timeout(900)
+        lorder = lp.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
+        check("live /api/popular global scores reorder the hub (dodge → #1)", lorder[0] == "neon-dodge", lorder[:4])
+        lhint = lp.locator("#popular-hint").text_content() or ""
+        check("live hint shows global click total + weekly #1", "49회" in lhint and "NEON DODGE" in lhint, lhint)
+        cache = lp.evaluate("localStorage.getItem('joydrop.popular.v1')")
+        check("live snapshot cached in localStorage (10-min TTL)", cache is not None and json.loads(cache).get("data", {}).get("scores", {}).get("neon-dodge") == 12, cache[:80] if cache else None)
+
+        # both live + static unavailable → local cache keeps serving the live order
+        lctx.unroute("**/api/popular")
+        install_popular_route(lctx, live=None)
+        lctx.route("**/assets/popular.json", lambda route, request: route.fulfill(status=503, content_type="application/json", body='{"error":"offline"}'))
+        lp.reload(wait_until="domcontentloaded")
+        lp.wait_for_timeout(800)
+        corder = lp.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
+        check("localStorage cache fallback keeps last live order when fetch fails", corder[0] == "neon-dodge", corder[:4])
+        lctx.close()
+
+        # ---------- 2c. recommendation banner click tracking ----------
+        rctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        rposts = []
+        install_popular_route(rctx, posts=rposts)
+        rp = rctx.new_page()
+        rp.goto(url + "/games/neon-merge/", wait_until="load")
+        rp.wait_for_timeout(500)
+        first_card = rp.locator("#screen-start [data-next-game] .ng-card").first
+        target_href = first_card.get_attribute("href") or ""
+        target_slug = target_href.split("/")[1] if target_href.startswith("../") else ""
+        first_card.click()
+        rp.wait_for_url(f"**/games/{target_slug}/**", timeout=5000)
+        rp.wait_for_timeout(300)
+        check("recommendation click sends beacon (src recommend)",
+              any(x.get("slug") == target_slug and x.get("src") == "recommend" and x.get("from") == "neon-merge" for x in rposts), rposts)
+        rs = rp.evaluate(f"sessionStorage.getItem('jd.cnt.{target_slug}')")
+        check("recommendation click marks target session as recommend", rs == "recommend", rs)
+        rposts.clear()
+        rp.click("#btn-play")
+        rp.wait_for_timeout(400)
+        check("direct play count.js does not double count after recommendation",
+              not any(x.get("slug") == target_slug and x.get("src") == "play" for x in rposts), rposts)
+        rctx.close()
+
+        # ---------- 3. game pages: bar + stage + next-game banner + play ----------
         for slug, api in GAMES.items():
             for label, vp in (("desktop", {"width": 1280, "height": 800}), ("mobile", {"width": 390, "height": 844})):
                 c = browser.new_context(viewport=vp, device_scale_factor=2 if label == "mobile" else 1)
+                play_posts = []
+                install_popular_route(c, posts=play_posts)
                 pg = c.new_page()
                 errs = []
                 pg.on("pageerror", lambda e: errs.append(str(e)))
                 pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
                 pg.goto(f"{url}/games/{slug}/", wait_until="load")
-                pg.wait_for_timeout(500)
+                pg.wait_for_timeout(600)
 
                 bar = pg.locator(".jd-bar").bounding_box()
                 st = pg.locator("#stage").bounding_box()
@@ -218,13 +338,24 @@ def main():
                 check(f"{slug} [{label}] #stage below bar & inside viewport",
                       st is not None and st["y"] >= 44 and st["y"] + st["height"] <= vh + 0.5 and st["width"] > 200,
                       {"y": round(st["y"], 1) if st else None, "h": round(st["height"], 1) if st else None, "w": round(st["width"], 1) if st else None, "vh": vh})
-                # horizontal overflow?
                 ov = pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
                 check(f"{slug} [{label}] no horizontal overflow", ov <= 1, ov)
-                # other-game links
                 links = pg.eval_on_selector_all(".jd-bar a.jd-chip, .jd-more a, .game-links a, .site-links a", "els => els.map(e => e.getAttribute('href'))")
                 expect_ok = all(h and ("phj1212ky" not in h) and (h.startswith("../") or h.startswith("../../")) for h in links)
-                check(f"{slug} [{label}] other-game links present & internal", len(links) >= 2 and expect_ok, links)
+                check(f"{slug} [{label}] other-game links present & internal", len(links) >= 2 and expect_ok, len(links))
+
+                # next-game recommendation banner in lobby and game-over screens
+                start_cards = pg.eval_on_selector_all("#screen-start [data-next-game] .ng-card", "els => els.map(e => ({href:e.getAttribute('href'), slug:e.dataset.slug}))")
+                over_cards = pg.eval_on_selector_all("#screen-over [data-next-game] .ng-card", "els => els.map(e => ({href:e.getAttribute('href'), slug:e.dataset.slug}))")
+                ok_start = (len(start_cards) == 2 and len({x["slug"] for x in start_cards}) == 2
+                            and all(x["href"].startswith("../") and x["slug"] != slug for x in start_cards))
+                ok_over = (len(over_cards) == 2 and all(x["href"].startswith("../") and x["slug"] != slug for x in over_cards))
+                if slug == "neon-slug":
+                    ok_over = ok_over and len(pg.eval_on_selector_all("#screen-clear [data-next-game] .ng-card", "els => els.map(e => e.dataset.slug)")) == 2
+                check(f"{slug} [{label}] next-game banner: 2 cross links (lobby + game over)", ok_start and ok_over,
+                      {"start": start_cards, "over": over_cards})
+                check(f"{slug} [{label}] engagement assets loaded",
+                      pg.locator("script[src*='assets/next-game.js']").count() == 1 and pg.locator("script[src*='assets/count.js']").count() == 1)
 
                 if label == "desktop":
                     pg.evaluate("""() => {
@@ -236,24 +367,66 @@ def main():
                     left = pg.evaluate("document.querySelectorAll('#nl-badge-frame, iframe[title*=\"Netlify\" i]').length")
                     check(f"{slug} [desktop] Netlify badge guard removes injected frame", left == 0, left)
 
-                # start the game with a real click on PLAY
                 pg.click("#btn-play")
                 pg.wait_for_timeout(500)
                 state = pg.evaluate(f"() => {{ const v = {api}; return v && typeof v === 'object' ? v : v; }}")
                 check(f"{slug} [{label}] PLAY starts the game", state in ("playing", "play", 1, True) or str(state) == "playing", state)
+                if label == "desktop":
+                    check(f"{slug} [desktop] first input counts a play beacon",
+                          any(x.get("slug") == slug and x.get("src") == "play" for x in play_posts), play_posts[:2])
                 pg.screenshot(path=os.path.join(SHOTS, f"{slug}-{label}.png"))
-                real_err = [e for e in errs if "adsbygoogle" not in e.lower() and "pagead2" not in e.lower() and "favicon" not in e.lower()]
+                real_err = [e for e in errs if not is_expected_console_noise(e)]
                 check(f"{slug} [{label}] no console errors", not real_err, real_err[:2])
                 c.close()
 
-        # ---------- 4. ads.txt ----------
-        resp = page.request.get(url + "/ads.txt")
+        # ---------- 4. files, ranking core, ads.txt, robots, sitemap ----------
+        sctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        sp = sctx.new_page()
+        resp = sp.request.get(url + "/ads.txt")
         txt = resp.text()
         check("ads.txt 200 + publisher line", resp.status == 200 and "google.com, pub-4272237842586103, DIRECT, f08c47fec0942fa0" in txt, txt.strip().splitlines()[-1])
-        resp = page.request.get(url + "/robots.txt")
+        resp = sp.request.get(url + "/robots.txt")
         check("robots.txt 200 + sitemap", resp.status == 200 and "https://playjoydrop.netlify.app/sitemap.xml" in resp.text())
-        resp = page.request.get(url + "/badge-guard.js")
+        resp = sp.request.get(url + "/badge-guard.js")
         check("badge-guard.js 200", resp.status == 200 and "nl-badge-frame" in resp.text())
+        resp = sp.request.get(url + "/assets/popular.json")
+        pj = resp.json() if resp.status == 200 else {}
+        check("assets/popular.json 200 + 13 slugs", resp.status == 200 and len(pj.get("scores", {})) == 13 and len(pj.get("order", [])) == 13)
+        resp = sp.request.get(url + "/sitemap.xml")
+        sm = resp.text()
+        check("sitemap includes NEON SLUG + NEON SMASH", "/games/neon-slug/" in sm and "/games/neon-smash/" in sm)
+        resp = sp.request.get(url + "/netlify/functions/popular.mjs")
+        fn_txt = resp.text()
+        check("Netlify Function popular.mjs present (path /api/popular + Blobs)",
+              resp.status == 200 and 'path: "/api/popular"' in fn_txt and "@netlify/blobs" in fn_txt and "getStore" in fn_txt)
+        resp = sp.request.get(url + "/package.json")
+        pkg_txt = resp.text()
+        check("package.json declares @netlify/blobs", resp.status == 200 and '"@netlify/blobs"' in pkg_txt)
+        resp = sp.request.get(url + "/lib/popular-core.mjs")
+        core_txt = resp.text()
+        check("popular-core.mjs present with 7-day half-life", resp.status == 200 and "HALF_LIFE_DAYS = 7" in core_txt and "neon-smash" in core_txt)
+
+        # ranking core module runs in a real JS engine (Chromium) — navigate to same-origin first
+        sp.goto(url + "/about/", wait_until="domcontentloaded")
+        core = sp.evaluate("""async (moduleUrl) => {
+          const m = await import(moduleUrl);
+          const snap = m.buildSnapshot({
+            '2026-12-28': { 'neon-dodge': { n: 10, w: 12.5 }, 'neon-merge': { n: 2, w: 2.3 } },
+            '2026-12-21': { 'neon-dodge': { n: 30, w: 30 } }
+          }, new Date('2026-12-28T12:00:00Z'));
+          return { snap, next: m.addToDay('{"n":2,"w":2.3}', 1.25), old: m.normalizeDayValue('7') };
+        }""", url + "/lib/popular-core.mjs")
+        snap = core["snap"]
+        check("core: 7-day half-life weights previous week ×0.5",
+              snap["scores"]["neon-dodge"] == 28.5 and snap["counts"]["neon-dodge"] == 40, snap["scores"]["neon-dodge"])
+        check("core: order puts clicked game first", snap["order"][0] == "neon-dodge", snap["order"][:3])
+        check("core: addToDay keeps count + weighted total", json.loads(core["next"]) == {"n": 3, "w": 3.55}, core["next"])
+        check("core: legacy numeric day value normalizes", core["old"] == {"n": 7, "w": 7}, core["old"])
+        sp.goto(url + "/privacy/", wait_until="domcontentloaded")
+        priv = sp.content()
+        check("privacy policy discloses anonymous play-click aggregation",
+              "익명 플레이 집계" in priv and "Netlify" in priv and "游戏" not in priv)
+        sctx.close()
 
         browser.close()
     srv.shutdown()

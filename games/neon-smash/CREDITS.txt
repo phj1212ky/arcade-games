@@ -1,0 +1,43 @@
+NEON SMASH — 하이퍼 네온 에어하키 (Hyper Neon Air Hockey) v1.0.0
+================================================================
+
+An original one-player-vs-AI neon air hockey arcade game for the browser.
+
+Code, game design, all visuals (the neon rink, goal mouths, rotating speed rings, glowing
+bumpers, the patrolling gate, paddles, puck trails, particle bursts, floating texts, the
+HUD hearts/pips and every animation — all drawn procedurally on Canvas 2D) and every sound
+(synthesized live with the Web Audio API — paddle blips, the FIRE SMASH blast, curve
+whooshes, wall / bumper clicks, speed-ring chime, goal arpeggio, concede buzz, round-clear
+fanfare, dash whoosh and game-over fall) are original work created for this game in
+December 2026. No third-party libraries, fonts, images, characters or audio files are used.
+No names, characters, graphics, sounds or UI of existing games are reproduced.
+
+Engine ............ vanilla JavaScript + Canvas 2D + Web Audio API
+Input ............. drag / mouse / arrow keys + WASD (move paddle), Space (smash dash),
+                    P / Esc (pause), M (mute), Enter / Space (start · retry)
+Saving ............ best round / best streak / best score, mute and language in localStorage
+                    (neonsmash.save.v1; optional, degrades gracefully)
+Text .............. Korean (default) and English
+Ads ............... Google AdSense site-verification snippet only (publisher ca-pub-4272237842586103)
+                    in <head>. No other external requests, no outbound links.
+
+How it plays
+  You defend the bottom goal with 3 lives. Score 3 goals in a round (4 from round 5,
+  5 from round 9) to clear it: +300 + 100 × round bonus and one heart back.
+  Push the paddle forward (fast upward flick, W/↑, or Space dash) as you hit the puck for a
+  blazing FIRE SMASH (1320+ px/s). Clip the puck off-centre on the paddle for a CURVE SPIN
+  that bends in mid-air. Do both at once for a FIRE CURVE SMASH. Every paddle hit adds a
+  little pace to the rally.
+
+Difficulty (1 → 10+ endless challenge)
+  Round 1 ............ AI reaction 0.24s · speed 340 · predict 35% · aim 25% · no smash, no curve
+  Round 2 ............ + speed rings (puck through a ring = ×1.2 speed, +10 score)
+  Round 3 ............ + static bumpers, AI smash counter (15%), AI curve (10%)
+  Round 4 ............ + double puck (a ghost puck spawns mid-rally), AI aim 44%
+  Round 5 ............ + moving gate on the centre line, round target 3 → 4
+  Round 10 ........... HYPER: everything on, 4 rings, 5 bumpers, target 5, AI react 0.114s,
+                       speed 628, predict 94%, aim 84%, smash 50%, curve 45%, return 870
+  Round 14+ .......... AI reaction bottoms out at 0.05s; speed / aim / smash keep creeping
+                       up forever (speed caps at 900, return shot at 1250, smash at 1480)
+
+© 2026 성하송 (Seongha Song). All rights reserved.

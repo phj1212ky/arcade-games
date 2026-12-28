@@ -92,8 +92,20 @@ GAME_META = {
         "icon": "✈️",
         "og": "og-neon-striker.png",
     },
+    "neon-slug": {
+        "cls": "game-slug",
+        "name": "NEON SLUG",
+        "icon": "🔫",
+        "og": "og-neon-slug.png",
+    },
+    "neon-smash": {
+        "cls": "game-smash",
+        "name": "NEON SMASH",
+        "icon": "⚡",
+        "og": "og-neon-smash.png",
+    },
 }
-ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run", "neon-survivor", "neon-breaker", "neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker"]
+ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run", "neon-survivor", "neon-breaker", "neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker", "neon-slug", "neon-smash"]
 
 
 def bar_html(current: str) -> str:
@@ -144,7 +156,7 @@ def patch(slug: str):
         s = once(s, '<body data-state="start">', '<body class="game-runner" data-state="start">', 1, f"{slug} body")
     elif slug == "neon-survivor":
         s = once(s, '<body data-state="start">', '<body class="game-survivor" data-state="start">', 1, f"{slug} body")
-    elif slug in ("neon-breaker", "neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker"):
+    elif slug in ("neon-breaker", "neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker", "neon-slug", "neon-smash"):
         s = once(s, '<body data-state="start">', f'<body class="{meta["cls"]}" data-state="start">', 1, f"{slug} body")
     else:
         s = once(s, "<body>", f'<body class="{meta["cls"]}">', 1, f"{slug} body")
@@ -516,7 +528,7 @@ def patch(slug: str):
             1, "breaker over more",
         )
 
-    elif slug in ("neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker"):
+    elif slug in ("neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker", "neon-slug", "neon-smash"):
         # all three share the same head skeleton as neon-breaker: a deploy-domain
         # comment, a theme-color meta, an alternateName JSON-LD line and the
         # coherence "성하송" publisher; only the strings differ per game.
@@ -550,6 +562,19 @@ def patch(slug: str):
                 "alt": '"alternateName": "네온 스트라이커 1999: 레트로 전투기 탄막 슈팅",',
                 "tw": '  <meta name="twitter:description" content="옛날 문방구 오락기 감성의 종스크롤 탄막 슈팅. 자동 연사·필살기 BOMB·파워업·3페이즈 보스!">\n',
                 "keys": '        <p class="keys-hint" data-i18n="keysHint">드래그/WASD 이동 · 자동 연사 · Space 폭탄 · P 일시정지 · M 소리</p>\n',
+            },
+            "neon-slug": {
+                "theme": '#05031a',
+                "alt": '"alternateName": "NEON SLUG: 사이버 런앤건",',
+                "tw": '  <meta name="twitter:description" content="오리지널 사이버 횡스크롤 런앤건 아케이드 — 무료 HTML5 웹게임.">\n',
+                "keys": '      <p class="keys-hint" data-i18n="keysHint">이동 A/D·←/→ · 점프 K/X·Space · 사격 J/Z · 수류탄 L/C · 앉기 S/↓ · P 일시정지 · M 소리 · Enter 시작</p>\n',
+                "over_keys": '      <p class="keys-hint" data-i18n="retryHint">Enter 로 이어서 계속 · 동전 한 닢 넣는 기분으로</p>\n',
+            },
+            "neon-smash": {
+                "theme": '#06031a',
+                "alt": '"alternateName": "NEON SMASH: 하이퍼 네온 에어하키",',
+                "tw": '  <meta name="twitter:description" content="밀치며 치면 파이어 스매시, 스치면 커브 스핀! 3목숨 무한 라운드 네온 에어하키.">\n',
+                "keys": '        <p class="keys-hint" data-i18n="keysHint">드래그/마우스 · WASD/방향키 · Space 대시 · P 일시정지 · M 소리</p>\n',
             },
         }[slug]
         s = once(
@@ -599,10 +624,12 @@ def patch(slug: str):
             SPEC["keys"] + more + "\n",
             1, f"{slug} start more",
         )
+        over_keys = SPEC.get("over_keys", '        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>\n')
+        over_more = more.replace('        <nav', '      <nav') if slug == "neon-slug" else more
         s = once(
             s,
-            '        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>\n',
-            '        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>' + more + "\n",
+            over_keys,
+            over_keys + over_more + "\n",
             1, f"{slug} over more",
         )
 

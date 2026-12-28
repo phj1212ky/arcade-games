@@ -29,10 +29,11 @@ def nav_html(current: str) -> str:
 
 
 def links_html(current: str, home_label: str = "아케이드 홈") -> str:
+    # The top bar already exposes every game as a chip; keep the in-screen row
+    # compact (4 picks + home) so lobby/game-over content and the next-game
+    # recommendation cards stay visible without scrolling.
     parts = []
-    for slug in ORDER:
-        if slug == current:
-            continue
+    for slug in [s for s in ORDER if s != current][:4]:
         m = GAME_META[slug]
         parts.append(f'<a href="../{slug}/">{m["name"]}</a>')
     parts.append(f'<a href="../../">{home_label}</a>')

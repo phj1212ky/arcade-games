@@ -1,0 +1,36 @@
+NEON SLUG: 사이버 런앤건 (NEON SLUG: Cyber Run & Gun)
+====================================================
+
+A free HTML5 canvas arcade game — an original cyber side-scrolling run & gun.
+
+- Code, art, characters, enemies, bosses and sound: original, generated in-house
+  (vanilla JavaScript + Canvas 2D + Web Audio API). No third-party assets.
+- No external assets, fonts, libraries, images or audio files are loaded. Every character,
+  mech, boss, building, bullet and explosion is drawn procedurally on a single 960x540 canvas,
+  and every sound effect and the synth loop are synthesised at runtime with Web Audio.
+- Not affiliated with, endorsed by, or derived from any existing game: the soldier, enemies
+  (grunt gunner, rusher, riot-shield bearer, bazooka trooper, hover drone) and bosses
+  (ARC-TANK, VIPER-X) are original vector designs.
+- No tracking, no accounts, no network calls of its own. Progress (best score, best stage,
+  total kills, runs, continues, mute, language) is stored only in the browser's localStorage
+  under the key "neonslug.save.v1".
+
+Controls (desktop)
+------------------
+- Move: A / D or ArrowLeft / ArrowRight
+- Jump / double jump: K / X or Space
+- Crouch (dodge): S or ArrowDown
+- Aim: hold W / ArrowUp (straight up, or diagonal with left/right)
+- Fire (hold): J / Z
+- Grenade: L / C
+- Pause: P or Esc   ·   Mute: M
+- Start / retry / next stage: Enter
+
+Controls (mobile)
+-----------------
+- Virtual pad (left): drag left/right to run, up to aim, down to crouch
+- FIRE (hold) · JUMP · GRENADE buttons (right)
+
+License
+-------
+Free to play and share. © 2026 성하송 (NEON SLUG). Built for itch.io / web arcade publication.

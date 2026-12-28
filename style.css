@@ -215,17 +215,21 @@ button, input { font-family: inherit; }
   box-shadow: 0 22px 48px -26px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .07);
 }
 .filters {
-  display: flex; align-items: center; gap: 8px; flex: 1 1 420px; min-width: 0;
+  display: flex; align-items: center; gap: 5px; flex: 1 1 420px; min-width: 0;
   overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
   padding: 2px; margin: -2px;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x proximity;
 }
+@media (min-width: 981px) {
+  /* desktop: never clip the last genre chip — wrap only if the viewport is narrow */
+  .filters { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }
+}
 .filters::-webkit-scrollbar { display: none; }
 .filter {
   display: inline-flex; align-items: center; gap: 6px; flex: none; scroll-snap-align: start;
   cursor: pointer; font-weight: 800; font-size: 13.5px; white-space: nowrap;
-  padding: 9px 13px 9px 12px; border-radius: 999px; color: #cfd9f5;
+  padding: 8px 10px; border-radius: 999px; color: #cfd9f5;
   background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .09);
   transition: background .18s, color .18s, transform .18s, box-shadow .18s, border-color .18s;
 }
@@ -253,7 +257,7 @@ button, input { font-family: inherit; }
 .search-box:focus-within { border-color: rgba(125, 233, 255, .6); box-shadow: 0 0 0 3px rgba(125, 233, 255, .16); background: rgba(255, 255, 255, .075); }
 .search-ic { font-size: 13px; opacity: .8; }
 #game-search {
-  width: 168px; min-width: 0; border: 0; outline: 0; background: transparent; color: #eef2ff;
+  width: 140px; min-width: 0; border: 0; outline: 0; background: transparent; color: #eef2ff;
   font-size: 13.5px; font-weight: 600; height: 100%;
 }
 #game-search::placeholder { color: #8695bd; }
@@ -312,6 +316,8 @@ button, input { font-family: inherit; }
 .card-dodge { --accent: #ff8adf; --accent2: #b39bff; }
 .card-snake { --accent: #7dffb0; --accent2: #ff5fe0; }
 .card-striker { --accent: #ffd24a; --accent2: #ff5fe0; }
+.card-slug { --accent: #ff7a6b; --accent2: #3fe6ff; }
+.card-smash { --accent: #ffcc4d; --accent2: #ff5fe0; }
 
 .card-media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0a0d1e; }
 .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }

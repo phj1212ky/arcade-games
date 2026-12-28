@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NEON SLUG — 사이버 런앤건 | 오리지널 아케이드 HTML5 웹게임</title>
+  <meta name="description" content="메탈슬러거 감성의 오리지널 사이버 횡스크롤 런앤건 아케이드. 좌우 이동·2단 점프·앉기 회피·전방/상향/대각선 사격·광역 수류탄, H 머신건·S 샷건·L 레이저 무기 교체, 드럼통 폭발, 방패병·바주카병·공중 드론의 탄막을 뚫고 거대 장갑 탱크와 헬기 보스를 격파하세요! 목숨 3개, 오락실 난도의 무료 HTML5 웹게임.">
+  <meta name="keywords" content="NEON SLUG, 네온 슬러그, 사이버 런앤건, 횡스크롤 슈팅, 런앤건 게임, 메탈슬러거 풍, 탄막 슈터, 보스전, 아케이드 게임, HTML5 게임, 무료 웹게임, 킬링타임, 모바일 게임, 오락실">
+  <meta name="theme-color" content="#05031a">
+  <link rel="canonical" href="https://playjoydrop.netlify.app/games/neon-slug/">
+  <meta property="og:url" content="https://playjoydrop.netlify.app/games/neon-slug/">
+  <meta property="og:image" content="https://playjoydrop.netlify.app/assets/og-neon-slug.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="NEON SLUG — 사이버 런앤건">
+  <meta property="og:description" content="탄막을 뚫고 달려라! 2단 점프·앉기 회피·수류탄·무기 교체·보스전까지, 오리지널 사이버 횡스크롤 런앤건 아케이드.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON SLUG — 사이버 런앤건">
+  <meta name="twitter:description" content="오리지널 사이버 횡스크롤 런앤건 아케이드 — 무료 HTML5 웹게임.">
+  <meta name="twitter:image" content="https://playjoydrop.netlify.app/assets/og-neon-slug.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2305031a'/%3E%3Cpath d='M8 44h48v8H8z' fill='%231a0d4a'/%3E%3Cpath d='M8 44h48' stroke='%235ff3ff' stroke-width='3'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%23223070'/%3E%3Crect x='15' y='22' width='18' height='6' rx='3' fill='%235ff3ff'/%3E%3Crect x='22' y='32' width='14' height='13' rx='3' fill='%235ff3ff'/%3E%3Crect x='34' y='34' width='22' height='5' rx='2' fill='%23ff5fe0'/%3E%3Ccircle cx='48' cy='36.5' r='4' fill='%23ffcc4d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-bar.css">
+  <link rel="stylesheet" href="../../assets/next-game.css">
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "NEON SLUG",
+    "alternateName": "NEON SLUG: 사이버 런앤건",
+    "url": "https://playjoydrop.netlify.app/games/neon-slug/",
+    "description": "오리지널 사이버 횡스크롤 런앤건 아케이드. 2단 점프·앉기 회피·전방/상향/대각선 사격·광역 수류탄, H 머신건·S 샷건·L 레이저 무기 교체, 드럼통 폭발, 방패병·바주카병·공중 드론, 거대 장갑 탱크와 헬기 보스전. 목숨 3개의 오락실 난도.",
+    "genre": ["Arcade", "Run and gun", "Shooter", "Action"],
+    "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+    "inLanguage": ["ko", "en"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "JoyDrop", "url": "https://playjoydrop.netlify.app/" }
+  }
+  </script>
+  <script src="../../badge-guard.js"></script>
+</head>
+<body class="game-slug" data-state="start">
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- JoyDrop arcade bar -->
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+      <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
+    </a>
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+      <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
+      <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
+      <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
+      <a class="jd-chip is-next" href="../neon-breaker/">🧱 NEON BREAKER</a>
+      <a class="jd-chip is-next" href="../neon-stack/">🗼 NEON TOWER STACK</a>
+      <a class="jd-chip is-next" href="../neon-2048/">🔢 NEON BLOCK 2048</a>
+      <a class="jd-chip is-next" href="../neon-dodge/">🌀 NEON DODGE</a>
+      <a class="jd-chip is-next" href="../neon-snake/">🐍 NEON SNAKE DX</a>
+      <a class="jd-chip is-next" href="../neon-striker/">✈️ NEON STRIKER 1999</a>
+      <span class="jd-chip is-current" aria-current="page">🔫 NEON SLUG</span>
+      <a class="jd-chip is-next" href="../neon-smash/">⚡ NEON SMASH</a>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="960" height="540" aria-label="NEON SLUG 게임 화면"></canvas>
+
+    <!-- ===================================================== HUD -->
+    <div id="hud" class="hidden" aria-hidden="true">
+      <div class="hud-left">
+        <div class="hud-toprow">
+          <span class="hud-stage">STAGE <b id="hud-stage">1</b></span>
+          <span class="hud-score-wrap"><span class="hud-lbl" data-i18n="score">SCORE</span> <strong id="hud-score">0</strong></span>
+        </div>
+        <div class="hud-subrow">
+          <span id="hud-lives" class="hud-lives" aria-label="Lives"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          <span class="hud-gren" aria-label="Grenades">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="6.5"/><rect x="9.4" y="4.6" width="5.2" height="3.4" rx="1"/><path d="M12 4.4V2.4M14.6 3.2l3-1.4" class="ln"/></svg>
+            <b id="hud-gren">10</b>
+          </span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-progress" role="progressbar" aria-label="Stage progress"><i id="hud-progress"></i></div>
+        <span id="hud-progress-lbl" class="hud-progress-lbl">0%</span>
+      </div>
+
+      <div class="hud-right">
+        <div id="hud-weapon" class="weapon-chip w-blaster">
+          <b id="hud-weapon-key">∞</b>
+          <span id="hud-weapon-name">BLASTER</span>
+          <i class="ammo"><b id="hud-ammo-fill"></b></i>
+        </div>
+      </div>
+
+      <div id="boss-bar" class="hidden">
+        <span id="boss-name">ARC-TANK</span>
+        <div class="boss-track"><i id="boss-fill"></i></div>
+      </div>
+    </div>
+
+    <div id="hud-btns">
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="일시정지" title="일시정지 (P)" hidden>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.5"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.5"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.7 0-2.2L9.3 3.6c-.8-.5-1.8.1-1.8 1z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 (M)">
+        <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.2 9.1c1 .8 1.6 1.8 1.6 2.9s-.6 2.1-1.6 2.9"/>
+          <path class="line" d="M17.7 6.7c1.7 1.3 2.8 3.2 2.8 5.3s-1.1 4-2.8 5.3"/>
+        </svg>
+        <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================== 모바일 터치 컨트롤 (플레이 중에만 표시) -->
+  <div id="touch" aria-hidden="true">
+    <span class="touch-hint" data-i18n="rotateHint">가로로 돌리면 게임 화면이 더 커져요</span>
+    <div id="pad" class="pad" aria-label="이동 패드">
+      <span class="pad-arrow pa-up">▲</span>
+      <span class="pad-arrow pa-down">▼</span>
+      <span class="pad-arrow pa-left">◀</span>
+      <span class="pad-arrow pa-right">▶</span>
+      <div class="pad-ring"></div>
+      <div id="pad-knob" class="pad-knob"></div>
+    </div>
+    <div class="tbtns">
+      <button id="btn-gren" class="tbtn tbtn-gren" type="button" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.5" r="6.5"/><rect x="9.4" y="4.6" width="5.2" height="3.4" rx="1"/><path d="M12 4.4V2.4M14.6 3.2l3-1.4" class="ln"/></svg>
+        <span data-i18n="grenBtn">수류탄</span>
+      </button>
+      <button id="btn-fire" class="tbtn tbtn-fire" type="button" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h10l2-2h6v4h-6l-2-2H3z"/><circle cx="6.5" cy="12" r="2.6"/></svg>
+        <span data-i18n="fireBtn">사격</span>
+      </button>
+      <button id="btn-jump" class="tbtn tbtn-jump" type="button" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9h-5v9H9v-9H4z"/></svg>
+        <span data-i18n="jumpBtn">점프</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================== START -->
+  <section id="screen-start" class="screen">
+    <button id="btn-lang" class="chip" type="button" aria-label="언어 바꾸기">English</button>
+    <div class="screen-inner start-inner">
+      <div class="logo" aria-label="NEON SLUG">
+        <span class="logo-neon">N E O N&nbsp;</span><span class="logo-main">SLUG</span>
+        <span class="logo-sub" data-i18n="logoSub">사이버 런앤건</span>
+      </div>
+      <p class="tagline" data-i18n="tagline">탄막을 뚫고 달려라! 오리지널 사이버 횡스크롤 런앤건.</p>
+
+      <div class="how" role="list">
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-run" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h7l2-5 3 4 4-1"/><path d="M13 13V6"/><path d="M10 6l3-3 3 3"/><path d="M3 21h18"/></svg></div>
+          <b data-i18n="how1t">이동 · 2단 점프</b>
+          <span data-i18n="how1d">A/D·←/→ 이동 · K/X·Space 점프(공중 한 번 더!) · S/↓ 앉아 회피</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-gun" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11h11l2-2h5v4h-5l-2-2H3z"/><path d="M6 13v4h4v-4"/><path d="M21 8l1-3M19 8l-1-3"/></svg></div>
+          <b data-i18n="how2t">사격 · 조준</b>
+          <span data-i18n="how2d">J/Z 사격(홀드 연사) · ↑ 위로 · ↑+방향 대각선 · ↓ 앉으면 탄막 회피</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-gren" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="15" r="6"/><rect x="9.5" y="5" width="5" height="3.2" rx="1"/><path d="M12 5V3M15 3.6l3-1.2M3 15h2M19 15h2M5 8l1.5 1.5M19 8l-1.5 1.5"/></svg></div>
+          <b data-i18n="how3t">수류탄</b>
+          <span data-i18n="how3d">L/C 광역 폭발 — 방패병·드럼통·탄막까지 한 번에 날린다</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-wpn" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="8" rx="1.5"/><rect x="13" y="5" width="8" height="8" rx="1.5"/><rect x="3" y="15" width="8" height="6" rx="1.5"/><rect x="13" y="15" width="8" height="6" rx="1.5"/></svg></div>
+          <b data-i18n="how4t">무기 교체</b>
+          <span data-i18n="how4d">상자를 쏴서 H 머신건 · S 샷건 · L 레이저 캡슐 획득 — 탄 소진 시 블래스터</span>
+        </div>
+      </div>
+
+      <div class="pills-row" role="list" aria-label="주요 특징">
+        <span class="pill pill-cyan" role="listitem"><b>4</b><span data-i18n="pill1">무기</span></span>
+        <span class="pill pill-pink" role="listitem"><b>5</b><span data-i18n="pill2">적 유닛</span></span>
+        <span class="pill pill-amber" role="listitem"><b>BOSS</b><span data-i18n="pill3">탱크 · 헬기</span></span>
+        <span class="pill pill-red" role="listitem"><b>3</b><span data-i18n="pill4">목숨(한 방 사망)</span></span>
+        <span class="pill pill-green" role="listitem"><b>GRENADE</b><span data-i18n="pill5">광역 폭발</span></span>
+        <span class="pill pill-violet" role="listitem"><b>HARD</b><span data-i18n="pill6">오락실 난도</span></span>
+      </div>
+
+      <div class="best-line">
+        <span data-i18n="bestScore">최고 점수</span> <strong id="start-best">0</strong>
+        <span class="sep">·</span>
+        <span data-i18n="bestStage">최고 스테이지</span> <strong id="start-best-stage">0</strong>
+      </div>
+      <div class="start-btns">
+        <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">플레이 시작</button>
+      </div>
+      <p class="keys-hint" data-i18n="keysHint">이동 A/D·←/→ · 점프 K/X·Space · 사격 J/Z · 수류탄 L/C · 앉기 S/↓ · P 일시정지 · M 소리 · Enter 시작</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+    </div>
+  </section>
+
+  <!-- ===================================================== PAUSE -->
+  <section id="screen-pause" class="screen hidden" aria-live="polite">
+    <div class="screen-inner">
+      <h2 class="heading" data-i18n="paused">일시정지</h2>
+      <p class="pause-note" data-i18n="pauseNote">잠깐 숨을 고르는 중… (목숨이 다시 차지는 않아요)</p>
+      <div class="start-btns">
+        <button id="btn-resume" class="btn btn-primary" type="button" data-i18n="resume">계속하기</button>
+        <button id="btn-restart-stage" class="btn btn-ghost" type="button" data-i18n="restartStage">스테이지 다시 시작</button>
+      </div>
+      <button id="btn-quit" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+      <p class="keys-hint" data-i18n="pauseHint">P / Esc 로 계속하기</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== STAGE CLEAR -->
+  <section id="screen-clear" class="screen hidden" aria-live="polite">
+    <div class="screen-inner">
+      <div class="badge" data-i18n="stageClearBadge">STAGE CLEAR</div>
+      <h2 id="clear-title" class="heading small">STAGE 1 CLEARED</h2>
+      <div class="result">
+        <div class="result-col"><span data-i18n="clearKills">킬</span><strong id="clear-kills">0</strong></div>
+        <div class="result-col"><span data-i18n="clearTime">시간</span><strong id="clear-time">0:00</strong></div>
+        <div class="result-col"><span data-i18n="clearBonus">보너스</span><strong id="clear-bonus">0</strong></div>
+        <div class="result-col hl"><span data-i18n="clearTotal">총 점수</span><strong id="clear-total">0</strong></div>
+      </div>
+      <p class="pause-note" data-i18n="clearNote">다음 스테이지에서 수류탄 +5 · 무기와 목숨 유지</p>
+      <div class="start-btns">
+        <button id="btn-next" class="btn btn-primary" type="button" data-i18n="nextStage">다음 스테이지</button>
+      </div>
+      <button id="btn-clear-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+    </div>
+  </section>
+
+  <!-- ===================================================== GAME OVER -->
+  <section id="screen-over" class="screen hidden" aria-live="polite">
+    <div class="screen-inner over-inner">
+      <div id="new-best" class="badge gold hidden" data-i18n="newBest">신기록!</div>
+      <h2 class="heading danger" data-i18n="gameOver">GAME OVER</h2>
+      <div class="result">
+        <div class="result-col"><span data-i18n="finalScore">점수</span><strong id="final-score">0</strong></div>
+        <div class="result-col"><span data-i18n="finalStage">스테이지</span><strong id="final-stage">1</strong></div>
+        <div class="result-col"><span data-i18n="finalKills">킬</span><strong id="final-kills">0</strong></div>
+        <div class="result-col hl"><span data-i18n="overBest">최고 점수</span><strong id="over-best">0</strong></div>
+      </div>
+      <p id="over-note" class="pause-note"></p>
+      <div class="start-btns">
+        <button id="btn-continue" class="btn btn-primary" type="button">CONTINUE — STAGE 1</button>
+        <button id="btn-newgame" class="btn btn-ghost" type="button" data-i18n="newGame">새 게임</button>
+      </div>
+      <button id="btn-over-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+      <p class="keys-hint" data-i18n="retryHint">Enter 로 이어서 계속 · 동전 한 닢 넣는 기분으로</p>
+
+      <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+    </div>
+  </section>
+
+  <noscript><p style="color:#fff;text-align:center;padding:2em">NEON SLUG는 JavaScript가 켜져 있어야 실행됩니다.</p></noscript>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="../../assets/count.js" defer></script>
+  <script src="../../assets/next-game.js" defer></script>
+</body>
+</html>

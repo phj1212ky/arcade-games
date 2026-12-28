@@ -105,17 +105,20 @@ body.game-gate #stage {
               calc((100vw - 6px) / 0.5621),
               924px) !important;
 }
-/* NEON ROOFTOP RUN (16:9 landscape stage, width<=1600) */
-body.game-runner #stage {
+/* NEON ROOFTOP RUN · NEON SLUG (16:9 landscape stage, width<=1600) */
+body.game-runner #stage,
+body.game-slug #stage {
   width: min(calc(100vw - 8px),
              calc((100dvh - 8px - var(--jd-bar-h) - env(safe-area-inset-top, 0px)) * 16 / 9),
              1600px) !important;
 }
-/* runner's start/over screens are fixed full-viewport overlays: keep them clear of the bar */
-body.game-runner .screen {
+/* their start/over screens are fixed full-viewport overlays: keep them clear of the bar */
+body.game-runner .screen,
+body.game-slug .screen {
   padding-top: calc(var(--jd-bar-h) + env(safe-area-inset-top, 0px) + 1em) !important;
 }
-body.game-runner .screen .chip {
+body.game-runner .screen .chip,
+body.game-slug .screen .chip {
   top: calc(var(--jd-bar-h) + env(safe-area-inset-top, 0px) + .5em) !important;
 }
 
@@ -135,7 +138,8 @@ body.game-stack #stage,
 body.game-2048 #stage,
 body.game-dodge #stage,
 body.game-snake #stage,
-body.game-striker #stage {
+body.game-striker #stage,
+body.game-smash #stage {
   width: min(calc(100vw - 6px),
              calc((100dvh - 6px - var(--jd-bar-h) - env(safe-area-inset-top, 0px)) * 0.642857),
              560px) !important;

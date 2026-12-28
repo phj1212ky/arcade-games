@@ -1,0 +1,11 @@
+{
+  "name": "joydrop-arcade",
+  "private": true,
+  "description": "JoyDrop static arcade site + Netlify Functions for global popular ranking",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^7.0.0"
+  }
+}

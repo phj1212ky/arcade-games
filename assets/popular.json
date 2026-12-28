@@ -1,0 +1,49 @@
+{
+  "v": 1,
+  "updatedAt": "2026-12-28T06:07:57Z",
+  "scores": {
+    "neon-merge": 4.0,
+    "hoho-bungeoppang": 3.5,
+    "gate-rush": 3.0,
+    "neon-rooftop-run": 4.5,
+    "neon-survivor": 5.0,
+    "neon-breaker": 2.5,
+    "neon-stack": 2.0,
+    "neon-2048": 1.5,
+    "neon-dodge": 1.0,
+    "neon-snake": 4.25,
+    "neon-striker": 3.75,
+    "neon-slug": 3.6,
+    "neon-smash": 3.25
+  },
+  "counts": {
+    "neon-merge": 0,
+    "hoho-bungeoppang": 0,
+    "gate-rush": 0,
+    "neon-rooftop-run": 0,
+    "neon-survivor": 0,
+    "neon-breaker": 0,
+    "neon-stack": 0,
+    "neon-2048": 0,
+    "neon-dodge": 0,
+    "neon-snake": 0,
+    "neon-striker": 0,
+    "neon-slug": 0,
+    "neon-smash": 0
+  },
+  "order": [
+    "neon-survivor",
+    "neon-rooftop-run",
+    "neon-snake",
+    "neon-merge",
+    "neon-striker",
+    "neon-slug",
+    "hoho-bungeoppang",
+    "neon-smash",
+    "gate-rush",
+    "neon-breaker",
+    "neon-stack",
+    "neon-2048",
+    "neon-dodge"
+  ]
+}

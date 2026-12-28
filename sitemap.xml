@@ -73,6 +73,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://playjoydrop.netlify.app/games/neon-slug/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://playjoydrop.netlify.app/games/neon-smash/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://playjoydrop.netlify.app/about/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
