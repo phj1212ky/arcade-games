@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NEON OVERDRIVE — 하이웨이 터보 레이서 | 오리지널 오락실 레이싱 HTML5 웹게임</title>
+  <meta name="description" content="1990년대 오락실 레이싱 감성의 오리지널 사이버 네온 하이웨이 아케이드. 제한 시간 안에 체크포인트를 돌파하고 몰려오는 차량·트럭·바리케이드를 아슬아슬하게 추월하라! 차 옆을 스치면 NEAR MISS 콤보·점수 배수·터보 게이지 폭발, 후반엔 야간 네온 구간과 역주행·차선 변경 차량이 등장하는 오락실 난도의 무료 HTML5 웹게임.">
+  <meta name="keywords" content="NEON OVERDRIVE, 네온 오버드라이브, 하이웨이 터보 레이서, 레이싱 게임, 오락실 레이싱, 로드파이터 풍, 아웃런 풍, 사이버 레이싱, 네온 아케이드, 레트로 게임, HTML5 게임, 무료 웹게임, 킬링타임, 모바일 게임, 오락실">
+  <meta name="theme-color" content="#05031a">
+  <link rel="canonical" href="https://playjoydrop.netlify.app/games/neon-overdrive/">
+  <meta property="og:url" content="https://playjoydrop.netlify.app/games/neon-overdrive/">
+  <meta property="og:image" content="https://playjoydrop.netlify.app/assets/og-neon-overdrive.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="NEON OVERDRIVE — 하이웨이 터보 레이서">
+  <meta property="og:description" content="체크포인트를 지나 목표 지점까지! 아슬아슬 NEAR MISS로 콤보·배수·터보를 폭발시키는 오리지널 오락실 레이싱 아케이드.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON OVERDRIVE — 하이웨이 터보 레이서">
+  <meta name="twitter:description" content="오리지널 오락실 레이싱 아케이드 — 무료 HTML5 웹게임.">
+  <meta name="twitter:image" content="https://playjoydrop.netlify.app/assets/og-neon-overdrive.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2305031a'/%3E%3Cpath d='M10 46h44l-8-14-5 3-5-9h-8l-5 9-5-3z' fill='%23ff5fe0'/%3E%3Ccircle cx='20' cy='46' r='6' fill='%235ff3ff'/%3E%3Ccircle cx='44' cy='46' r='6' fill='%235ff3ff'/%3E%3Cpath d='M32 6l6 10h-12z' fill='%23ffcc4d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-bar.css">
+  <link rel="stylesheet" href="../../assets/next-game.css">
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "NEON OVERDRIVE",
+    "alternateName": "NEON OVERDRIVE: 하이웨이 터보 레이서",
+    "url": "https://playjoydrop.netlify.app/games/neon-overdrive/",
+    "description": "오리지널 오락실 의사 3D 하이웨이 레이싱 아케이드. 제한 시간 안에 체크포인트를 지나 목표 지점을 돌파하는 레이스. 몰려오는 차량·트럭·바리케이드를 아슬아슬하게 추월하면 NEAR MISS 콤보·점수 배수(최대 ×8)·터보 게이지가 폭발하고, 후반에는 커브·야간 네온 구간·역주행·차선 변경 차량이 등장한다. 충돌 3회(실드 0) 또는 제한 시간 초과 시 게임 오버.",
+    "genre": ["Arcade", "Racing", "Pseudo-3D racer"],
+    "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+    "inLanguage": ["ko", "en"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "JoyDrop", "url": "https://playjoydrop.netlify.app/" }
+  }
+  </script>
+  <script src="../../badge-guard.js"></script>
+</head>
+<body class="game-overdrive jd-has-content jd-overlay-page" data-state="start">
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- JoyDrop arcade bar -->
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+      <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
+    </a>
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+      <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
+      <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
+      <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
+      <a class="jd-chip is-next" href="../neon-breaker/">🧱 NEON BREAKER</a>
+      <a class="jd-chip is-next" href="../neon-stack/">🗼 NEON TOWER STACK</a>
+      <a class="jd-chip is-next" href="../neon-2048/">🔢 NEON BLOCK 2048</a>
+      <a class="jd-chip is-next" href="../neon-dodge/">🌀 NEON DODGE</a>
+      <a class="jd-chip is-next" href="../neon-snake/">🐍 NEON SNAKE DX</a>
+      <a class="jd-chip is-next" href="../neon-striker/">✈️ NEON STRIKER 1999</a>
+      <a class="jd-chip is-next" href="../neon-slug/">🔫 NEON SLUG</a>
+      <a class="jd-chip is-next" href="../neon-smash/">⚡ NEON SMASH</a>
+      <a class="jd-chip is-next" href="../neon-pop/">🫧 NEON POP</a>
+      <a class="jd-chip is-next" href="../neon-qix/">🗺️ NEON QIX</a>
+      <a class="jd-chip is-next" href="../neon-trap/">🪤 NEON BUBBLE TRAP</a>
+      <span class="jd-chip is-current" aria-current="page">🏎️ NEON OVERDRIVE</span>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="960" height="540" aria-label="NEON OVERDRIVE 게임 화면"></canvas>
+
+    <!-- ===================================================== HUD -->
+    <div id="hud" class="hidden" aria-hidden="true">
+      <div class="hud-left">
+        <div class="hud-toprow">
+          <span class="hud-stage">STAGE <b id="hud-stage">1</b></span>
+          <span class="hud-score-wrap"><span class="hud-lbl" data-i18n="score">SCORE</span> <strong id="hud-score">0</strong></span>
+        </div>
+        <div class="hud-subrow">
+          <span id="hud-shield" class="hud-shield">
+            <span class="hud-lbl" data-i18n="shield">SHIELD</span>
+            <span class="shield-bar"><i id="hud-shield-fill"></i></span>
+          </span>
+          <span id="hud-combo" class="hud-combo">
+            <span class="hud-lbl" data-i18n="combo">COMBO</span> <b id="hud-combo-mult">×1.0</b>
+          </span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-time-wrap"><span class="hud-lbl" data-i18n="time">TIME</span> <strong id="hud-time">16.4</strong></div>
+        <div id="hud-progress-track" class="hud-progress" role="progressbar" aria-label="Distance to goal">
+          <i id="hud-progress"></i>
+          <span class="cp-mark" id="cp1-mark" aria-hidden="true"></span>
+          <span class="cp-mark" id="cp2-mark" aria-hidden="true"></span>
+          <span class="goal-mark" aria-hidden="true"></span>
+        </div>
+        <div class="hud-progress-row">
+          <span id="hud-dist">0 m</span>
+          <span id="hud-dist-goal">/ 3,300 m</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-speed"><strong id="hud-speed">0</strong><span class="hud-unit">KM/H</span></div>
+        <div id="hud-turbo" class="hud-turbo">
+          <span class="hud-lbl">TURBO</span>
+          <div class="turbo-bar"><i id="hud-turbo-fill"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud-btns">
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="일시정지" title="일시정지 (P)" hidden>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.5"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.5"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.7 0-2.2L9.3 3.6c-.8-.5-1.8.1-1.8 1z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 (M)">
+        <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.2 9.1c1 .8 1.6 1.8 1.6 2.9s-.6 2.1-1.6 2.9"/>
+          <path class="line" d="M17.7 6.7c1.7 1.3 2.8 3.2 2.8 5.3s-1.1 4-2.8 5.3"/>
+        </svg>
+        <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================== 모바일 터치 컨트롤 (플레이 중에만 표시) -->
+  <div id="touch" aria-hidden="true">
+    <span class="touch-hint" data-i18n="rotateHint">가로로 돌리면 게임 화면이 더 커져요</span>
+    <div class="steer-pad" aria-label="조향 패드">
+      <button id="btn-left" class="tbtn tbtn-steer" type="button" tabindex="-1" aria-label="왼쪽 조향">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5L7 12l8.5 7.5V4.5z"/></svg>
+      </button>
+      <button id="btn-right" class="tbtn tbtn-steer" type="button" tabindex="-1" aria-label="오른쪽 조향">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5L17 12l-8.5 7.5V4.5z"/></svg>
+      </button>
+    </div>
+    <div class="action-pad">
+      <button id="btn-brake" class="tbtn tbtn-brake" type="button" tabindex="-1" aria-label="브레이크">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19L4.5 9.5h15L12 19z"/></svg>
+        <span data-i18n="brakeBtn">브레이크</span>
+      </button>
+      <button id="btn-turbo" class="tbtn tbtn-turbo" type="button" tabindex="-1" aria-label="터보 부스트">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 9.5h-15L12 3z"/></svg>
+        <span data-i18n="turboBtn">터보</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================== START -->
+  <section id="screen-start" class="screen">
+    <button id="btn-lang" class="chip" type="button" aria-label="언어 바꾸기">English</button>
+    <div class="screen-inner start-inner">
+      <div class="logo" aria-label="NEON OVERDRIVE">
+        <span class="logo-neon">NEON&nbsp;</span><span class="logo-main">OVERDRIVE</span>
+        <span class="logo-sub" data-i18n="logoSub">하이웨이 터보 레이서</span>
+      </div>
+      <p class="tagline" data-i18n="tagline">제한 시간 안에 체크포인트를 돌파하고 목표 지점까지! 차 옆을 스치는 NEAR MISS로 터보와 배수를 폭발시켜라.</p>
+
+      <div class="how" role="list">
+        <div class="how-step" role="listitem">
+          <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 15l4-6 4 4 4-5 4 7"/><path d="M3 20h18"/></svg></div>
+          <b data-i18n="how1t">가속 · 조향</b>
+          <span data-i18n="how1d">자동 가속. ←→ / A·D(모바일 ◀▶)로 차선을 고르고 ↓/S·브레이크로 감속. 도로 밖은 급감속!</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.6 22 19.5 9.8H13L13 2z"/></svg></div>
+          <b data-i18n="how2t">터보 부스트</b>
+          <span data-i18n="how2d">↑/W/Space(모바일 ▲터보) 홀드로 게이지를 태워 최고 속도 돌파! 게이지는 NEAR MISS와 체크포인트로 충전.</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h6l1.5 3H19v7H5z"/><circle cx="8" cy="17.5" r="1.7"/><circle cx="16.5" cy="17.5" r="1.7"/><path d="M21 8l-3-1.6M21 11l-2.4-1.3"/></svg></div>
+          <b data-i18n="how3t">NEAR MISS</b>
+          <span data-i18n="how3d">차 옆을 스칠 듯 추월하면 콤보·점수 배수(최대 ×8)·터보가 폭발! 충돌하면 실드 -40, 시간 -3초.</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 5h11l-2.4 3.5L17 12H6"/><circle cx="6" cy="21" r="1.4"/></svg></div>
+          <b data-i18n="how4t">체크포인트 · 목표</b>
+          <span data-i18n="how4d">제한 시간 안에 체크포인트를 지나 +시간을 받고 목표 지점을 돌파하면 스테이지 클리어. 시간 0 또는 실드 0(충돌 3회)이면 게임 오버!</span>
+        </div>
+      </div>
+
+      <div class="pills-row" role="list" aria-label="주요 특징">
+        <span class="pill pill-cyan" role="listitem"><b>NEAR MISS</b><span data-i18n="pill1">아슬아슬 추월 보너스</span></span>
+        <span class="pill pill-pink" role="listitem"><b>×8</b><span data-i18n="pill2">콤보 배수 상한</span></span>
+        <span class="pill pill-amber" role="listitem"><b>TURBO</b><span data-i18n="pill3">게이지 부스트</span></span>
+        <span class="pill pill-violet" role="listitem"><b>NIGHT</b><span data-i18n="pill4">야간 네온 구간</span></span>
+        <span class="pill pill-red" role="listitem"><b>3</b><span data-i18n="pill5">충돌 3회 사망</span></span>
+        <span class="pill pill-green" role="listitem"><b>HARD</b><span data-i18n="pill6">오락실 난도</span></span>
+      </div>
+
+      <div class="best-line">
+        <span data-i18n="bestScore">최고 점수</span> <strong id="start-best">0</strong>
+        <span class="sep">·</span>
+        <span data-i18n="bestStage">최고 스테이지</span> <strong id="start-best-stage">0</strong>
+        <span class="sep">·</span>
+        <span data-i18n="bestDist">최고 거리</span> <strong id="start-best-dist">0 m</strong>
+      </div>
+      <div class="start-btns">
+        <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">플레이 시작</button>
+      </div>
+      <p class="keys-hint" data-i18n="keysHint">←→ / A·D 조향 · ↑ / W / Space 터보 · ↓ / S 브레이크 · P 일시정지 · M 소리 · Enter 시작</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+    </div>
+  </section>
+
+  <!-- ===================================================== PAUSE -->
+  <section id="screen-pause" class="screen hidden" aria-live="polite">
+    <div class="screen-inner">
+      <h2 class="heading" data-i18n="paused">일시정지</h2>
+      <p class="pause-note" data-i18n="pauseNote">잠깐 숨을 고르는 중… (남은 시간도 멈춰 있어요)</p>
+      <div class="start-btns">
+        <button id="btn-resume" class="btn btn-primary" type="button" data-i18n="resume">계속하기</button>
+      </div>
+      <button id="btn-pause-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+      <p class="keys-hint" data-i18n="pauseHint">P / Esc 로 계속하기</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== STAGE CLEAR -->
+  <section id="screen-clear" class="screen hidden" aria-live="polite">
+    <div class="screen-inner">
+      <div class="badge" data-i18n="stageClearBadge">STAGE CLEAR</div>
+      <h2 id="clear-title" class="heading small">STAGE 1 CLEARED</h2>
+      <div class="result">
+        <div class="result-col"><span data-i18n="clearTime">남은 시간</span><strong id="clear-time">0.0s</strong></div>
+        <div class="result-col"><span data-i18n="clearShield">실드</span><strong id="clear-shield">100</strong></div>
+        <div class="result-col"><span data-i18n="clearCombo">최고 콤보</span><strong id="clear-combo">0</strong></div>
+        <div class="result-col"><span data-i18n="clearBonus">보너스</span><strong id="clear-bonus">+0</strong></div>
+      </div>
+      <div class="result result-total">
+        <div class="result-col hl"><span data-i18n="clearTotal">총 점수</span><strong id="clear-total">0</strong></div>
+      </div>
+      <p id="clear-note" class="pause-note" data-i18n="clearNote">보너스 = 3,000 + 남은 시간 × 200 + 실드 × 15 + 최고 콤보 × 100 · 다음 스테이지는 더 빠르고 더 빡세다</p>
+      <div class="start-btns">
+        <button id="btn-next" class="btn btn-primary" type="button" data-i18n="nextStage">다음 스테이지</button>
+      </div>
+      <button id="btn-clear-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+    </div>
+  </section>
+
+  <!-- ===================================================== GAME OVER -->
+  <section id="screen-over" class="screen hidden" aria-live="polite">
+    <div class="screen-inner over-inner">
+      <div id="new-best" class="badge gold hidden" data-i18n="newBest">신기록!</div>
+      <h2 id="over-title" class="heading danger" data-i18n="gameOver">GAME OVER</h2>
+      <p id="over-reason" class="over-reason"></p>
+      <div class="result">
+        <div class="result-col"><span data-i18n="finalScore">점수</span><strong id="final-score">0</strong></div>
+        <div class="result-col"><span data-i18n="finalStage">스테이지</span><strong id="final-stage">1</strong></div>
+        <div class="result-col"><span data-i18n="finalDist">주행 거리</span><strong id="final-dist">0 m</strong></div>
+        <div class="result-col"><span data-i18n="finalNearMiss">NEAR MISS</span><strong id="final-nearmiss">0</strong></div>
+        <div class="result-col"><span data-i18n="finalCombo">최고 콤보</span><strong id="final-combo">0</strong></div>
+        <div class="result-col hl"><span data-i18n="overBest">최고 점수</span><strong id="over-best">0</strong></div>
+      </div>
+      <div class="start-btns">
+        <button id="btn-newgame" class="btn btn-primary" type="button" data-i18n="newGame">새 게임</button>
+      </div>
+      <button id="btn-over-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+      <p class="keys-hint" data-i18n="retryHint">Enter 로 다시 도전 · 동전 한 닢 넣는 기분으로</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+    </div>
+  </section>
+
+  <!-- jd-content:start · JoyDrop game guide + policy footer -->
+  <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
+    <div class="jd-about-inner">
+      <h1 id="jd-about-title">NEON OVERDRIVE — 하이웨이 터보 레이서</h1>
+      <p class="jd-lead">체크포인트를 돌파하고 NEAR MISS로 배수와 터보를 폭발시키는 하이웨이 레이서</p>
+      <div class="jd-about-grid">
+        <article class="jd-intro-card">
+          <h2>게임 소개</h2>
+          <p class="jd-intro">NEON OVERDRIVE는 1990년대 오락실 레이싱 감성을 담은 오리지널 사이버 하이웨이 아케이드입니다. 자동으로 가속되는 차를 좌우로 조향해 차량·트럭·바리케이드를 아슬아슬하게 추월하고, 제한 시간 안에 체크포인트를 지나 목표 지점까지 돌파하세요. 차 옆을 스치는 NEAR MISS가 발동하면 콤보와 점수 배수(최대 ×8)가 올라가고 터보 게이지가 충전됩니다. 가속은 자동이지만 커브에서는 원심력이 차를 바깥으로 밀어내므로, 미리 반대쪽으로 조향해 라인을 잡아야 합니다. 도로 밖으로 벗어나면 속도가 크게 떨어지니 차선 안을 유지하는 것이 기본입니다. 충돌하면 실드가 40씩 줄고 시간도 3초 깎이며, 실드가 0이 되거나 시간이 다하면 게임 오버입니다. 후반에는 커브가 심해지고 야간 네온 구간, 역주행·차선 변경 차량까지 등장합니다. 최고 점수와 최고 거리는 브라우저에 저장되며 PC와 모바일에서 바로 질주할 수 있습니다.</p>
+        </article>
+        <article class="jd-controls">
+          <h2>조작법</h2>
+          <ul>
+            <li>🕹 ←→ / A·D 조향 · ↑ / W / Space 터보 홀드 · ↓ / S 브레이크</li>
+            <li>P 일시정지 · M 소리 · Enter 시작</li>
+            <li>모바일: ◀▶ 조향 · ▲ 터보 · ▼ 브레이크 버튼</li>
+          </ul>
+        </article>
+        <article class="jd-tips">
+          <h2>고득점 팁</h2>
+          <ul>
+            <li>차 옆을 일부러 스치며 지나가면 터보 게이지가 빠르게 찹니다</li>
+            <li>체크포인트 직전에는 속도를 줄이지 말고 터보로 시간을 벌어 두세요</li>
+            <li>역주행 차량은 시야에 들어오면 바로 반대 차선으로 빠지세요</li>
+          </ul>
+        </article>
+      </div>
+      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+    </div>
+  </section>
+  <footer class="jd-footer">
+    <nav aria-label="JoyDrop 정책 및 안내 링크">
+      <a href="../../">JoyDrop 홈</a>
+      <span aria-hidden="true">·</span>
+      <a href="../../about/">소개</a>
+      <span aria-hidden="true">·</span>
+      <a href="../../privacy/">개인정보처리방침</a>
+      <span aria-hidden="true">·</span>
+      <a href="../../terms/">이용약관</a>
+    </nav>
+    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+  </footer>
+  <!-- jd-content:end -->
+
+  <noscript><p style="color:#fff;text-align:center;padding:2em">NEON OVERDRIVE는 JavaScript가 켜져 있어야 실행됩니다.</p></noscript>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="../../assets/count.js" defer></script>
+  <script src="../../assets/score-card.js" defer></script>
+  <script src="../../assets/next-game.js" defer></script>
+</body>
+</html>

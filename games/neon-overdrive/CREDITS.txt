@@ -1,0 +1,38 @@
+NEON OVERDRIVE: 하이웨이 터보 레이서 (NEON OVERDRIVE — Highway Turbo Racer)
+================================================================================
+
+Copyright (c) 2026 성하송. All rights reserved.
+
+This is an ORIGINAL arcade-style pseudo-3D highway racing game built for the web.
+
+- Game design, code, procedural graphics and synthesised audio: original work
+  created for this project (2026-12-28).
+- No third-party game engines, sprites, fonts, music, samples or sound effects
+  are bundled. Every car, truck, barrier, building, mountain, sun and particle is
+  drawn procedurally on an HTML5 <canvas> at runtime, and every sound (engine
+  drone, wind, turbo whoosh, near-miss plucks, crash boom, checkpoint fanfare,
+  synthwave BGM loop) is synthesised at runtime with the Web Audio API
+  (js/audio.js).
+- The pseudo-3D road projection follows the classic, widely documented
+  "segment projection" technique popularised by 1980s–90s arcade racers and
+  later web tutorials (e.g. Jake Gordon's javascript-racer article). The code in
+  this project was written from scratch for NEON OVERDRIVE; no code or assets
+  from those projects are included.
+- Font: system UI sans-serif stack (Segoe UI / Roboto / Apple SD Gothic Neo /
+  Noto Sans KR / Malgun Gothic / sans-serif). No web fonts are loaded.
+- No leaderboards, accounts, analytics or external links are included.
+  The only external resource in index.html is the optional Google AdSense
+  snippet in <head> (publisher ca-pub-4272237842586103); the itch.io build
+  (dist-itch.zip) strips it.
+
+Files
+-----
+index.html      Canvas, HUD, menu overlays, touch controls, AdSense/OG/JSON-LD
+style.css       Responsive 16:9 arcade frame, HUD, overlays, touch controls
+js/audio.js     Web Audio synthesis: engine, SFX, original 4-bar synthwave loop
+js/game.js      Game logic: track builder, pseudo-3D renderer, physics, traffic,
+                near-miss / turbo / checkpoint / score systems, save, test hooks
+test/e2e.py     Playwright end-to-end checks (headless Chromium)
+test/package.py dist-itch.zip builder + extracted-copy validation
+CREDITS.txt     This file
+README.md / QA-REPORT.md

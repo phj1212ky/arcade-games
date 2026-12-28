@@ -9,11 +9,13 @@ Sources live in sibling folders:
   ../html5-survivor/        (NEON SURVIVOR)
 """
 from pathlib import Path
+import os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
-SH = SITE.parent  # work/side-hustle
+# source games live in work/side-hustle/ — override with JOYDROP_SH when SITE is not inside it
+SH = Path(os.environ.get("JOYDROP_SH") or SITE.parent)  # work/side-hustle
 ASSETS = SITE / "assets"
 ASSETS.mkdir(parents=True, exist_ok=True)
 
@@ -95,11 +97,12 @@ def og_brand(dst):
     sb = d.textbbox((0, 0), sub, font=f_sub)
     d.text(((W - (sb[2] - sb[0])) // 2 - sb[0], 262), sub, font=f_sub, fill=rgb("#e9eeff"))
 
-    # 11 genre pills, three rows (4 / 4 / 3) — font auto-shrinks to fit the frame
+    # 17 genre pills, four rows (5 / 5 / 5 / 2) — font auto-shrinks to fit the frame
     rows = [
         [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547"), ("슈팅 · GATE RUSH", "#7dffb0"), ("러너 · ROOFTOP RUN", "#ff7ae0"), ("서바이벌 · SURVIVOR", "#b39bff")],
         [("벽돌깨기 · BREAKER", "#5ff3ff"), ("퍼즐 · TOWER STACK", "#ffd24a"), ("퍼즐 · BLOCK 2048", "#7dffb0"), ("서바이벌 · DODGE", "#ff8adf"), ("서바이벌 · SNAKE DX", "#ff7ae0")],
         [("슈팅 · STRIKER 1999", "#5ff3ff"), ("슈팅 · NEON SLUG", "#ff7a6b"), ("액션 · NEON SMASH", "#ffcc4d"), ("퍼즐 · NEON POP", "#5ff3ff"), ("액션 · NEON QIX", "#b08cff")],
+        [("액션 · BUBBLE TRAP", "#5ff3ff"), ("레이싱 · OVERDRIVE", "#ff8a4d")],
     ]
     gap = 12
     row_h = 46
@@ -145,7 +148,12 @@ if __name__ == "__main__":
     card(SH / "html5-runner/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-rooftop-run.jpg")
     og_brand(ASSETS / "og-joydrop.png")
     og_from_screen(SH / "html5-game/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-merge.png")
-    Image.open(SH / "html5-korean-classic/cover.png").convert("RGB").save(ASSETS / "og-hoho-bungeoppang.png", "PNG", optimize=True)
+    # 호호 붕어빵 OG: 포털 제출 키트의 playjoydrop.netlify.app 주소가 들어간 1200×630 커버를 씁니다.
+    # (html5-korean-classic/cover.png에는 은퇴한 phj1212ky.github.io 주소가 남아 있어 쓸지 않습니다.)
+    hoho_cover = SH / "portal-submission-kit/assets/hoho-bungeoppang/cover-source-1200x630.png"
+    if not hoho_cover.exists():
+        raise SystemExit(f"missing hoho cover source: {hoho_cover}")
+    Image.open(hoho_cover).convert("RGB").save(ASSETS / "og-hoho-bungeoppang.png", "PNG", optimize=True)
     print("og     og-hoho-bungeoppang.png copied")
     og_from_screen(SH / "html5-shooter/screenshots/02-gameplay-desktop.png", ASSETS / "og-gate-rush.png")
     og_from_screen(SH / "html5-runner/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-rooftop-run.png")
@@ -167,3 +175,7 @@ if __name__ == "__main__":
     og_from_screen(SH / "html5-pop/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-pop.png")
     card(SH / "html5-qix/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-qix.jpg")
     og_from_screen(SH / "html5-qix/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-qix.png")
+    card(SH / "html5-trap/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-trap.jpg")
+    og_from_screen(SH / "html5-trap/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-trap.png")
+    card(SH / "html5-racer/screenshots/02-gameplay-dusk-desktop.png", ASSETS / "card-neon-overdrive.jpg")
+    og_from_screen(SH / "html5-racer/screenshots/02-gameplay-dusk-desktop.png", ASSETS / "og-neon-overdrive.png")

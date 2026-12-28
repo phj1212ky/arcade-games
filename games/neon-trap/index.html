@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NEON BUBBLE TRAP — 사이버 방 클리어 액션 | 오리지널 오락실 버블 트랩 HTML5 웹게임</title>
+  <meta name="description" content="문방구 오락실 '스노우브라더스·보글보글' 감성의 오리지널 사이버 네온 방 클리어 액션. 에너지 버블탄으로 적 로봇을 가두고, 다가가 터뜨리거나 굴려서 연쇄 격파! 콤보 배수 ×32와 보너스 아이템, 제한 시간이 끝나면 무적 추적자 HURRY UP! 팬텀이 쫓아오는 오락실 난도의 무료 HTML5 웹게임.">
+  <meta name="keywords" content="NEON BUBBLE TRAP, 네온 버블 트랩, 버블 트랩, 방 클리어, 스노우브라더스 풍, 보글보글 풍, 오락실 게임, 문방구 오락기, 사이버 아케이드, 네온 아케이드, 레트로 게임, HTML5 게임, 무료 웹게임, 킬링타임, 모바일 게임, 오락실">
+  <meta name="theme-color" content="#05031a">
+  <link rel="canonical" href="https://playjoydrop.netlify.app/games/neon-trap/">
+  <meta property="og:url" content="https://playjoydrop.netlify.app/games/neon-trap/">
+  <meta property="og:image" content="https://playjoydrop.netlify.app/assets/og-neon-trap.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="NEON BUBBLE TRAP — 사이버 방 클리어 액션">
+  <meta property="og:description" content="버블탄으로 로봇을 가두고 터뜨리거나 굴려 연쇄 격파! HURRY UP! 팬텀이 쫓아오는 오리지널 오락실 방 클리어 액션.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON BUBBLE TRAP — 사이버 방 클리어 액션">
+  <meta name="twitter:description" content="오리지널 오락실 방 클리어 액션 — 무료 HTML5 웹게임.">
+  <meta name="twitter:image" content="https://playjoydrop.netlify.app/assets/og-neon-trap.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2305031a'/%3E%3Ccircle cx='32' cy='34' r='21' fill='none' stroke='%235ff3ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='34' r='12' fill='%23152a6e'/%3E%3Ccircle cx='25' cy='26' r='4.5' fill='%23bff8ff'/%3E%3Crect x='26' y='30' width='12' height='8' rx='3' fill='%23ff5fe0'/%3E%3Ccircle cx='32' cy='10' r='3' fill='%23ffcc4d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-bar.css">
+  <link rel="stylesheet" href="../../assets/next-game.css">
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "NEON BUBBLE TRAP",
+    "alternateName": "NEON BUBBLE TRAP: 사이버 방 클리어 액션",
+    "url": "https://playjoydrop.netlify.app/games/neon-trap/",
+    "description": "오리지널 오락실 방 클리어(버블 트랩) 액션. 여러 층 발판이 있는 아케이드 스테이지에서 에너지 버블탄으로 적 로봇을 가두고, 다가가 터뜨리거나 굴려서 다른 적들과 함께 연쇄 격파한다. 연쇄 콤보 배수 ×32, 보너스 아이템(스피드·파워·연사·무적 실드), 제한 시간이 끝나면 등장하는 무적 추적자 HURRY UP! 팬텀. 목숨 3개의 오락실 난도.",
+    "genre": ["Arcade", "Action", "Platformer", "Bubble trap"],
+    "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+    "inLanguage": ["ko", "en"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "JoyDrop", "url": "https://playjoydrop.netlify.app/" }
+  }
+  </script>
+  <script src="../../badge-guard.js"></script>
+</head>
+<body class="game-trap jd-has-content jd-overlay-page" data-state="start">
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- JoyDrop arcade bar -->
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+      <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
+    </a>
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+      <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
+      <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
+      <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
+      <a class="jd-chip is-next" href="../neon-breaker/">🧱 NEON BREAKER</a>
+      <a class="jd-chip is-next" href="../neon-stack/">🗼 NEON TOWER STACK</a>
+      <a class="jd-chip is-next" href="../neon-2048/">🔢 NEON BLOCK 2048</a>
+      <a class="jd-chip is-next" href="../neon-dodge/">🌀 NEON DODGE</a>
+      <a class="jd-chip is-next" href="../neon-snake/">🐍 NEON SNAKE DX</a>
+      <a class="jd-chip is-next" href="../neon-striker/">✈️ NEON STRIKER 1999</a>
+      <a class="jd-chip is-next" href="../neon-slug/">🔫 NEON SLUG</a>
+      <a class="jd-chip is-next" href="../neon-smash/">⚡ NEON SMASH</a>
+      <a class="jd-chip is-next" href="../neon-pop/">🫧 NEON POP</a>
+      <a class="jd-chip is-next" href="../neon-qix/">🗺️ NEON QIX</a>
+      <span class="jd-chip is-current" aria-current="page">🪤 NEON BUBBLE TRAP</span>
+      <a class="jd-chip is-next" href="../neon-overdrive/">🏎️ NEON OVERDRIVE</a>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="960" height="540" aria-label="NEON BUBBLE TRAP 게임 화면"></canvas>
+
+    <!-- ===================================================== HUD -->
+    <div id="hud" class="hidden" aria-hidden="true">
+      <div class="hud-left">
+        <div class="hud-toprow">
+          <span class="hud-stage">STAGE <b id="hud-stage">1</b></span>
+          <span class="hud-score-wrap"><span class="hud-lbl" data-i18n="score">SCORE</span> <strong id="hud-score">0</strong></span>
+        </div>
+        <div class="hud-subrow">
+          <span id="hud-lives" class="hud-lives" aria-label="Lives"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          <span id="hud-chain" class="hud-chain"><span class="hud-lbl" data-i18n="chainWord">CHAIN</span> <b id="hud-chain-mult">×1</b></span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="hud-timer" class="hud-timer" role="progressbar" aria-label="Time left">
+          <i id="hud-timer-bar"></i>
+        </div>
+        <div class="hud-timer-row">
+          <span class="hud-time-wrap"><b id="hud-time">48</b><span class="hud-time-unit" data-i18n="secUnit">초</span></span>
+          <span id="hud-hurry" class="hud-hurry hidden" data-i18n="hurryUp">HURRY UP!</span>
+          <span class="hud-goal" data-i18n="goalLabel">ALL BOTS</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="diff-chips">
+          <span class="diff-chip d-bots"><span data-i18n="hudBots">BOTS</span> <b id="hud-bots">0</b></span>
+        </div>
+        <div class="buff-row" id="hud-buffs">
+          <span class="buff-chip b-speed" data-buff="speed"><b data-i18n="buffSpeed">SPD</b><i><em></em></i></span>
+          <span class="buff-chip b-power" data-buff="power"><b data-i18n="buffPower">PWR</b><i><em></em></i></span>
+          <span class="buff-chip b-rapid" data-buff="rapid"><b data-i18n="buffRapid">RPD</b><i><em></em></i></span>
+          <span class="buff-chip b-shield" data-buff="shield"><b data-i18n="buffShield">SHD</b><i><em></em></i></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud-btns">
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="일시정지" title="일시정지 (P)" hidden>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.5"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.5"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.7 0-2.2L9.3 3.6c-.8-.5-1.8.1-1.8 1z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 (M)">
+        <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.2 9.1c1 .8 1.6 1.8 1.6 2.9s-.6 2.1-1.6 2.9"/>
+          <path class="line" d="M17.7 6.7c1.7 1.3 2.8 3.2 2.8 5.3s-1.1 4-2.8 5.3"/>
+        </svg>
+        <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================== 모바일 터치 컨트롤 (플레이 중에만 표시) -->
+  <div id="touch" aria-hidden="true">
+    <span class="touch-hint" data-i18n="rotateHint">가로로 돌리면 게임 화면이 더 커져요</span>
+    <div class="dpad" role="group" aria-label="이동 버튼">
+      <button id="btn-left" class="tbtn dpad-btn" type="button" tabindex="-1" aria-label="왼쪽 이동">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 4.5L7 12l8.5 7.5V4.5z"/></svg>
+      </button>
+      <button id="btn-right" class="tbtn dpad-btn" type="button" tabindex="-1" aria-label="오른쪽 이동">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 4.5L17 12l-8.5 7.5V4.5z"/></svg>
+      </button>
+    </div>
+    <div class="abtns" role="group" aria-label="점프·발사 버튼">
+      <button id="btn-jump" class="tbtn act-jump" type="button" tabindex="-1" aria-label="점프">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 8h-4v7H9v-7H5l7-8z"/></svg>
+        <span data-i18n="jumpBtn">점프</span>
+      </button>
+      <button id="btn-fire" class="tbtn act-fire" type="button" tabindex="-1" aria-label="버블 발사">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="9.4" cy="9.4" r="2.2"/></svg>
+        <span data-i18n="fireBtn">발사</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================== START -->
+  <section id="screen-start" class="screen">
+    <button id="btn-lang" class="chip" type="button" aria-label="언어 바꾸기">English</button>
+    <div class="screen-inner start-inner">
+      <div class="logo" aria-label="NEON BUBBLE TRAP">
+        <span class="logo-neon">N E O N&nbsp;</span><span class="logo-main">BUBBLE TRAP</span>
+        <span class="logo-sub" data-i18n="logoSub">사이버 방 클리어 액션</span>
+      </div>
+      <p class="tagline" data-i18n="tagline">버블탄으로 로봇을 가두고 — 터뜨리거나 굴려 연쇄 격파하라!</p>
+
+      <div class="how" role="list">
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-trap" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="3.4"/><path d="M16 16l4.5 4.5"/></svg></div>
+          <b data-i18n="how1t">버블탄 포획</b>
+          <span data-i18n="how1d">Z·X·J·K로 에너지 버블탄을 쏴 로봇을 감싸세요. 완전히 가두면 빛나는 구체가 됩니다</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-pop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/><circle cx="12" cy="12" r="2.6"/></svg></div>
+          <b data-i18n="how2t">터뜨리기 · 굴리기</b>
+          <span data-i18n="how2d">구체에 다가가면 터지고, 움직이며 닿으면 그 방향으로 굴러가 적을 쓸어버립니다</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-chain" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17l4-4-4-4"/><path d="M11 17l4-4-4-4"/><path d="M18 17l3-4-3-4"/></svg></div>
+          <b data-i18n="how3t">연쇄 콤보 ×32</b>
+          <span data-i18n="how3d">폭발이 다른 구체에 닿으면 연쇄 폭발! 배수(×1→×2→×4→×8…)가 치솟고 아이템이 쏟아집니다</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-phantom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 20V10a7 7 0 0114 0v10l-2.4-2-2.3 2-2.3-2-2.3 2-2.3-2L5 20z"/><circle cx="9.4" cy="10.4" r="1.3"/><circle cx="14.6" cy="10.4" r="1.3"/></svg></div>
+          <b data-i18n="how4t">HURRY UP! 팬텀</b>
+          <span data-i18n="how4d">제한 시간이 다하면 무적 추적자 팬텀이 등장! 목숨 3개, 오락실 동전 순삭 난도</span>
+        </div>
+      </div>
+
+      <div class="pills-row" role="list" aria-label="주요 특징">
+        <span class="pill pill-cyan" role="listitem"><b>TRAP</b><span data-i18n="pill1">버블 포획</span></span>
+        <span class="pill pill-pink" role="listitem"><b>POP</b><span data-i18n="pill2">터뜨리기</span></span>
+        <span class="pill pill-amber" role="listitem"><b>ROLL</b><span data-i18n="pill3">굴려 격파</span></span>
+        <span class="pill pill-violet" role="listitem"><b>×32</b><span data-i18n="pill4">연쇄 콤보</span></span>
+        <span class="pill pill-red" role="listitem"><b>PHANTOM</b><span data-i18n="pill5">HURRY UP!</span></span>
+        <span class="pill pill-green" role="listitem"><b>3</b><span data-i18n="pill6">목숨 · 오락실 난도</span></span>
+      </div>
+
+      <div class="best-line">
+        <span data-i18n="bestScore">최고 점수</span> <strong id="start-best">0</strong>
+        <span class="sep">·</span>
+        <span data-i18n="bestStage">최고 스테이지</span> <strong id="start-best-stage">0</strong>
+        <span class="sep">·</span>
+        <span data-i18n="bestChain">최고 연쇄</span> <strong id="start-best-chain">×0</strong>
+      </div>
+      <div class="start-btns">
+        <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">플레이 시작</button>
+      </div>
+      <p class="keys-hint" data-i18n="keysHint">A·D / ←→ 이동 · Space·↑·W 점프 · Z·X·J·K 발사 · P 일시정지 · M 소리 · Enter 시작</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+    </div>
+  </section>
+
+  <!-- ===================================================== PAUSE -->
+  <section id="screen-pause" class="screen hidden" aria-live="polite">
+    <div class="screen-inner">
+      <h2 class="heading" data-i18n="paused">일시정지</h2>
+      <p class="pause-note" data-i18n="pauseNote">잠깐 숨을 고르는 중… (제한 시간도 멈춰요)</p>
+      <div class="start-btns">
+        <button id="btn-resume" class="btn btn-primary" type="button" data-i18n="resume">계속하기</button>
+        <button id="btn-restart-stage" class="btn btn-ghost" type="button" data-i18n="restartStage">스테이지 다시 시작</button>
+      </div>
+      <button id="btn-quit" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+      <p class="keys-hint" data-i18n="pauseHint">P / Esc 로 계속하기</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== STAGE CLEAR -->
+  <section id="screen-clear" class="screen hidden" aria-live="polite">
+    <div class="screen-inner">
+      <div class="badge" data-i18n="stageClearBadge">STAGE CLEAR</div>
+      <h2 id="clear-title" class="heading small">STAGE 1 CLEARED</h2>
+      <div class="result">
+        <div class="result-col"><span data-i18n="clearTime">남은 시간</span><strong id="clear-time">0s</strong></div>
+        <div class="result-col"><span data-i18n="clearChain">최고 연쇄</span><strong id="clear-chain">×0</strong></div>
+        <div class="result-col"><span data-i18n="clearBonus">보너스</span><strong id="clear-bonus">0</strong></div>
+        <div class="result-col hl"><span data-i18n="clearTotal">총 점수</span><strong id="clear-total">0</strong></div>
+      </div>
+      <p id="clear-note" class="pause-note" data-i18n="clearNote">보너스 = 남은 시간×20 + 남은 목숨×250 + 500×스테이지 (팬텀 등장 후엔 시간 보너스 0)</p>
+      <div class="start-btns">
+        <button id="btn-next" class="btn btn-primary" type="button" data-i18n="nextStage">다음 스테이지</button>
+      </div>
+      <button id="btn-clear-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+    </div>
+  </section>
+
+  <!-- ===================================================== GAME OVER -->
+  <section id="screen-over" class="screen hidden" aria-live="polite">
+    <div class="screen-inner over-inner">
+      <div id="new-best" class="badge gold hidden" data-i18n="newBest">신기록!</div>
+      <h2 class="heading danger" data-i18n="gameOver">GAME OVER</h2>
+      <div class="result">
+        <div class="result-col"><span data-i18n="finalScore">점수</span><strong id="final-score">0</strong></div>
+        <div class="result-col"><span data-i18n="finalStage">스테이지</span><strong id="final-stage">1</strong></div>
+        <div class="result-col"><span data-i18n="finalChain">최고 연쇄</span><strong id="final-chain">×0</strong></div>
+        <div class="result-col hl"><span data-i18n="overBest">최고 점수</span><strong id="over-best">0</strong></div>
+      </div>
+      <p id="over-note" class="pause-note"></p>
+      <div class="start-btns">
+        <button id="btn-newgame" class="btn btn-primary" type="button" data-i18n="newGame">새 게임</button>
+      </div>
+      <button id="btn-over-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+      <p class="keys-hint" data-i18n="retryHint">Enter 로 다시 도전 · 동전 한 닢 넣는 기분으로</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+    </div>
+  </section>
+
+  <!-- jd-content:start · JoyDrop game guide + policy footer -->
+  <section class="jd-about" id="jd-about" aria-labelledby="jd-about-title">
+    <div class="jd-about-inner">
+      <h1 id="jd-about-title">NEON BUBBLE TRAP — 사이버 방 클리어 액션</h1>
+      <p class="jd-lead">버블탄으로 로봇을 가두고 터뜨리거나 굴려 연쇄 격파하는 방 클리어 액션</p>
+      <div class="jd-about-grid">
+        <article class="jd-intro-card">
+          <h2>게임 소개</h2>
+          <p class="jd-intro">NEON BUBBLE TRAP은 문방구 오락실의 방 클리어 액션 감성을 담은 오리지널 네온 액션입니다. 여러 층 발판이 있는 스테이지에서 에너지 버블탄을 쏴 적 로봇을 감싸 가두면 빛나는 구체가 됩니다. 구체에 다가가 멈춰 서면 터뜨릴 수 있고, 움직이며 닿으면 그 방향으로 굴러가 닿는 적을 쓸어버립니다. 폭발 반경에 다른 구체가 들어오면 연쇄 폭발이 터져 배수 ×32까지 치솟고 보너스 아이템이 쏟아집니다. 제한 시간이 끝나면 무적 추적자 HURRY UP! 팬텀이 등장해 압박합니다. 호퍼와 거너, 브루트, 드론 등 적 로봇 4종은 포획에 필요한 버블탄의 수가 달라 각각 대처법이 다릅니다. 무대마다 계단식 3층, 좌우 분리, 지그재그 6단 등 발판 레이아웃이 바뀝니다. 목숨 3개의 오락실 난도이며, 최고 점수와 최고 스테이지·연쇄는 브라우저에 저장됩니다. PC와 모바일에서 설치 없이 바로 플레이할 수 있습니다.</p>
+        </article>
+        <article class="jd-controls">
+          <h2>조작법</h2>
+          <ul>
+            <li>🕹 A·D / ←→ 이동 · Space·↑·W 점프 · Z·X·J·K 버블탄 발사</li>
+            <li>P 일시정지 · M 소리 · Enter 시작</li>
+            <li>모바일: 좌하단 ◀▶ 이동 · 점프 · 발사 버튼</li>
+          </ul>
+        </article>
+        <article class="jd-tips">
+          <h2>고득점 팁</h2>
+          <ul>
+            <li>거너와 브루트는 포획에 여러 발이 필요하니 한 마리씩 집중해서 가두세요</li>
+            <li>구체를 움직이며 굴리면 발판 위의 적까지 한 번에 쓸어버립니다</li>
+            <li>제한 시간이 줄기 전에 남은 로봇을 정리해 팬텀 소환을 늦추세요</li>
+          </ul>
+        </article>
+      </div>
+      <p class="jd-about-more"><a href="../../#games">← JoyDrop의 무료 미니게임 17종 모두 보기</a> · <a href="../../about/">JoyDrop 소개</a></p>
+    </div>
+  </section>
+  <footer class="jd-footer">
+    <nav aria-label="JoyDrop 정책 및 안내 링크">
+      <a href="../../">JoyDrop 홈</a>
+      <span aria-hidden="true">·</span>
+      <a href="../../about/">소개</a>
+      <span aria-hidden="true">·</span>
+      <a href="../../privacy/">개인정보처리방침</a>
+      <span aria-hidden="true">·</span>
+      <a href="../../terms/">이용약관</a>
+    </nav>
+    <p>© 2026 JoyDrop — 설치·회원가입 없이 브라우저에서 바로 즐기는 무료 미니게임 아케이드</p>
+  </footer>
+  <!-- jd-content:end -->
+
+  <noscript><p style="color:#fff;text-align:center;padding:2em">NEON BUBBLE TRAP은 JavaScript가 켜져 있어야 실행됩니다.</p></noscript>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="../../assets/count.js" defer></script>
+  <script src="../../assets/score-card.js" defer></script>
+  <script src="../../assets/next-game.js" defer></script>
+</body>
+</html>

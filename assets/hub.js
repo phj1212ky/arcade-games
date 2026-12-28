@@ -17,7 +17,7 @@
 
   var GENRE_LABEL = {
     all: '전체', puzzle: '🧩 퍼즐', shooter: '🔫 슈팅', survival: '💥 서바이벌',
-    cooking: '🐟 타이쿤', runner: '🏃 러너', action: '⚡ 액션'
+    cooking: '🐟 타이쿤', runner: '🏃 러너', action: '⚡ 액션', racing: '🏎️ 레이싱'
   };
   var SORT_LABEL = { pick: '추천순', popular: '인기순', new: '신작순' };
   var CLICKS_KEY = 'joydrop.clicks.v1';
@@ -283,6 +283,10 @@
   if (np && Number(np.best) > 0) setBest('pop', '최고 ' + Number(np.best).toLocaleString('ko-KR') + '점');
   var qx = read('neonqix.save.v1');
   if (qx && Number(qx.bestScore) > 0) setBest('qix', '최고 ' + Number(qx.bestScore).toLocaleString('ko-KR') + '점');
+  var tr = read('neontrap.save.v1');
+  if (tr && Number(tr.best) > 0) setBest('trap', '최고 ' + Number(tr.best).toLocaleString('ko-KR') + '점');
+  var od = read('neonoverdrive.save.v1');
+  if (od && Number(od.bestScore) > 0) setBest('overdrive', '최고 ' + Number(od.bestScore).toLocaleString('ko-KR') + '점');
 
   updateClickLabels();
   apply();

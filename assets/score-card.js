@@ -626,7 +626,7 @@
 
     setFont(ctx, 800, 18);
     ctx.fillStyle = '#8fd8ff';
-    ctx.fillText('ARCADE · 15 GAMES', 166, 128);
+    ctx.fillText('ARCADE · 17 GAMES', 166, 128);
 
     /* right chip: 도전장 */
     var chipText = '🏆 도전장';
@@ -839,7 +839,7 @@
 
     setFont(ctx, 600, 20);
     ctx.fillStyle = '#8fa3c8';
-    ctx.fillText('JoyDrop 15종 무료 미니게임  ·  ' + d.date, tx, fy + 186);
+    ctx.fillText('JoyDrop 17종 무료 미니게임  ·  ' + d.date, tx, fy + 186);
 
     /* ---- bottom strip ---- */
     ctx.textAlign = 'center';

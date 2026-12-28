@@ -10,6 +10,104 @@ body {
   padding-top: calc(var(--jd-bar-h) + env(safe-area-inset-top, 0px)) !important;
 }
 
+/* ============================================================
+   Game guide (thin-content defense) + policy footer — every game
+   page carries an article below the canvas and a footer with
+   소개 · 개인정보처리방침 · 이용약관 links. The game stays at the top of
+   the page; the guide lives in normal flow below it and is
+   reached by scrolling.
+   ============================================================ */
+html { height: auto !important; }
+body.jd-has-content {
+  height: auto !important;
+  min-height: 100dvh;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-user-select: text;
+  user-select: text;
+}
+body.jd-has-content > #stage { flex: 0 0 auto; }
+/* 16:9 games put their menu screens directly under <body> as position:fixed
+   full-viewport overlays. Anchor them to the document top instead so they scroll
+   away with the page (identical look on the first screen, and the guide below
+   the canvas becomes reachable). */
+body.jd-has-content > .screen {
+  position: absolute !important;
+  inset: 0 0 auto 0 !important;
+  height: 100dvh !important;
+}
+/* those overlay pages start their guide below the first viewport so the start
+   screen is never covered by the article */
+body.game-runner, body.game-slug, body.game-qix, body.game-trap, body.game-overdrive {
+  --jd-stage-w: min(calc(100vw - 8px),
+                    calc((100dvh - 8px - var(--jd-bar-h) - env(safe-area-inset-top, 0px)) * 16 / 9),
+                    1600px);
+}
+body.jd-overlay-page .jd-about {
+  margin-top: max(28px, calc(100dvh - (var(--jd-bar-h) + env(safe-area-inset-top, 0px)) - var(--jd-stage-w) * 9 / 16 + 24px));
+}
+
+.jd-about, .jd-footer {
+  position: relative;
+  z-index: 2;
+  scroll-margin-top: calc(var(--jd-bar-h) + 12px);
+  width: 100%;
+  max-width: 920px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif;
+  color: #dbe4ff;
+  line-height: 1.7;
+  text-align: left;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.jd-about { margin-top: 28px; margin-bottom: 0; }
+.jd-about-inner {
+  padding: 26px 24px 22px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(16, 21, 52, .86), rgba(9, 12, 32, .92));
+  border: 1px solid rgba(255, 255, 255, .10);
+  box-shadow: 0 22px 48px -26px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.jd-about h1 {
+  margin: 0 0 8px;
+  font-size: clamp(21px, 3.2vw, 30px);
+  font-weight: 900;
+  letter-spacing: -.02em;
+  line-height: 1.28;
+  color: #fff;
+}
+.jd-about p.jd-lead { margin: 0 0 18px; font-size: 14.5px; font-weight: 700; color: #8fd8ff; }
+.jd-about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.jd-about-grid .jd-intro-card { grid-column: 1 / -1; }
+@media (max-width: 720px) { .jd-about-grid { grid-template-columns: 1fr; } }
+.jd-about h2 { margin: 0 0 8px; font-size: 16px; font-weight: 900; letter-spacing: .01em; color: #ffd24a; }
+.jd-about p { margin: 0; font-size: 14.5px; color: #c9d4f2; }
+.jd-about ul { margin: 0; padding: 0 0 0 18px; display: grid; gap: 6px; font-size: 14px; color: #c9d4f2; }
+.jd-about li::marker { color: #8fd8ff; }
+.jd-about a { color: #8fd8ff; text-underline-offset: 3px; }
+.jd-about p.jd-about-more { margin: 18px 0 0; font-size: 13.5px; }
+.jd-footer {
+  margin-top: 14px;
+  padding-top: 16px;
+  padding-bottom: 38px;
+  text-align: center;
+  font-size: 13px;
+  color: #9fb0d8;
+}
+.jd-footer nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+.jd-footer nav a { color: #cfd9f5; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; }
+.jd-footer nav a:hover { color: #fff; }
+.jd-footer p { margin: 0; font-size: 12px; color: #7f8fb5; }
+
 /* ---------------- top bar ---------------- */
 .jd-bar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
@@ -105,10 +203,12 @@ body.game-gate #stage {
               calc((100vw - 6px) / 0.5621),
               924px) !important;
 }
-/* NEON ROOFTOP RUN · NEON SLUG · NEON QIX (16:9 landscape stage, width<=1600) */
+/* NEON ROOFTOP RUN · NEON SLUG · NEON QIX · NEON BUBBLE TRAP · NEON OVERDRIVE (16:9 landscape stage, width<=1600) */
 body.game-runner #stage,
 body.game-slug #stage,
-body.game-qix #stage {
+body.game-qix #stage,
+body.game-trap #stage,
+body.game-overdrive #stage {
   width: min(calc(100vw - 8px),
              calc((100dvh - 8px - var(--jd-bar-h) - env(safe-area-inset-top, 0px)) * 16 / 9),
              1600px) !important;
@@ -116,12 +216,16 @@ body.game-qix #stage {
 /* their start/over screens are fixed full-viewport overlays: keep them clear of the bar */
 body.game-runner .screen,
 body.game-slug .screen,
-body.game-qix .screen {
+body.game-qix .screen,
+body.game-trap .screen,
+body.game-overdrive .screen {
   padding-top: calc(var(--jd-bar-h) + env(safe-area-inset-top, 0px) + 1em) !important;
 }
 body.game-runner .screen .chip,
 body.game-slug .screen .chip,
-body.game-qix .screen .chip {
+body.game-qix .screen .chip,
+body.game-trap .screen .chip,
+body.game-overdrive .screen .chip {
   top: calc(var(--jd-bar-h) + env(safe-area-inset-top, 0px) + .5em) !important;
 }
 

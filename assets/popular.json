@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updatedAt": "2026-12-28T06:32:31Z",
+  "updatedAt": "2026-12-28T07:31:06Z",
   "scores": {
     "neon-merge": 4.0,
     "hoho-bungeoppang": 3.5,
@@ -16,7 +16,9 @@
     "neon-slug": 3.6,
     "neon-smash": 3.25,
     "neon-pop": 3.9,
-    "neon-qix": 3.4
+    "neon-qix": 3.4,
+    "neon-trap": 4.1,
+    "neon-overdrive": 3.8
   },
   "counts": {
     "neon-merge": 0,
@@ -33,14 +35,18 @@
     "neon-slug": 0,
     "neon-smash": 0,
     "neon-pop": 0,
-    "neon-qix": 0
+    "neon-qix": 0,
+    "neon-trap": 0,
+    "neon-overdrive": 0
   },
   "order": [
     "neon-survivor",
     "neon-rooftop-run",
     "neon-snake",
+    "neon-trap",
     "neon-merge",
     "neon-pop",
+    "neon-overdrive",
     "neon-striker",
     "neon-slug",
     "hoho-bungeoppang",

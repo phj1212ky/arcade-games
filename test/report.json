@@ -1,8 +1,8 @@
 {
   "summary": {
-    "passed": 437,
+    "passed": 642,
     "failed": 0,
-    "total": 437
+    "total": 642
   },
   "results": [
     {
@@ -386,7 +386,47 @@
       "detail": []
     },
     {
-      "name": "home 15 game cards",
+      "name": "/games/neon-trap/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-trap/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-trap/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-trap/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/games/neon-overdrive/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-overdrive/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-overdrive/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-overdrive/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "home 17 game cards",
       "ok": true,
       "detail": ""
     },
@@ -401,16 +441,17 @@
       "detail": ""
     },
     {
-      "name": "filter counts reflect 15 games (incl. action 2, puzzle 5)",
+      "name": "filter counts reflect 17 games (incl. racing 1, action 3, puzzle 5)",
       "ok": true,
       "detail": {
-        "all": "15",
+        "all": "17",
         "puzzle": "5",
         "shooter": "3",
         "survival": "3",
         "cooking": "1",
         "runner": "1",
-        "action": "2"
+        "racing": "1",
+        "action": "3"
       }
     },
     {
@@ -434,11 +475,19 @@
       ]
     },
     {
-      "name": "filter 액션 → NEON SMASH + NEON QIX",
+      "name": "filter 액션 → NEON SMASH + NEON QIX + NEON BUBBLE TRAP",
       "ok": true,
       "detail": [
+        "neon-trap",
         "neon-qix",
         "neon-smash"
+      ]
+    },
+    {
+      "name": "filter 레이싱 → NEON OVERDRIVE only",
+      "ok": true,
+      "detail": [
+        "neon-overdrive"
       ]
     },
     {
@@ -458,19 +507,21 @@
       ]
     },
     {
-      "name": "filter 전체 → 16 cards (15 + coming soon)",
+      "name": "filter 전체 → 18 cards (17 + coming soon)",
       "ok": true,
-      "detail": 16
+      "detail": 18
     },
     {
-      "name": "home shows personal bests (15 games)",
+      "name": "home shows personal bests (17 games)",
       "ok": true,
       "detail": {
         "survivor": "최고 생존 02:34",
         "runner": "최고 2,345점",
         "snake": "최고 3,210점",
+        "trap": "최고 3,210점",
         "neon": "최고 1,234점",
         "pop": "최고 7,890점",
+        "overdrive": "최고 4,321점",
         "striker": "최고 4,567점",
         "slug": "최고 5,678점",
         "hoho": "최고 판매액 5,600원",
@@ -498,12 +549,12 @@
         "neon-survivor",
         "neon-rooftop-run",
         "neon-snake",
-        "neon-merge",
-        "neon-pop"
+        "neon-trap",
+        "neon-merge"
       ]
     },
     {
-      "name": "static popular.json covers 15 slugs",
+      "name": "static popular.json covers 17 slugs",
       "ok": true,
       "detail": ""
     },
@@ -563,13 +614,13 @@
       ]
     },
     {
-      "name": "신작 sort still works (newest first: QIX, POP)",
+      "name": "신작 sort still works (newest first: OVERDRIVE, TRAP, QIX)",
       "ok": true,
       "detail": [
+        "neon-overdrive",
+        "neon-trap",
         "neon-qix",
-        "neon-pop",
-        "neon-smash",
-        "neon-slug"
+        "neon-pop"
       ]
     },
     {
@@ -605,7 +656,7 @@
     {
       "name": "live snapshot cached in localStorage (10-min TTL)",
       "ok": true,
-      "detail": "{\"ts\":1798441661103,\"data\":{\"v\":1,\"updatedAt\":\"2026-12-28T06:10:00Z\",\"scores\":{\""
+      "detail": "{\"ts\":1798443458586,\"data\":{\"v\":1,\"updatedAt\":\"2026-12-28T06:10:00Z\",\"scores\":{\""
     },
     {
       "name": "localStorage cache fallback keeps last live order when fetch fails",
@@ -646,7 +697,7 @@
       "name": "neon-merge [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 50,
+        "y": 46,
         "h": 746,
         "w": 560,
         "vh": 800
@@ -660,7 +711,7 @@
     {
       "name": "neon-merge [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-merge [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -740,7 +791,7 @@
       "name": "neon-merge [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 127.9,
+        "y": 46,
         "h": 634.1,
         "w": 382,
         "vh": 844
@@ -754,7 +805,7 @@
     {
       "name": "neon-merge [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-merge [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -811,7 +862,7 @@
       "name": "hoho-bungeoppang [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 50,
+        "y": 46,
         "h": 746.0,
         "w": 497.3,
         "vh": 800
@@ -825,7 +876,7 @@
     {
       "name": "hoho-bungeoppang [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "hoho-bungeoppang [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -905,7 +956,7 @@
       "name": "hoho-bungeoppang [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 158.5,
+        "y": 46,
         "h": 573,
         "w": 382,
         "vh": 844
@@ -919,7 +970,7 @@
     {
       "name": "hoho-bungeoppang [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "hoho-bungeoppang [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -976,7 +1027,7 @@
       "name": "gate-rush [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 49,
+        "y": 46,
         "h": 748,
         "w": 420.4,
         "vh": 800
@@ -990,7 +1041,7 @@
     {
       "name": "gate-rush [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 29
+      "detail": 31
     },
     {
       "name": "gate-rush [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1070,7 +1121,7 @@
       "name": "gate-rush [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 103.4,
+        "y": 46,
         "h": 683.1,
         "w": 384,
         "vh": 844
@@ -1084,7 +1135,7 @@
     {
       "name": "gate-rush [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 29
+      "detail": 31
     },
     {
       "name": "gate-rush [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1141,7 +1192,7 @@
       "name": "neon-rooftop-run [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 65.2,
+        "y": 46,
         "h": 715.5,
         "w": 1272,
         "vh": 800
@@ -1155,7 +1206,7 @@
     {
       "name": "neon-rooftop-run [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-rooftop-run [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1235,7 +1286,7 @@
       "name": "neon-rooftop-run [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 337.6,
+        "y": 46,
         "h": 214.9,
         "w": 382,
         "vh": 844
@@ -1249,7 +1300,7 @@
     {
       "name": "neon-rooftop-run [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-rooftop-run [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1306,7 +1357,7 @@
       "name": "neon-survivor [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 49,
+        "y": 46,
         "h": 748,
         "w": 448.8,
         "vh": 800
@@ -1320,7 +1371,7 @@
     {
       "name": "neon-survivor [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-survivor [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1400,7 +1451,7 @@
       "name": "neon-survivor [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 125,
+        "y": 46,
         "h": 640,
         "w": 384,
         "vh": 844
@@ -1414,7 +1465,7 @@
     {
       "name": "neon-survivor [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-survivor [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1471,7 +1522,7 @@
       "name": "neon-breaker [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 49,
+        "y": 46,
         "h": 748,
         "w": 480.8,
         "vh": 800
@@ -1485,7 +1536,7 @@
     {
       "name": "neon-breaker [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-breaker [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1565,7 +1616,7 @@
       "name": "neon-breaker [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 146.3,
+        "y": 46,
         "h": 597.3,
         "w": 384,
         "vh": 844
@@ -1579,7 +1630,7 @@
     {
       "name": "neon-breaker [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-breaker [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1636,7 +1687,7 @@
       "name": "neon-stack [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 49,
+        "y": 46,
         "h": 748,
         "w": 480.8,
         "vh": 800
@@ -1650,7 +1701,7 @@
     {
       "name": "neon-stack [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-stack [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1730,7 +1781,7 @@
       "name": "neon-stack [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 146.3,
+        "y": 46,
         "h": 597.3,
         "w": 384,
         "vh": 844
@@ -1744,7 +1795,7 @@
     {
       "name": "neon-stack [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-stack [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1801,7 +1852,7 @@
       "name": "neon-2048 [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 49,
+        "y": 46,
         "h": 748,
         "w": 480.8,
         "vh": 800
@@ -1815,7 +1866,7 @@
     {
       "name": "neon-2048 [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-2048 [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1895,7 +1946,7 @@
       "name": "neon-2048 [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 146.3,
+        "y": 46,
         "h": 597.3,
         "w": 384,
         "vh": 844
@@ -1909,7 +1960,7 @@
     {
       "name": "neon-2048 [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-2048 [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1966,7 +2017,7 @@
       "name": "neon-dodge [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 49,
+        "y": 46,
         "h": 748,
         "w": 480.8,
         "vh": 800
@@ -1980,7 +2031,7 @@
     {
       "name": "neon-dodge [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-dodge [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -2060,7 +2111,7 @@
       "name": "neon-dodge [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 146.3,
+        "y": 46,
         "h": 597.3,
         "w": 384,
         "vh": 844
@@ -2074,7 +2125,7 @@
     {
       "name": "neon-dodge [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-dodge [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -2131,7 +2182,7 @@
       "name": "neon-snake [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 49,
+        "y": 46,
         "h": 748,
         "w": 480.8,
         "vh": 800
@@ -2145,7 +2196,7 @@
     {
       "name": "neon-snake [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-snake [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -2225,7 +2276,7 @@
       "name": "neon-snake [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 146.3,
+        "y": 46,
         "h": 597.3,
         "w": 384,
         "vh": 844
@@ -2239,7 +2290,7 @@
     {
       "name": "neon-snake [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-snake [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -2296,7 +2347,7 @@
       "name": "neon-striker [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 49,
+        "y": 46,
         "h": 748,
         "w": 480.8,
         "vh": 800
@@ -2310,7 +2361,7 @@
     {
       "name": "neon-striker [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-striker [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -2390,7 +2441,7 @@
       "name": "neon-striker [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 146.3,
+        "y": 46,
         "h": 597.3,
         "w": 384,
         "vh": 844
@@ -2404,7 +2455,7 @@
     {
       "name": "neon-striker [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-striker [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -2461,7 +2512,7 @@
       "name": "neon-slug [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 65.2,
+        "y": 46,
         "h": 715.5,
         "w": 1272,
         "vh": 800
@@ -2475,7 +2526,7 @@
     {
       "name": "neon-slug [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-slug [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -2555,7 +2606,7 @@
       "name": "neon-slug [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 337.6,
+        "y": 46,
         "h": 214.9,
         "w": 382,
         "vh": 844
@@ -2569,7 +2620,7 @@
     {
       "name": "neon-slug [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-slug [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -2626,7 +2677,7 @@
       "name": "neon-smash [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 49,
+        "y": 46,
         "h": 748,
         "w": 480.8,
         "vh": 800
@@ -2640,7 +2691,7 @@
     {
       "name": "neon-smash [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-smash [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -2720,7 +2771,7 @@
       "name": "neon-smash [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 146.3,
+        "y": 46,
         "h": 597.3,
         "w": 384,
         "vh": 844
@@ -2734,7 +2785,7 @@
     {
       "name": "neon-smash [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-smash [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -2791,7 +2842,7 @@
       "name": "neon-pop [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 49,
+        "y": 46,
         "h": 748,
         "w": 480.8,
         "vh": 800
@@ -2805,7 +2856,7 @@
     {
       "name": "neon-pop [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-pop [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -2885,7 +2936,7 @@
       "name": "neon-pop [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 146.3,
+        "y": 46,
         "h": 597.3,
         "w": 384,
         "vh": 844
@@ -2899,7 +2950,7 @@
     {
       "name": "neon-pop [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-pop [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -2956,7 +3007,7 @@
       "name": "neon-qix [desktop] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 65.2,
+        "y": 46,
         "h": 715.5,
         "w": 1272,
         "vh": 800
@@ -2970,7 +3021,7 @@
     {
       "name": "neon-qix [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-qix [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -3050,7 +3101,7 @@
       "name": "neon-qix [mobile] #stage below bar & inside viewport",
       "ok": true,
       "detail": {
-        "y": 337.6,
+        "y": 46,
         "h": 214.9,
         "w": 382,
         "vh": 844
@@ -3064,7 +3115,7 @@
     {
       "name": "neon-qix [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 24
+      "detail": 26
     },
     {
       "name": "neon-qix [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -3106,6 +3157,1820 @@
       "name": "neon-qix [mobile] no console errors",
       "ok": true,
       "detail": []
+    },
+    {
+      "name": "neon-trap [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-trap [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 46,
+        "h": 715.5,
+        "w": 1272,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-trap [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-trap [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": 26
+    },
+    {
+      "name": "neon-trap [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-dodge/?from=neon-trap&pos=start",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-smash/?from=neon-trap&pos=start",
+            "slug": "neon-smash"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-dodge/?from=neon-trap&pos=over",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-smash/?from=neon-trap&pos=over",
+            "slug": "neon-smash"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-trap [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-trap [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
+    },
+    {
+      "name": "neon-trap [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-trap [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-trap [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-trap",
+          "src": "play"
+        }
+      ]
+    },
+    {
+      "name": "neon-trap [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-trap [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-trap [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 46,
+        "h": 214.9,
+        "w": 382,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-trap [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-trap [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": 26
+    },
+    {
+      "name": "neon-trap [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-dodge/?from=neon-trap&pos=start",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-smash/?from=neon-trap&pos=start",
+            "slug": "neon-smash"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-dodge/?from=neon-trap&pos=over",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-smash/?from=neon-trap&pos=over",
+            "slug": "neon-smash"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-trap [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-trap [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-trap [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-overdrive [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-overdrive [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 46,
+        "h": 715.5,
+        "w": 1272,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-overdrive [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-overdrive [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": 26
+    },
+    {
+      "name": "neon-overdrive [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-dodge/?from=neon-overdrive&pos=start",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-rooftop-run/?from=neon-overdrive&pos=start",
+            "slug": "neon-rooftop-run"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-dodge/?from=neon-overdrive&pos=over",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-rooftop-run/?from=neon-overdrive&pos=over",
+            "slug": "neon-rooftop-run"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-overdrive [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-overdrive [desktop] score-card buttons (over/clear): card + link",
+      "ok": true,
+      "detail": [
+        "card",
+        "link"
+      ]
+    },
+    {
+      "name": "neon-overdrive [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-overdrive [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-overdrive [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-overdrive",
+          "src": "play"
+        }
+      ]
+    },
+    {
+      "name": "neon-overdrive [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-overdrive [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-overdrive [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 46,
+        "h": 214.9,
+        "w": 382,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-overdrive [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-overdrive [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": 26
+    },
+    {
+      "name": "neon-overdrive [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-dodge/?from=neon-overdrive&pos=start",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-rooftop-run/?from=neon-overdrive&pos=start",
+            "slug": "neon-rooftop-run"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-dodge/?from=neon-overdrive&pos=over",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-rooftop-run/?from=neon-overdrive&pos=over",
+            "slug": "neon-rooftop-run"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-overdrive [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-overdrive [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-overdrive [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-merge guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-merge guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON MERGE — 네온 물리 머지 퍼즐"
+    },
+    {
+      "name": "neon-merge guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-merge guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 442,
+        "hangul": 310
+      }
+    },
+    {
+      "name": "neon-merge guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 3,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-merge guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 892,
+        "aboutTop": 920,
+        "aboutH": 543,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-merge footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "hoho-bungeoppang guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hoho-bungeoppang guide has <h1> heading",
+      "ok": true,
+      "detail": "호호 붕어빵 — 겨울밤 포장마차 타이밍 아케이드"
+    },
+    {
+      "name": "hoho-bungeoppang guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "hoho-bungeoppang guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 433,
+        "hangul": 304
+      }
+    },
+    {
+      "name": "hoho-bungeoppang guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 3,
+        "tips": 3
+      }
+    },
+    {
+      "name": "hoho-bungeoppang guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 826,
+        "aboutTop": 854,
+        "aboutH": 496,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "hoho-bungeoppang footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "gate-rush guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "gate-rush guide has <h1> heading",
+      "ok": true,
+      "detail": "GATE RUSH — 게이트 슈터 아케이드"
+    },
+    {
+      "name": "gate-rush guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "gate-rush guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 432,
+        "hangul": 303
+      }
+    },
+    {
+      "name": "gate-rush guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 3,
+        "tips": 3
+      }
+    },
+    {
+      "name": "gate-rush guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 894,
+        "aboutTop": 922,
+        "aboutH": 496,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "gate-rush footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-rooftop-run guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-rooftop-run guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON ROOFTOP RUN — 네온 루프탑 질주 러너"
+    },
+    {
+      "name": "neon-rooftop-run guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-rooftop-run guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 440,
+        "hangul": 295
+      }
+    },
+    {
+      "name": "neon-rooftop-run guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 3,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-rooftop-run guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 762,
+        "aboutTop": 924,
+        "aboutH": 519,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-rooftop-run footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-survivor guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-survivor guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON SURVIVOR — 무한 탄막 서바이벌"
+    },
+    {
+      "name": "neon-survivor guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-survivor guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 429,
+        "hangul": 289
+      }
+    },
+    {
+      "name": "neon-survivor guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 2,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-survivor guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 894,
+        "aboutTop": 922,
+        "aboutH": 496,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-survivor footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-breaker guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-breaker guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON BREAKER — 하이퍼 네온 벽돌깨기"
+    },
+    {
+      "name": "neon-breaker guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-breaker guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 410,
+        "hangul": 270
+      }
+    },
+    {
+      "name": "neon-breaker guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 2,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-breaker guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 894,
+        "aboutTop": 922,
+        "aboutH": 519,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-breaker footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-stack guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-stack guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON TOWER STACK — 네온 타워 쌓기"
+    },
+    {
+      "name": "neon-stack guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-stack guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 419,
+        "hangul": 279
+      }
+    },
+    {
+      "name": "neon-stack guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 2,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-stack guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 894,
+        "aboutTop": 922,
+        "aboutH": 519,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-stack footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-2048 guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-2048 guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON BLOCK 2048 — 무한 네온 2048 타임어택"
+    },
+    {
+      "name": "neon-2048 guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-2048 guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 446,
+        "hangul": 288
+      }
+    },
+    {
+      "name": "neon-2048 guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 2,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-2048 guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 894,
+        "aboutTop": 922,
+        "aboutH": 519,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-2048 footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-dodge guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-dodge guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON DODGE — 네온 탄막 회피 챌린지"
+    },
+    {
+      "name": "neon-dodge guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-dodge guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 438,
+        "hangul": 297
+      }
+    },
+    {
+      "name": "neon-dodge guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 2,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-dodge guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 894,
+        "aboutTop": 922,
+        "aboutH": 543,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-dodge footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-snake guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-snake guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON SNAKE DX — 네온 아레나 배틀 로얄 스네이크"
+    },
+    {
+      "name": "neon-snake guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-snake guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 437,
+        "hangul": 296
+      }
+    },
+    {
+      "name": "neon-snake guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 2,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-snake guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 894,
+        "aboutTop": 922,
+        "aboutH": 543,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-snake footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-striker guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-striker guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON STRIKER 1999 — 레트로 전투기 탄막 슈팅"
+    },
+    {
+      "name": "neon-striker guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-striker guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 410,
+        "hangul": 276
+      }
+    },
+    {
+      "name": "neon-striker guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 2,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-striker guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 894,
+        "aboutTop": 922,
+        "aboutH": 496,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-striker footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-slug guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-slug guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON SLUG — 사이버 런앤건"
+    },
+    {
+      "name": "neon-slug guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-slug guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 417,
+        "hangul": 270
+      }
+    },
+    {
+      "name": "neon-slug guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 2,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-slug guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 762,
+        "aboutTop": 924,
+        "aboutH": 519,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-slug footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-smash guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-smash guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON SMASH — 하이퍼 네온 에어하키"
+    },
+    {
+      "name": "neon-smash guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-smash guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 446,
+        "hangul": 291
+      }
+    },
+    {
+      "name": "neon-smash guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 2,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-smash guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 894,
+        "aboutTop": 922,
+        "aboutH": 519,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-smash footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-pop guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-pop guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON POP — 동글 버블 아케이드"
+    },
+    {
+      "name": "neon-pop guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-pop guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 398,
+        "hangul": 277
+      }
+    },
+    {
+      "name": "neon-pop guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 2,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-pop guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 894,
+        "aboutTop": 922,
+        "aboutH": 495,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-pop footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-qix guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-qix guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON QIX — 사이버 영역 쟁탈전"
+    },
+    {
+      "name": "neon-qix guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-qix guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 432,
+        "hangul": 292
+      }
+    },
+    {
+      "name": "neon-qix guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 2,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-qix guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 762,
+        "aboutTop": 924,
+        "aboutH": 543,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-qix footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-trap guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-trap guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON BUBBLE TRAP — 사이버 방 클리어 액션"
+    },
+    {
+      "name": "neon-trap guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-trap guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 458,
+        "hangul": 300
+      }
+    },
+    {
+      "name": "neon-trap guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 3,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-trap guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 762,
+        "aboutTop": 924,
+        "aboutH": 519,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-trap footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "neon-overdrive guide section present (#jd-about)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-overdrive guide has <h1> heading",
+      "ok": true,
+      "detail": "NEON OVERDRIVE — 하이웨이 터보 레이서"
+    },
+    {
+      "name": "neon-overdrive guide <h2> sections (게임 소개·조작법·고득점 팁)",
+      "ok": true,
+      "detail": [
+        "게임 소개",
+        "조작법",
+        "고득점 팁"
+      ]
+    },
+    {
+      "name": "neon-overdrive guide intro is 350~500 Korean chars",
+      "ok": true,
+      "detail": {
+        "chars": 464,
+        "hangul": 314
+      }
+    },
+    {
+      "name": "neon-overdrive guide controls + tips lists",
+      "ok": true,
+      "detail": {
+        "controls": 3,
+        "tips": 3
+      }
+    },
+    {
+      "name": "neon-overdrive guide + footer sit below the game canvas (document flow)",
+      "ok": true,
+      "detail": {
+        "stageBottom": 762,
+        "aboutTop": 924,
+        "aboutH": 519,
+        "footerH": 104
+      }
+    },
+    {
+      "name": "neon-overdrive footer policy links (소개·개인정보처리방침·이용약관)",
+      "ok": true,
+      "detail": [
+        [
+          "JoyDrop 홈",
+          "../../"
+        ],
+        [
+          "소개",
+          "../../about/"
+        ],
+        [
+          "개인정보처리방침",
+          "../../privacy/"
+        ],
+        [
+          "이용약관",
+          "../../terms/"
+        ]
+      ]
+    },
+    {
+      "name": "guide suite (desktop): no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-merge [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1059
+      }
+    },
+    {
+      "name": "neon-merge [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1059
+      }
+    },
+    {
+      "name": "hoho-bungeoppang [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 975
+      }
+    },
+    {
+      "name": "hoho-bungeoppang [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 975
+      }
+    },
+    {
+      "name": "gate-rush [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1037
+      }
+    },
+    {
+      "name": "gate-rush [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1037
+      }
+    },
+    {
+      "name": "neon-rooftop-run [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1219
+      }
+    },
+    {
+      "name": "neon-rooftop-run [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1219
+      }
+    },
+    {
+      "name": "neon-survivor [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1011
+      }
+    },
+    {
+      "name": "neon-survivor [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1011
+      }
+    },
+    {
+      "name": "neon-breaker [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 944
+      }
+    },
+    {
+      "name": "neon-breaker [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 944
+      }
+    },
+    {
+      "name": "neon-stack [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 944
+      }
+    },
+    {
+      "name": "neon-stack [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 944
+      }
+    },
+    {
+      "name": "neon-2048 [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 969
+      }
+    },
+    {
+      "name": "neon-2048 [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 969
+      }
+    },
+    {
+      "name": "neon-dodge [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 993
+      }
+    },
+    {
+      "name": "neon-dodge [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 993
+      }
+    },
+    {
+      "name": "neon-snake [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 993
+      }
+    },
+    {
+      "name": "neon-snake [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 993
+      }
+    },
+    {
+      "name": "neon-striker [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 921
+      }
+    },
+    {
+      "name": "neon-striker [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 921
+      }
+    },
+    {
+      "name": "neon-slug [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1114
+      }
+    },
+    {
+      "name": "neon-slug [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1114
+      }
+    },
+    {
+      "name": "neon-smash [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 969
+      }
+    },
+    {
+      "name": "neon-smash [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 969
+      }
+    },
+    {
+      "name": "neon-pop [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 893
+      }
+    },
+    {
+      "name": "neon-pop [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 893
+      }
+    },
+    {
+      "name": "neon-qix [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1139
+      }
+    },
+    {
+      "name": "neon-qix [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1139
+      }
+    },
+    {
+      "name": "neon-trap [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1196
+      }
+    },
+    {
+      "name": "neon-trap [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1196
+      }
+    },
+    {
+      "name": "neon-overdrive [mobile 390] guide reachable by scroll (not covered)",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1220
+      }
+    },
+    {
+      "name": "neon-overdrive [mobile 390] footer privacy link reachable & page fits width",
+      "ok": true,
+      "detail": {
+        "aboutOk": true,
+        "linkOk": true,
+        "overflow": 0,
+        "scrollY": 1220
+      }
     },
     {
       "name": "score-card neon-merge: 1080×1350 PNG + QR decodes to challenge URL",
@@ -3243,6 +5108,24 @@
       }
     },
     {
+      "name": "score-card neon-trap: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-trap/?target=4242"
+      }
+    },
+    {
+      "name": "score-card neon-overdrive: 1080×1350 PNG + QR decodes to challenge URL",
+      "ok": true,
+      "detail": {
+        "w": 1080,
+        "h": 1350,
+        "qr": "https://playjoydrop.netlify.app/games/neon-overdrive/?target=24680"
+      }
+    },
+    {
       "name": "score-card square option 1080×1080",
       "ok": true,
       "detail": {
@@ -3323,6 +5206,16 @@
       "detail": "🔥 친구 기록 98,765원 도전 중!"
     },
     {
+      "name": "target badge /games/neon-trap/?target=4242",
+      "ok": true,
+      "detail": "🔥 친구 기록 4,242점 도전 중!"
+    },
+    {
+      "name": "target badge /games/neon-overdrive/?target=24680",
+      "ok": true,
+      "detail": "🔥 친구 기록 24,680점 도전 중!"
+    },
+    {
       "name": "invalid ?target=abc shows no badge",
       "ok": true,
       "detail": ""
@@ -3366,12 +5259,12 @@
       "detail": ""
     },
     {
-      "name": "assets/popular.json 200 + 15 slugs",
+      "name": "assets/popular.json 200 + 17 slugs",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "sitemap includes NEON SLUG, SMASH, POP, QIX",
+      "name": "sitemap includes NEON SLUG, SMASH, POP, QIX, TRAP, OVERDRIVE",
       "ok": true,
       "detail": ""
     },
@@ -3386,7 +5279,7 @@
       "detail": ""
     },
     {
-      "name": "popular-core.mjs present with 7-day half-life + 15 slugs",
+      "name": "popular-core.mjs present with 7-day half-life + 17 slugs",
       "ok": true,
       "detail": ""
     },

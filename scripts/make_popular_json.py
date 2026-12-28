@@ -6,7 +6,7 @@ This zero-click snapshot is the offline/CDN-safe fallback served to the hub when
 Functions are unavailable or before the first click arrives. Pages also keep a
 10-minute localStorage cache of the last snapshot they saw.
 
-Run after changing the 15-game list or data-base seeds:
+Run after changing the 17-game list or data-base seeds:
     python3 scripts/make_popular_json.py
 """
 import json
@@ -21,14 +21,14 @@ SLUGS = [
     "neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run",
     "neon-survivor", "neon-breaker", "neon-stack", "neon-2048",
     "neon-dodge", "neon-snake", "neon-striker", "neon-slug", "neon-smash",
-    "neon-pop", "neon-qix",
+    "neon-pop", "neon-qix", "neon-trap", "neon-overdrive",
 ]
 BASE = {
     "neon-merge": 80, "hoho-bungeoppang": 70, "gate-rush": 60,
     "neon-rooftop-run": 90, "neon-survivor": 100, "neon-breaker": 50,
     "neon-stack": 40, "neon-2048": 30, "neon-dodge": 20,
     "neon-snake": 85, "neon-striker": 75, "neon-slug": 72, "neon-smash": 65,
-    "neon-pop": 78, "neon-qix": 68,
+    "neon-pop": 78, "neon-qix": 68, "neon-trap": 82, "neon-overdrive": 76,
 }
 
 
