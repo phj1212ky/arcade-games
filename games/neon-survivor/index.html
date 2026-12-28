@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NEON SURVIVOR — 무한 탄막 서바이벌 | 자동 공격 뱀서라이크 HTML5 웹게임</title>
+  <meta name="description" content="이동만 하면 공격은 자동! 끝없이 몰려오는 네온 적을 피하고 경험치를 모아 레벨업 3지선다 강화를 고르며 최대한 오래 살아남는 무료 HTML5 서바이벌 게임. 무기 7종·패시브 6종·웨이브 보스·영구 강화, 최고 기록은 브라우저에 저장됩니다. 설치·회원가입 없이 PC와 모바일에서 바로 플레이.">
+  <meta name="keywords" content="NEON SURVIVOR, 네온 서바이버, 서바이벌 게임, 뱀서라이크, 탄막 서바이벌, 무한 웨이브, 로그라이트, 자동 공격, HTML5 게임, 무료 웹게임, 모바일 게임, 킬링타임">
+  <meta name="theme-color" content="#070318">
+  <link rel="canonical" href="https://playjoydrop.netlify.app/games/neon-survivor/">
+  <meta property="og:url" content="https://playjoydrop.netlify.app/games/neon-survivor/">
+  <meta property="og:image" content="https://playjoydrop.netlify.app/assets/og-neon-survivor.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="NEON SURVIVOR — 무한 탄막 서바이벌">
+  <meta property="og:description" content="이동만 하세요, 공격은 알아서! 레벨업 3지선다 강화와 무한 웨이브로 최대한 오래 살아남는 무료 HTML5 서바이벌 게임.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON SURVIVOR — 무한 탄막 서바이벌">
+  <meta name="twitter:description" content="이동만 하세요, 공격은 알아서! 레벨업 3지선다 강화·웨이브 보스·무한 서바이벌. 설치 없는 무료 HTML5 웹게임.">
+  <meta name="twitter:image" content="https://playjoydrop.netlify.app/assets/og-neon-survivor.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23070318'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%235ff3ff'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23ffffff'/%3E%3Cpath d='M32 8l4 10-8 0z' fill='%23ff4fd2'/%3E%3Cpath d='M32 56l4-10-8 0z' fill='%23ff4fd2'/%3E%3Cpath d='M8 32l10-4 0 8z' fill='%23ff4fd2'/%3E%3Cpath d='M56 32l-10-4 0 8z' fill='%23ff4fd2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-bar.css">
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "NEON SURVIVOR",
+    "alternateName": "네온 서바이버",
+    "url": "https://playjoydrop.netlify.app/games/neon-survivor/",
+    "description": "무한 탄막 서바이벌: 이동만 하면 자동으로 공격하는 무기 7종, 패시브 6종, 레벨업 3지선다 강화, 웨이브 보스, 영구 강화와 최고 기록을 지원하는 무료 HTML5 웹게임.",
+    "genre": ["Arcade", "Survival", "Action roguelite"],
+    "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+    "inLanguage": ["ko", "en"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "JoyDrop", "url": "https://playjoydrop.netlify.app/" }
+  }
+  </script>
+</head>
+<body class="game-survivor" data-state="start">
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- JoyDrop arcade bar -->
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+      <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
+    </a>
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+      <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
+      <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
+      <span class="jd-chip is-current" aria-current="page">💥 NEON SURVIVOR</span>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="540" height="900" aria-label="NEON SURVIVOR 게임 화면"></canvas>
+
+    <!-- 인게임 HUD -->
+    <div id="hud" class="hidden" aria-hidden="true">
+      <div class="hud-top">
+        <div class="xp-track"><i id="xp-fill"></i><span class="lv-badge" id="hud-level">Lv 1</span></div>
+        <div class="hp-track"><i id="hp-fill"></i><span id="hud-hp">100 / 100</span></div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-time" id="hud-time">00:00</div>
+        <div class="hud-sub">
+          <span>💀 <b id="hud-kills">0</b></span>
+          <span>🌊 WAVE <b id="hud-wave">1</b></span>
+          <span>🪙 <b id="hud-coins">0</b></span>
+        </div>
+      </div>
+      <div id="boss-bar" class="hidden"><span class="boss-tag">BOSS</span><div class="boss-track"><i id="boss-fill"></i></div></div>
+      <div id="hud-weapons"></div>
+    </div>
+
+    <div id="hud-btns">
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="일시정지" title="일시정지 (P)" hidden>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.5"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.5"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.7 0-2.2L9.3 3.6c-.8-.5-1.8.1-1.8 1z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 (M)">
+        <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.2 9.1c1 .8 1.6 1.8 1.6 2.9s-.6 2.1-1.6 2.9"/>
+          <path class="line" d="M17.7 6.7c1.7 1.3 2.8 3.2 2.8 5.3s-1.1 4-2.8 5.3"/>
+        </svg>
+        <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- START -->
+    <section id="screen-start" class="screen">
+      <button id="btn-lang" class="chip" type="button" aria-label="언어 바꾸기">English</button>
+      <div class="screen-inner start-inner">
+        <div class="logo" aria-label="NEON SURVIVOR">
+          <span class="logo-neon">N E O N</span>
+          <span class="logo-main">SURVIVOR</span>
+          <span class="logo-sub" data-i18n="logoSub">무한 탄막 서바이벌</span>
+        </div>
+        <p class="tagline" data-i18n="tagline">이동만 하세요. 공격은 알아서 합니다!</p>
+
+        <div class="how" role="list">
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v4.2M12 16.8V21M3 12h4.2M16.8 12H21"/><path d="M6.2 6.2l3 3M14.8 14.8l3 3M17.8 6.2l-3 3M9.2 14.8l-3 3"/></svg></div>
+            <b data-i18n="how1t">이동</b>
+            <span data-i18n="how1d">WASD · 방향키 · 드래그</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 2.5L5 13.5h5.4L9.6 21.5 19 10.2h-5.6z"/></svg></div>
+            <b data-i18n="how2t">자동 공격</b>
+            <span data-i18n="how2d">무기가 가까운 적을 알아서 공격</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg></div>
+            <b data-i18n="how3t">레벨업</b>
+            <span data-i18n="how3d">경험치를 모으면 3지선다 강화!</span>
+          </div>
+        </div>
+
+        <div class="best-line"><span data-i18n="best">최고 생존 시간</span> <strong id="start-best">00:00</strong><span id="start-rank" class="best-rank"></span></div>
+        <div class="start-btns">
+          <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">생존 시작</button>
+          <button id="btn-shop" class="btn btn-ghost" type="button"><span data-i18n="shop">영구 강화</span> <b class="coin-ic"></b><b id="start-coins">0</b></button>
+        </div>
+        <p class="keys-hint" data-i18n="keysHint">WASD/방향키 이동 · P 일시정지 · M 소리 · Enter 시작</p>
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- LEVEL UP -->
+    <section id="screen-levelup" class="screen hidden" aria-live="polite">
+      <div class="screen-inner lu-inner">
+        <div class="lu-head"><span class="lu-kicker">LEVEL UP!</span><b id="lu-level">Lv 2</b></div>
+        <p class="lu-sub" data-i18n="levelUpSub">강화를 하나 선택하세요</p>
+        <div id="lv-cards" class="lv-cards"></div>
+        <p class="keys-hint" data-i18n="cardHint">터치 · 클릭 · 1 ~ 3 키로 선택</p>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="panel-shop" class="screen hidden" aria-live="polite">
+      <div class="screen-inner shop-inner">
+        <h2 class="heading" data-i18n="shopTitle">영구 강화 상점</h2>
+        <p class="shop-wallet"><span data-i18n="wallet">내 코인</span> <i class="coin-ic"></i> <b id="shop-coins">0</b></p>
+        <div id="shop-rows"></div>
+        <button id="btn-shop-close" class="btn btn-primary" type="button" data-i18n="back">돌아가기</button>
+      </div>
+    </section>
+
+    <!-- PAUSE -->
+    <section id="screen-pause" class="screen hidden" aria-live="polite">
+      <div class="screen-inner">
+        <h2 class="heading" data-i18n="paused">잠깐 휴식</h2>
+        <p class="pause-note" data-i18n="pauseNote">생존을 잠시 멈췄어요.</p>
+        <div class="start-btns">
+          <button id="btn-resume" class="btn btn-primary" type="button" data-i18n="resume">계속하기</button>
+          <button id="btn-restart-pause" class="btn btn-ghost" type="button" data-i18n="restart">처음부터</button>
+        </div>
+        <p class="keys-hint" data-i18n="pauseHint">P / Esc 로도 계속할 수 있어요</p>
+      </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="screen-over" class="screen hidden" aria-live="polite">
+      <div class="screen-inner over-inner">
+        <div id="new-best" class="badge hidden" data-i18n="newBest">신기록!</div>
+        <h2 class="heading" data-i18n="gameOver">생존 종료</h2>
+        <div id="rank-card" class="rank-card">
+          <span class="rank-label" data-i18n="rankLabel">오늘의 등급</span>
+          <strong id="rank-title">신입 생존자</strong>
+          <p id="rank-desc"></p>
+        </div>
+        <div class="result">
+          <div class="result-col"><span data-i18n="timeLabel">생존 시간</span><strong id="final-time">00:00</strong></div>
+          <div class="result-col"><span data-i18n="best">최고 생존 시간</span><strong id="final-best">00:00</strong></div>
+        </div>
+        <div class="stats">
+          <div><span data-i18n="killsLabel">처치한 적</span><b id="over-kills">0</b></div>
+          <div><span data-i18n="levelLabel">도달 레벨</span><b id="over-level">1</b></div>
+          <div><span data-i18n="coinsLabel">모은 코인</span><b id="over-coins">0</b></div>
+        </div>
+        <div class="start-btns">
+          <button id="btn-retry" class="btn btn-primary" type="button" data-i18n="playAgain">한 판 더!</button>
+          <button id="btn-shop-over" class="btn btn-ghost" type="button" data-i18n="shop">영구 강화</button>
+        </div>
+        <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+        <p class="keys-hint" data-i18n="retryHint">Enter / Space로 다시 시작</p>
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p style="color:#fff;text-align:center;padding:2em">NEON SURVIVOR는 JavaScript가 켜져 있어야 실행됩니다.</p></noscript>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

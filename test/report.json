@@ -1,8 +1,8 @@
 {
   "summary": {
-    "passed": 90,
+    "passed": 107,
     "failed": 0,
-    "total": 90
+    "total": 107
   },
   "results": [
     {
@@ -166,7 +166,27 @@
       "detail": []
     },
     {
-      "name": "home 4 game cards",
+      "name": "/games/neon-survivor/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-survivor/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-survivor/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-survivor/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "home 5 game cards",
       "ok": true,
       "detail": ""
     },
@@ -197,13 +217,21 @@
       ]
     },
     {
-      "name": "filter 전체 → 5 cards (4 + coming soon)",
+      "name": "filter 서바이벌 → only survival card",
+      "ok": true,
+      "detail": [
+        "survival"
+      ]
+    },
+    {
+      "name": "filter 전체 → 6 cards (5 + coming soon)",
       "ok": true,
       "detail": [
         "puzzle",
         "cooking",
         "shooter",
         "runner",
+        "survival",
         "soon"
       ]
     },
@@ -214,7 +242,8 @@
         "최고 1,234점",
         "최고 판매액 5,600원",
         "최고 스테이지 3",
-        "최고 2,345점"
+        "최고 2,345점",
+        "최고 생존 02:34"
       ]
     },
     {
@@ -253,11 +282,17 @@
       "detail": [
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../",
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../"
       ]
     },
@@ -302,11 +337,17 @@
       "detail": [
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../",
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../"
       ]
     },
@@ -351,11 +392,17 @@
       "detail": [
         "../neon-merge/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../neon-merge/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../",
         "../neon-merge/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../"
       ]
     },
@@ -400,11 +447,17 @@
       "detail": [
         "../neon-merge/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../neon-merge/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../",
         "../neon-merge/",
         "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../"
       ]
     },
@@ -449,14 +502,22 @@
       "detail": [
         "../neon-merge/",
         "../hoho-bungeoppang/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../"
       ]
     },
@@ -501,14 +562,22 @@
       "detail": [
         "../neon-merge/",
         "../hoho-bungeoppang/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
+        "../neon-rooftop-run/",
+        "../neon-survivor/",
         "../../"
       ]
     },
@@ -554,13 +623,16 @@
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-survivor/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-survivor/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-survivor/",
         "../../"
       ]
     },
@@ -606,13 +678,16 @@
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-survivor/",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-survivor/",
         "../../",
         "../neon-merge/",
         "../hoho-bungeoppang/",
         "../gate-rush/",
+        "../neon-survivor/",
         "../../"
       ]
     },
@@ -623,6 +698,116 @@
     },
     {
       "name": "neon-rooftop-run [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-survivor [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-survivor [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 49,
+        "h": 748,
+        "w": 448.8,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-survivor [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-survivor [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-survivor [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-survivor [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-survivor [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-survivor [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 125,
+        "h": 640,
+        "w": 384,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-survivor [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-survivor [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-rooftop-run/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-survivor [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-survivor [mobile] no console errors",
       "ok": true,
       "detail": []
     },

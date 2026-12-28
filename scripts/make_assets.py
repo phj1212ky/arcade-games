@@ -5,6 +5,8 @@ Sources live in sibling folders:
   ../html5-game/            (NEON MERGE)
   ../html5-korean-classic/  (호호 붕어빵)
   ../html5-shooter/         (GATE RUSH)
+  ../html5-runner/          (NEON ROOFTOP RUN)
+  ../html5-survivor/        (NEON SURVIVOR)
 """
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -67,7 +69,7 @@ def og_brand(dst):
 
     f_brand = ImageFont.truetype(FONT_KR, 168)
     f_sub = ImageFont.truetype(FONT_KR, 42)
-    f_pill = ImageFont.truetype(FONT_KR, 28)
+    f_pill = ImageFont.truetype(FONT_KR, 27)
     f_small = ImageFont.truetype(FONT_KR, 25)
 
     # brand wordmark with gradient fill
@@ -97,10 +99,11 @@ def og_brand(dst):
     rows = [
         [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547")],
         [("슈팅 · GATE RUSH", "#7dffb0"), ("러너 · NEON ROOFTOP RUN", "#ff7ae0")],
+        [("서바이벌 · NEON SURVIVOR", "#b39bff")],
     ]
     gap = 20
-    row_h = 56
-    y = 350
+    row_h = 52
+    y = 336
     for row in rows:
         widths = []
         for label, _ in row:
@@ -113,11 +116,11 @@ def og_brand(dst):
             b = d.textbbox((0, 0), label, font=f_pill)
             d.text((x + (pw - (b[2] - b[0])) // 2 - b[0], y + (row_h - (b[3] - b[1])) // 2 - b[1]), label, font=f_pill, fill=rgb("#ffffff"))
             x += pw + gap
-        y += row_h + 14
+        y += row_h + 12
 
     foot = "playjoydrop.netlify.app  ·  설치·회원가입 없이 브라우저에서 바로"
     fb = d.textbbox((0, 0), foot, font=f_small)
-    d.text(((W - (fb[2] - fb[0])) // 2 - fb[0], 552), foot, font=f_small, fill=rgb("#9fb0d8"))
+    d.text(((W - (fb[2] - fb[0])) // 2 - fb[0], 566), foot, font=f_small, fill=rgb("#9fb0d8"))
 
     base.save(dst, "PNG", optimize=True)
     print("og    dst", dst.name, base.size)
@@ -134,3 +137,5 @@ if __name__ == "__main__":
     print("og     og-hoho-bungeoppang.png copied")
     og_from_screen(SH / "html5-shooter/screenshots/02-gameplay-desktop.png", ASSETS / "og-gate-rush.png")
     og_from_screen(SH / "html5-runner/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-rooftop-run.png")
+    card(SH / "html5-survivor/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-survivor.jpg")
+    og_from_screen(SH / "html5-survivor/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-survivor.png")

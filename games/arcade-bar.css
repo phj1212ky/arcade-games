@@ -92,6 +92,16 @@ body.game-runner .screen .chip {
   top: calc(var(--jd-bar-h) + env(safe-area-inset-top, 0px) + .5em) !important;
 }
 
+/* NEON SURVIVOR (540:900 = 0.6 portrait stage, width<=560) */
+body.game-survivor #stage {
+  width: min(calc(100vw - 6px),
+             calc((100dvh - 6px - var(--jd-bar-h) - env(safe-area-inset-top, 0px)) * 0.6),
+             560px) !important;
+  height: min(calc(100dvh - 6px - var(--jd-bar-h) - env(safe-area-inset-top, 0px)),
+              calc((100vw - 6px) / 0.6),
+              934px) !important;
+}
+
 /* keep the in-screen "more games" rows wrapping nicely on small phones */
 .game-links, .site-links { flex-wrap: wrap; row-gap: .3em; }
 

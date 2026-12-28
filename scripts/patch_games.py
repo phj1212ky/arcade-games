@@ -50,8 +50,14 @@ GAME_META = {
         "icon": "🏃",
         "og": "og-neon-rooftop-run.png",
     },
+    "neon-survivor": {
+        "cls": "game-survivor",
+        "name": "NEON SURVIVOR",
+        "icon": "💥",
+        "og": "og-neon-survivor.png",
+    },
 }
-ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run"]
+ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run", "neon-survivor"]
 
 
 def bar_html(current: str) -> str:
@@ -100,6 +106,8 @@ def patch(slug: str):
     # 1) body class
     if slug == "neon-rooftop-run":
         s = once(s, '<body data-state="start">', '<body class="game-runner" data-state="start">', 1, f"{slug} body")
+    elif slug == "neon-survivor":
+        s = once(s, '<body data-state="start">', '<body class="game-survivor" data-state="start">', 1, f"{slug} body")
     else:
         s = once(s, "<body>", f'<body class="{meta["cls"]}">', 1, f"{slug} body")
 
@@ -346,6 +354,63 @@ def patch(slug: str):
             '      <p class="keys-hint" data-i18n="retryHint">Space / Enter로 다시 시작</p>\n',
             '      <p class="keys-hint" data-i18n="retryHint">Space / Enter로 다시 시작</p>' + more + "\n",
             1, "runner over more",
+        )
+
+    elif slug == "neon-survivor":
+        s = once(
+            s,
+            '  <!-- 배포 도메인이 정해지면 <link rel="canonical"> 과 og:url / og:image 절대 주소를 이 페이지로 맞춰 넣는다. -->\n',
+            '', 1, "survivor comment",
+        )
+        s = once(
+            s,
+            '  <meta name="theme-color" content="#070318">\n',
+            '  <meta name="theme-color" content="#070318">\n'
+            f'  <link rel="canonical" href="{BASE}/games/neon-survivor/">\n'
+            f'  <meta property="og:url" content="{BASE}/games/neon-survivor/">\n'
+            f'  <meta property="og:image" content="{BASE}/assets/og-neon-survivor.png">\n'
+            '  <meta property="og:image:width" content="1200">\n'
+            '  <meta property="og:image:height" content="630">\n',
+            1, "survivor og",
+        )
+        s = once(
+            s,
+            '  <meta name="twitter:description" content="이동만 하세요, 공격은 알아서! 레벨업 3지선다 강화·웨이브 보스·무한 서바이벌. 설치 없는 무료 HTML5 웹게임.">\n',
+            '  <meta name="twitter:description" content="이동만 하세요, 공격은 알아서! 레벨업 3지선다 강화·웨이브 보스·무한 서바이벌. 설치 없는 무료 HTML5 웹게임.">\n'
+            f'  <meta name="twitter:image" content="{BASE}/assets/og-neon-survivor.png">\n',
+            1, "survivor tw:image",
+        )
+        s = once(
+            s,
+            '"alternateName": "네온 서바이버",',
+            f'"alternateName": "네온 서바이버",\n    "url": "{BASE}/games/neon-survivor/",',
+            1, "survivor ld url",
+        )
+        s = once(
+            s,
+            '"publisher": { "@type": "Organization", "name": "성하송" }',
+            f'"publisher": {{ "@type": "Organization", "name": "JoyDrop", "url": "{BASE}/" }}',
+            1, "survivor ld publisher",
+        )
+        more = (
+            '\n        <nav class="jd-more" aria-label="다른 게임 바로 해보기">'
+            '<a href="../neon-merge/">NEON MERGE</a><span aria-hidden="true">·</span>'
+            '<a href="../hoho-bungeoppang/">호호 붕어빵</a><span aria-hidden="true">·</span>'
+            '<a href="../gate-rush/">GATE RUSH</a><span aria-hidden="true">·</span>'
+            '<a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a><span aria-hidden="true">·</span>'
+            '<a href="../../">아케이드 홈</a></nav>'
+        )
+        s = once(
+            s,
+            '        <p class="keys-hint" data-i18n="keysHint">WASD/방향키 이동 · P 일시정지 · M 소리 · Enter 시작</p>\n',
+            '        <p class="keys-hint" data-i18n="keysHint">WASD/방향키 이동 · P 일시정지 · M 소리 · Enter 시작</p>' + more + "\n",
+            1, "survivor start more",
+        )
+        s = once(
+            s,
+            '        <p class="keys-hint" data-i18n="retryHint">Enter / Space로 다시 시작</p>\n',
+            '        <p class="keys-hint" data-i18n="retryHint">Enter / Space로 다시 시작</p>' + more + "\n",
+            1, "survivor over more",
         )
 
     # 5) forbidden leftovers

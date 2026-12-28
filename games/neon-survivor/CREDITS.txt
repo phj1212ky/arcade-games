@@ -1,0 +1,28 @@
+NEON SURVIVOR — 무한 탄막 서바이벌 (v1.0.0)
+==========================================
+
+An original top-down auto-attack survival game (bullet-hell survivor) for the browser.
+
+Code, game design, enemies (orb · dart · tank · boss), the player core, weapons (blaster,
+orbit blades, storm aura, homing missiles, laser beam, shock nova, support drones),
+pickups, UI and sound (synthesized live with the Web Audio API, including the background
+loop) are original work created for this game in December 2026.
+No third-party libraries, fonts, images, characters or audio files are used.
+No names, characters, graphics, sounds or UI of existing games are reproduced.
+
+Engine ............ vanilla JavaScript + Canvas 2D + Web Audio API
+Input ............. mobile touch drag joystick (anywhere on the screen), keyboard (WASD / arrows)
+                    + mouse drag on desktop
+Saving ............ best survival time, best kills, coins, permanent upgrades, mute, language
+                    in localStorage (optional; degrades gracefully)
+Text .............. Korean (default) and English
+
+Controls
+  Move ............ drag anywhere on the playfield (virtual joystick) | WASD / Arrow keys
+  Attack .......... automatic — weapons fire on their own
+  Level up ........ tap / click a card | keys 1 2 3
+  Pause ........... pause button | P or Esc
+  Mute ............ speaker button | M
+  Start / retry ... 생존 시작 button | Enter or Space
+
+© 2026 성하송 (Seongha Song). All rights reserved.
