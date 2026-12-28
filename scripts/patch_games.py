@@ -104,8 +104,20 @@ GAME_META = {
         "icon": "⚡",
         "og": "og-neon-smash.png",
     },
+    "neon-pop": {
+        "cls": "game-pop",
+        "name": "NEON POP",
+        "icon": "🫧",
+        "og": "og-neon-pop.png",
+    },
+    "neon-qix": {
+        "cls": "game-qix",
+        "name": "NEON QIX",
+        "icon": "🗺️",
+        "og": "og-neon-qix.png",
+    },
 }
-ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run", "neon-survivor", "neon-breaker", "neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker", "neon-slug", "neon-smash"]
+ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run", "neon-survivor", "neon-breaker", "neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker", "neon-slug", "neon-smash", "neon-pop", "neon-qix"]
 
 
 def bar_html(current: str) -> str:
@@ -156,7 +168,7 @@ def patch(slug: str):
         s = once(s, '<body data-state="start">', '<body class="game-runner" data-state="start">', 1, f"{slug} body")
     elif slug == "neon-survivor":
         s = once(s, '<body data-state="start">', '<body class="game-survivor" data-state="start">', 1, f"{slug} body")
-    elif slug in ("neon-breaker", "neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker", "neon-slug", "neon-smash"):
+    elif slug in ("neon-breaker", "neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker", "neon-slug", "neon-smash", "neon-pop", "neon-qix"):
         s = once(s, '<body data-state="start">', f'<body class="{meta["cls"]}" data-state="start">', 1, f"{slug} body")
     else:
         s = once(s, "<body>", f'<body class="{meta["cls"]}">', 1, f"{slug} body")
@@ -528,7 +540,7 @@ def patch(slug: str):
             1, "breaker over more",
         )
 
-    elif slug in ("neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker", "neon-slug", "neon-smash"):
+    elif slug in ("neon-stack", "neon-2048", "neon-dodge", "neon-snake", "neon-striker", "neon-slug", "neon-smash", "neon-pop", "neon-qix"):
         # all three share the same head skeleton as neon-breaker: a deploy-domain
         # comment, a theme-color meta, an alternateName JSON-LD line and the
         # coherence "성하송" publisher; only the strings differ per game.
@@ -575,6 +587,19 @@ def patch(slug: str):
                 "alt": '"alternateName": "NEON SMASH: 하이퍼 네온 에어하키",',
                 "tw": '  <meta name="twitter:description" content="밀치며 치면 파이어 스매시, 스치면 커브 스핀! 3목숨 무한 라운드 네온 에어하키.">\n',
                 "keys": '        <p class="keys-hint" data-i18n="keysHint">드래그/마우스 · WASD/방향키 · Space 대시 · P 일시정지 · M 소리</p>\n',
+            },
+            "neon-pop": {
+                "theme": '#060320',
+                "alt": '"alternateName": "NEON POP: 동글 버블 아케이드",',
+                "tw": '  <meta name="twitter:description" content="동글동글 네온 버블 슈터! 벽을 튕기는 예고선을 따라 같은 색 구슬 3개를 터뜨려라. 무료 HTML5 아케이드 게임.">\n',
+                "keys": '        <p class="keys-hint" data-i18n="keysHint">드래그/클릭 조준 · 탭/Space 발사 · ←→ 각도 · P 일시정지 · M 소리</p>\n',
+            },
+            "neon-qix": {
+                "theme": '#05031a',
+                "alt": '"alternateName": "NEON QIX: 사이버 영역 쟁탈전",',
+                "tw": '  <meta name="twitter:description" content="오리지널 오락실 땅따먹기 아케이드 — 무료 HTML5 웹게임.">\n',
+                "keys": '      <p class="keys-hint" data-i18n="keysHint">테두리 이동 ←/→/↑/↓·WASD · 안쪽 키로 선 긋기 · Shift/Space 고속 드로잉 · P 일시정지 · M 소리 · Enter 시작</p>\n',
+                "over_keys": '      <p class="keys-hint" data-i18n="retryHint">Enter 로 다시 도전 · 동전 한 닢 넣는 기분으로</p>\n',
             },
         }[slug]
         s = once(

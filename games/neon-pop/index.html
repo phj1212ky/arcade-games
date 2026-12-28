@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NEON POP — 동글 버블 아케이드 | 아케이드 HTML5 웹게임</title>
+  <meta name="description" content="동글동글 네온 버블 슈터! 하단 발사대를 드래그해 각도를 조준하고 벽을 튕기는 예고선을 따라 같은 색 구슬 3개 이상을 터뜨려라. 5발마다 천장이 한 칸씩 내려오는 오락실 빡센 난이도, 무지개·폭탄 특수 구슬로 위기를 탈출하고 고립된 구슬을 와르르 떨어뜨려 콤보 보너스를 노려라. 최고 기록은 브라우저에 저장되며 PC·모바일에서 설치 없이 바로 플레이.">
+  <meta name="keywords" content="NEON POP, 동글이, 동글동글, 버블 슈터, 버블 퍼즐, 구슬 맞추기, 뿌요, 버블보블 풍, 네온 아케이드, 레트로 게임, 오락실 게임, 퍼즐 게임, HTML5 게임, 무료 웹게임, 킬링타임, 모바일 게임">
+  <meta name="theme-color" content="#060320">
+  <link rel="canonical" href="https://playjoydrop.netlify.app/games/neon-pop/">
+  <meta property="og:url" content="https://playjoydrop.netlify.app/games/neon-pop/">
+  <meta property="og:image" content="https://playjoydrop.netlify.app/assets/og-neon-pop.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="NEON POP — 동글 버블 아케이드">
+  <meta property="og:description" content="동글동글 네온 구슬을 조준해 터뜨려라! 벽 튕기기 예고선·3매치 폭발·고립 구슬 와르르 낙하·5발마다 내려오는 천장·무지개/폭탄 특수 구슬.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON POP — 동글 버블 아케이드">
+  <meta name="twitter:description" content="동글동글 네온 버블 슈터! 벽을 튕기는 예고선을 따라 같은 색 구슬 3개를 터뜨려라. 무료 HTML5 아케이드 게임.">
+  <meta name="twitter:image" content="https://playjoydrop.netlify.app/assets/og-neon-pop.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23060320'/%3E%3Ccircle cx='24' cy='26' r='12' fill='%235ff3ff'/%3E%3Ccircle cx='42' cy='26' r='12' fill='%23ff5fe0'/%3E%3Ccircle cx='33' cy='42' r='12' fill='%23ffd24a'/%3E%3Ccircle cx='21' cy='23' r='2.2' fill='%23fff'/%3E%3Ccircle cx='39' cy='23' r='2.2' fill='%23fff'/%3E%3Ccircle cx='30' cy='39' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-bar.css">
+  <link rel="stylesheet" href="../../assets/next-game.css">
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "NEON POP",
+    "alternateName": "NEON POP: 동글 버블 아케이드",
+    "url": "https://playjoydrop.netlify.app/games/neon-pop/",
+    "description": "동글동글 네온 구슬을 하단 발사대에서 조준해 쏴서 같은 색 3개 이상을 터뜨리고, 고립된 아래 구슬을 와르르 떨어뜨리는 오리지널 네온 레트로 아케이드 버블 슈터. 벽을 튕기는 예고선, 5발마다 천장이 한 칸 내려오는 압박, 무지개·폭탄 특수 구슬로 위기를 탈출한다.",
+    "genre": ["Arcade", "Puzzle", "Bubble shooter", "Casual"],
+    "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+    "inLanguage": ["ko", "en"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "JoyDrop", "url": "https://playjoydrop.netlify.app/" }
+  }
+  </script>
+  <script src="../../badge-guard.js"></script>
+</head>
+<body class="game-pop" data-state="start">
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- JoyDrop arcade bar -->
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+      <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
+    </a>
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+      <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
+      <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
+      <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
+      <a class="jd-chip is-next" href="../neon-breaker/">🧱 NEON BREAKER</a>
+      <a class="jd-chip is-next" href="../neon-stack/">🗼 NEON TOWER STACK</a>
+      <a class="jd-chip is-next" href="../neon-2048/">🔢 NEON BLOCK 2048</a>
+      <a class="jd-chip is-next" href="../neon-dodge/">🌀 NEON DODGE</a>
+      <a class="jd-chip is-next" href="../neon-snake/">🐍 NEON SNAKE DX</a>
+      <a class="jd-chip is-next" href="../neon-striker/">✈️ NEON STRIKER 1999</a>
+      <a class="jd-chip is-next" href="../neon-slug/">🔫 NEON SLUG</a>
+      <a class="jd-chip is-next" href="../neon-smash/">⚡ NEON SMASH</a>
+      <span class="jd-chip is-current" aria-current="page">🫧 NEON POP</span>
+      <a class="jd-chip is-next" href="../neon-qix/">🗺️ NEON QIX</a>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="540" height="840" aria-label="NEON POP 게임 화면"></canvas>
+
+    <div id="hud-btns">
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="일시정지" title="일시정지 (P)" hidden>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.5"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.5"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.7 0-2.2L9.3 3.6c-.8-.5-1.8.1-1.8 1z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 (M)">
+        <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.2 9.1c1 .8 1.6 1.8 1.6 2.9s-.6 2.1-1.6 2.9"/>
+          <path class="line" d="M17.7 6.7c1.7 1.3 2.8 3.2 2.8 5.3s-1.1 4-2.8 5.3"/>
+        </svg>
+        <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- START -->
+    <section id="screen-start" class="screen">
+      <button id="btn-lang" class="chip" type="button" aria-label="언어 바꾸기">English</button>
+      <div class="screen-inner start-inner">
+        <div class="logo" aria-label="NEON POP">
+          <span class="logo-neon">N E O N</span>
+          <span class="logo-main">POP</span>
+          <span class="logo-sub" data-i18n="logoSub">동글 버블 아케이드</span>
+        </div>
+        <p class="tagline" data-i18n="tagline">동글동글 네온 구슬을 조준해 쏴라! 벽을 튕겨 3개 이상 맞추고 와르르 떨어뜨려라.</p>
+
+        <div class="how" role="list">
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="16" r="4"/><path d="M12 12V4M8.5 6.5L12 3l3.5 3.5"/><path d="M4 12h3M17 12h3" stroke-dasharray="1.5 2.5"/></svg></div>
+            <b data-i18n="how1t">조준 · 발사</b>
+            <span data-i18n="how1d">드래그·클릭·←→ 조준, 탭/Space 발사</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4.2"/><circle cx="16" cy="9" r="4.2"/><circle cx="12" cy="16" r="4.2"/><path d="M7 8.6h.01M15 8.6h.01M11 15.6h.01"/></svg></div>
+            <b data-i18n="how2t">3매치 폭발</b>
+            <span data-i18n="how2d">같은 색 3개 이상 터뜨리고 고립 구슬 낙하!</span>
+          </div>
+          <div class="how-step" role="listitem">
+            <div class="how-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16"/><path d="M12 14v6M9 17l3 3 3-3"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div>
+            <b data-i18n="how3t">천장 강하</b>
+            <span data-i18n="how3d">5발마다 한 칸씩 내려온다 — 무지개·폭탄으로 탈출</span>
+          </div>
+        </div>
+
+        <div class="feats" role="list">
+          <span class="feat feat-cyan" role="listitem" data-i18n="feat1">벽 튕기기 예고선</span>
+          <span class="feat feat-pink" role="listitem" data-i18n="feat2">무지개 · 폭탄 특수 구슬</span>
+          <span class="feat feat-gold" role="listitem" data-i18n="feat3">오락실 빡센 천장 압박</span>
+        </div>
+
+        <div class="best-line">
+          <span data-i18n="bestScore">최고 점수</span> <strong id="start-best-score">—</strong>
+          <span class="sep">·</span>
+          <span data-i18n="bestStage">최고 스테이지</span> <strong id="start-best-stage">—</strong>
+        </div>
+        <div class="start-btns">
+          <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">동글이 시작</button>
+        </div>
+        <p class="keys-hint" data-i18n="keysHint">드래그/클릭 조준 · 탭/Space 발사 · ←→ 각도 · P 일시정지 · M 소리</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- PAUSE -->
+    <section id="screen-pause" class="screen hidden" aria-live="polite">
+      <div class="screen-inner">
+        <h2 class="heading" data-i18n="paused">일시정지</h2>
+        <p class="pause-note" data-i18n="pauseNote">동글이들이 잠깐 숨을 고르는 중…</p>
+        <div class="start-btns">
+          <button id="btn-resume" class="btn btn-primary" type="button" data-i18n="resume">계속하기</button>
+          <button id="btn-restart-pause" class="btn btn-ghost" type="button" data-i18n="restart">처음부터</button>
+        </div>
+        <button id="btn-menu-pause" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+        <p class="keys-hint" data-i18n="pauseHint">P / Esc 로 계속하기</p>
+      </div>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="screen-over" class="screen hidden" aria-live="polite">
+      <div class="screen-inner over-inner">
+        <div id="new-best" class="badge hidden" data-i18n="newBest">신기록!</div>
+        <h2 class="heading" data-i18n="gameOver">GAME OVER</h2>
+        <div class="result">
+          <div class="result-col"><span data-i18n="finalScore">최종 점수</span><strong id="final-score">0</strong></div>
+          <div class="result-col"><span data-i18n="overStage">도달 스테이지</span><strong id="over-stage">1</strong></div>
+        </div>
+        <div class="stats">
+          <div><span data-i18n="overPops">터뜨린 구슬</span><b id="over-pops">0</b></div>
+          <div><span data-i18n="overDrop">떨어진 구슬</span><b id="over-drop">0</b></div>
+          <div><span data-i18n="overCombo">최대 콤보</span><b id="over-combo">0</b></div>
+        </div>
+        <div class="best-line">
+          <span data-i18n="bestScoreLbl">최고 점수</span> <strong id="best-score">0</strong>
+          <span class="sep">·</span>
+          <span data-i18n="bestStageLbl">최고 스테이지</span> <strong id="best-stage">0</strong>
+        </div>
+        <div class="start-btns">
+          <button id="btn-retry" class="btn btn-primary" type="button" data-i18n="retry">한 판 더!</button>
+        </div>
+        <button id="btn-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+        <p class="keys-hint" data-i18n="retryHint">Enter / Space 로 다시 시작</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p style="color:#fff;text-align:center;padding:2em">NEON POP은 JavaScript가 켜져 있어야 실행됩니다.</p></noscript>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="../../assets/count.js" defer></script>
+  <script src="../../assets/next-game.js" defer></script>
+</body>
+</html>

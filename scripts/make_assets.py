@@ -97,9 +97,9 @@ def og_brand(dst):
 
     # 11 genre pills, three rows (4 / 4 / 3) — font auto-shrinks to fit the frame
     rows = [
-        [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547"), ("슈팅 · GATE RUSH", "#7dffb0"), ("러너 · ROOFTOP RUN", "#ff7ae0")],
-        [("서바이벌 · SURVIVOR", "#b39bff"), ("벽돌깨기 · BREAKER", "#5ff3ff"), ("퍼즐 · TOWER STACK", "#ffd24a"), ("퍼즐 · BLOCK 2048", "#7dffb0")],
-        [("서바이벌 · DODGE", "#ff8adf"), ("서바이벌 · SNAKE DX", "#ff7ae0"), ("슈팅 · STRIKER 1999", "#5ff3ff")],
+        [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547"), ("슈팅 · GATE RUSH", "#7dffb0"), ("러너 · ROOFTOP RUN", "#ff7ae0"), ("서바이벌 · SURVIVOR", "#b39bff")],
+        [("벽돌깨기 · BREAKER", "#5ff3ff"), ("퍼즐 · TOWER STACK", "#ffd24a"), ("퍼즐 · BLOCK 2048", "#7dffb0"), ("서바이벌 · DODGE", "#ff8adf"), ("서바이벌 · SNAKE DX", "#ff7ae0")],
+        [("슈팅 · STRIKER 1999", "#5ff3ff"), ("슈팅 · NEON SLUG", "#ff7a6b"), ("액션 · NEON SMASH", "#ffcc4d"), ("퍼즐 · NEON POP", "#5ff3ff"), ("액션 · NEON QIX", "#b08cff")],
     ]
     gap = 12
     row_h = 46
@@ -163,3 +163,7 @@ if __name__ == "__main__":
     og_from_screen(SH / "html5-snake/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-snake.png")
     card(SH / "html5-striker/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-striker.jpg")
     og_from_screen(SH / "html5-striker/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-striker.png")
+    card(SH / "html5-pop/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-pop.jpg")
+    og_from_screen(SH / "html5-pop/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-pop.png")
+    card(SH / "html5-qix/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-qix.jpg")
+    og_from_screen(SH / "html5-qix/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-qix.png")

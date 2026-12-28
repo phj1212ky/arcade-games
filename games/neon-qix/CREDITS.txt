@@ -1,0 +1,48 @@
+NEON QIX: 사이버 영역 쟁탈전 (NEON QIX: Cyber Territory Capture)
+====================================================
+
+A free HTML5 canvas arcade game — an original cyber neon territory-capture ("땅따먹기" / QIX-style) arcade.
+
+- Code, art, boss cores, rail sparks, ship, effects and sound: original, generated in-house
+  (vanilla JavaScript + Canvas 2D + Web Audio API). No third-party assets.
+- No external assets, fonts, libraries, images or audio files are loaded. The field, claimed
+  territory mosaic, cores, bullets, sparks, ship and every effect are drawn procedurally on a
+  single 960x540 canvas, and every sound effect and the synth loop are synthesised at runtime
+  with Web Audio.
+- Not affiliated with, endorsed by, or derived from any existing game: the ship, the orbiting
+  diamond boss cores (NEON QIX), the electric rail sparks, the bullet fans and the MEGA CLAIM
+  scoring are original designs; no existing game's name, characters, art, music or UI is copied.
+- No tracking, no accounts, no network calls of its own. Progress (best score, best stage,
+  best claim %, total claims, runs, mute, language) is stored only in the browser's
+  localStorage under the key "neonqix.save.v1".
+
+How to play
+-----------
+- Travel the glowing border rail. The rail is the safe zone (sparks patrol it!).
+- Push inward (a direction key that points into the field, or the pad / drag on the field)
+  to leave the rail and draw a neon line into the open field.
+- Touch the rail, a claimed shoreline, or close a loop on your own line: every region that
+  does not contain a boss core is claimed in neon colour.
+- Claim 80% or more of the field to clear the stage.
+- While drawing, if a boss core, its bullet fan or a rail spark touches your line OR your
+  ship, you lose one life instantly (3 lives).
+- Cut a bigger area in one line for MEGA CLAIM x2 / x3 / x4 / x5 and a combo multiplier.
+- Each stage: faster cores, more cores, wider bullet fans / ring bursts, more border sparks.
+
+Controls (desktop)
+------------------
+- Rail / line move: Arrow keys or W A S D
+- Dive in / draw: push the direction that points into the field
+- Fast draw: hold Shift or Space
+- Pause: P or Esc   ·   Mute: M   ·   Start / next / retry: Enter
+- Mouse drag on the field also steers (floating joystick)
+
+Controls (mobile)
+-----------------
+- Virtual pad (bottom-left): drag to steer, push inward to dive and draw
+- FAST button (bottom-right): hold for fast drawing (multi-touch with the pad)
+- Dragging anywhere on the field also steers the ship / line
+
+License
+-------
+Free to play and share. © 2026 성하송 (NEON QIX). Built for itch.io / web arcade publication.

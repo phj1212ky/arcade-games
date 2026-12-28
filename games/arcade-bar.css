@@ -105,20 +105,23 @@ body.game-gate #stage {
               calc((100vw - 6px) / 0.5621),
               924px) !important;
 }
-/* NEON ROOFTOP RUN · NEON SLUG (16:9 landscape stage, width<=1600) */
+/* NEON ROOFTOP RUN · NEON SLUG · NEON QIX (16:9 landscape stage, width<=1600) */
 body.game-runner #stage,
-body.game-slug #stage {
+body.game-slug #stage,
+body.game-qix #stage {
   width: min(calc(100vw - 8px),
              calc((100dvh - 8px - var(--jd-bar-h) - env(safe-area-inset-top, 0px)) * 16 / 9),
              1600px) !important;
 }
 /* their start/over screens are fixed full-viewport overlays: keep them clear of the bar */
 body.game-runner .screen,
-body.game-slug .screen {
+body.game-slug .screen,
+body.game-qix .screen {
   padding-top: calc(var(--jd-bar-h) + env(safe-area-inset-top, 0px) + 1em) !important;
 }
 body.game-runner .screen .chip,
-body.game-slug .screen .chip {
+body.game-slug .screen .chip,
+body.game-qix .screen .chip {
   top: calc(var(--jd-bar-h) + env(safe-area-inset-top, 0px) + .5em) !important;
 }
 
@@ -132,14 +135,15 @@ body.game-survivor #stage {
               934px) !important;
 }
 
-/* NEON BREAKER · NEON TOWER STACK · NEON BLOCK 2048 · NEON DODGE · NEON SNAKE DX · NEON STRIKER 1999 (540:840 = 0.642857 portrait stage, width<=560) */
+/* NEON BREAKER · NEON TOWER STACK · NEON BLOCK 2048 · NEON DODGE · NEON SNAKE DX · NEON STRIKER 1999 · NEON SMASH · NEON POP (540:840 = 0.642857 portrait stage, width<=560) */
 body.game-breaker #stage,
 body.game-stack #stage,
 body.game-2048 #stage,
 body.game-dodge #stage,
 body.game-snake #stage,
 body.game-striker #stage,
-body.game-smash #stage {
+body.game-smash #stage,
+body.game-pop #stage {
   width: min(calc(100vw - 6px),
              calc((100dvh - 6px - var(--jd-bar-h) - env(safe-area-inset-top, 0px)) * 0.642857),
              560px) !important;

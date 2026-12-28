@@ -1,8 +1,8 @@
 {
   "summary": {
-    "passed": 348,
+    "passed": 392,
     "failed": 0,
-    "total": 348
+    "total": 392
   },
   "results": [
     {
@@ -346,7 +346,47 @@
       "detail": []
     },
     {
-      "name": "home 13 game cards",
+      "name": "/games/neon-pop/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-pop/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-pop/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-pop/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "/games/neon-qix/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-qix/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-qix/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-qix/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "home 15 game cards",
       "ok": true,
       "detail": ""
     },
@@ -361,22 +401,23 @@
       "detail": ""
     },
     {
-      "name": "filter counts reflect 13 games (incl. action 1)",
+      "name": "filter counts reflect 15 games (incl. action 2, puzzle 5)",
       "ok": true,
       "detail": {
-        "all": "13",
-        "puzzle": "4",
+        "all": "15",
+        "puzzle": "5",
         "shooter": "3",
         "survival": "3",
         "cooking": "1",
         "runner": "1",
-        "action": "1"
+        "action": "2"
       }
     },
     {
-      "name": "filter 퍼즐 → only puzzle cards",
+      "name": "filter 퍼즐 → only puzzle cards (5 incl. NEON POP)",
       "ok": true,
       "detail": [
+        "puzzle",
         "puzzle",
         "puzzle",
         "puzzle",
@@ -393,9 +434,10 @@
       ]
     },
     {
-      "name": "filter 액션 → NEON SMASH only",
+      "name": "filter 액션 → NEON SMASH + NEON QIX",
       "ok": true,
       "detail": [
+        "neon-qix",
         "neon-smash"
       ]
     },
@@ -416,21 +458,23 @@
       ]
     },
     {
-      "name": "filter 전체 → 14 cards (13 + coming soon)",
+      "name": "filter 전체 → 16 cards (15 + coming soon)",
       "ok": true,
-      "detail": 14
+      "detail": 16
     },
     {
-      "name": "home shows personal bests (13 games)",
+      "name": "home shows personal bests (15 games)",
       "ok": true,
       "detail": {
         "survivor": "최고 생존 02:34",
         "runner": "최고 2,345점",
         "snake": "최고 3,210점",
         "neon": "최고 1,234점",
+        "pop": "최고 7,890점",
         "striker": "최고 4,567점",
         "slug": "최고 5,678점",
         "hoho": "최고 판매액 5,600원",
+        "qix": "최고 8,901점",
         "smash": "최고 6,789점",
         "gate": "최고 스테이지 3",
         "breaker": "최고 3,456점",
@@ -455,11 +499,11 @@
         "neon-rooftop-run",
         "neon-snake",
         "neon-merge",
-        "neon-striker"
+        "neon-pop"
       ]
     },
     {
-      "name": "static popular.json covers 13 slugs",
+      "name": "static popular.json covers 15 slugs",
       "ok": true,
       "detail": ""
     },
@@ -519,13 +563,13 @@
       ]
     },
     {
-      "name": "신작 sort still works (newest first: SMASH, SLUG)",
+      "name": "신작 sort still works (newest first: QIX, POP)",
       "ok": true,
       "detail": [
+        "neon-qix",
+        "neon-pop",
         "neon-smash",
-        "neon-slug",
-        "neon-striker",
-        "neon-snake"
+        "neon-slug"
       ]
     },
     {
@@ -561,7 +605,7 @@
     {
       "name": "live snapshot cached in localStorage (10-min TTL)",
       "ok": true,
-      "detail": "{\"ts\":1798439067601,\"data\":{\"v\":1,\"updatedAt\":\"2026-12-28T06:10:00Z\",\"scores\":{\""
+      "detail": "{\"ts\":1798439660884,\"data\":{\"v\":1,\"updatedAt\":\"2026-12-28T06:10:00Z\",\"scores\":{\""
     },
     {
       "name": "localStorage cache fallback keeps last live order when fetch fails",
@@ -616,7 +660,7 @@
     {
       "name": "neon-merge [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-merge [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -702,7 +746,7 @@
     {
       "name": "neon-merge [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-merge [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -773,7 +817,7 @@
     {
       "name": "hoho-bungeoppang [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "hoho-bungeoppang [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -859,7 +903,7 @@
     {
       "name": "hoho-bungeoppang [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "hoho-bungeoppang [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -930,7 +974,7 @@
     {
       "name": "gate-rush [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 27
+      "detail": 29
     },
     {
       "name": "gate-rush [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1016,7 +1060,7 @@
     {
       "name": "gate-rush [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 27
+      "detail": 29
     },
     {
       "name": "gate-rush [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1087,7 +1131,7 @@
     {
       "name": "neon-rooftop-run [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-rooftop-run [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1173,7 +1217,7 @@
     {
       "name": "neon-rooftop-run [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-rooftop-run [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1244,7 +1288,7 @@
     {
       "name": "neon-survivor [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-survivor [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1330,7 +1374,7 @@
     {
       "name": "neon-survivor [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-survivor [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1401,7 +1445,7 @@
     {
       "name": "neon-breaker [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-breaker [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1487,7 +1531,7 @@
     {
       "name": "neon-breaker [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-breaker [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1558,7 +1602,7 @@
     {
       "name": "neon-stack [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-stack [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1644,7 +1688,7 @@
     {
       "name": "neon-stack [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-stack [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1715,7 +1759,7 @@
     {
       "name": "neon-2048 [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-2048 [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1801,7 +1845,7 @@
     {
       "name": "neon-2048 [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-2048 [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -1872,7 +1916,7 @@
     {
       "name": "neon-dodge [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-dodge [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -1958,7 +2002,7 @@
     {
       "name": "neon-dodge [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-dodge [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -2029,7 +2073,7 @@
     {
       "name": "neon-snake [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-snake [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -2115,7 +2159,7 @@
     {
       "name": "neon-snake [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-snake [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -2186,7 +2230,7 @@
     {
       "name": "neon-striker [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-striker [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -2272,7 +2316,7 @@
     {
       "name": "neon-striker [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-striker [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -2343,7 +2387,7 @@
     {
       "name": "neon-slug [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-slug [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -2429,7 +2473,7 @@
     {
       "name": "neon-slug [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-slug [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -2500,7 +2544,7 @@
     {
       "name": "neon-smash [desktop] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-smash [desktop] next-game banner: 2 cross links (lobby + game over)",
@@ -2508,22 +2552,22 @@
       "detail": {
         "start": [
           {
-            "href": "../neon-slug/?from=neon-smash&pos=start",
-            "slug": "neon-slug"
+            "href": "../neon-qix/?from=neon-smash&pos=start",
+            "slug": "neon-qix"
           },
           {
-            "href": "../neon-snake/?from=neon-smash&pos=start",
-            "slug": "neon-snake"
+            "href": "../neon-slug/?from=neon-smash&pos=start",
+            "slug": "neon-slug"
           }
         ],
         "over": [
           {
-            "href": "../neon-slug/?from=neon-smash&pos=over",
-            "slug": "neon-slug"
+            "href": "../neon-qix/?from=neon-smash&pos=over",
+            "slug": "neon-qix"
           },
           {
-            "href": "../neon-snake/?from=neon-smash&pos=over",
-            "slug": "neon-snake"
+            "href": "../neon-slug/?from=neon-smash&pos=over",
+            "slug": "neon-slug"
           }
         ]
       }
@@ -2586,7 +2630,7 @@
     {
       "name": "neon-smash [mobile] other-game links present & internal",
       "ok": true,
-      "detail": 22
+      "detail": 24
     },
     {
       "name": "neon-smash [mobile] next-game banner: 2 cross links (lobby + game over)",
@@ -2594,22 +2638,22 @@
       "detail": {
         "start": [
           {
-            "href": "../neon-slug/?from=neon-smash&pos=start",
-            "slug": "neon-slug"
+            "href": "../neon-qix/?from=neon-smash&pos=start",
+            "slug": "neon-qix"
           },
           {
-            "href": "../neon-snake/?from=neon-smash&pos=start",
-            "slug": "neon-snake"
+            "href": "../neon-slug/?from=neon-smash&pos=start",
+            "slug": "neon-slug"
           }
         ],
         "over": [
           {
-            "href": "../neon-slug/?from=neon-smash&pos=over",
-            "slug": "neon-slug"
+            "href": "../neon-qix/?from=neon-smash&pos=over",
+            "slug": "neon-qix"
           },
           {
-            "href": "../neon-snake/?from=neon-smash&pos=over",
-            "slug": "neon-snake"
+            "href": "../neon-slug/?from=neon-smash&pos=over",
+            "slug": "neon-slug"
           }
         ]
       }
@@ -2630,6 +2674,320 @@
       "detail": []
     },
     {
+      "name": "neon-pop [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-pop [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 49,
+        "h": 748,
+        "w": 480.8,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-pop [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-pop [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": 24
+    },
+    {
+      "name": "neon-pop [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-dodge/?from=neon-pop&pos=start",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-merge/?from=neon-pop&pos=start",
+            "slug": "neon-merge"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-dodge/?from=neon-pop&pos=over",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-merge/?from=neon-pop&pos=over",
+            "slug": "neon-merge"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-pop [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-pop [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-pop [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-pop [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-pop",
+          "src": "play"
+        }
+      ]
+    },
+    {
+      "name": "neon-pop [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-pop [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-pop [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 146.3,
+        "h": 597.3,
+        "w": 384,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-pop [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-pop [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": 24
+    },
+    {
+      "name": "neon-pop [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-dodge/?from=neon-pop&pos=start",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-merge/?from=neon-pop&pos=start",
+            "slug": "neon-merge"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-dodge/?from=neon-pop&pos=over",
+            "slug": "neon-dodge"
+          },
+          {
+            "href": "../neon-merge/?from=neon-pop&pos=over",
+            "slug": "neon-merge"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-pop [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-pop [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-pop [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-qix [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-qix [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 65.2,
+        "h": 715.5,
+        "w": 1272,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-qix [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-qix [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": 24
+    },
+    {
+      "name": "neon-qix [desktop] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-slug/?from=neon-qix&pos=start",
+            "slug": "neon-slug"
+          },
+          {
+            "href": "../neon-smash/?from=neon-qix&pos=start",
+            "slug": "neon-smash"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-slug/?from=neon-qix&pos=over",
+            "slug": "neon-slug"
+          },
+          {
+            "href": "../neon-smash/?from=neon-qix&pos=over",
+            "slug": "neon-smash"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-qix [desktop] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-qix [desktop] Netlify badge guard removes injected frame",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-qix [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-qix [desktop] first input counts a play beacon",
+      "ok": true,
+      "detail": [
+        {
+          "slug": "neon-qix",
+          "src": "play"
+        }
+      ]
+    },
+    {
+      "name": "neon-qix [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-qix [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-qix [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 337.6,
+        "h": 214.9,
+        "w": 382,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-qix [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-qix [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": 24
+    },
+    {
+      "name": "neon-qix [mobile] next-game banner: 2 cross links (lobby + game over)",
+      "ok": true,
+      "detail": {
+        "start": [
+          {
+            "href": "../neon-slug/?from=neon-qix&pos=start",
+            "slug": "neon-slug"
+          },
+          {
+            "href": "../neon-smash/?from=neon-qix&pos=start",
+            "slug": "neon-smash"
+          }
+        ],
+        "over": [
+          {
+            "href": "../neon-slug/?from=neon-qix&pos=over",
+            "slug": "neon-slug"
+          },
+          {
+            "href": "../neon-smash/?from=neon-qix&pos=over",
+            "slug": "neon-smash"
+          }
+        ]
+      }
+    },
+    {
+      "name": "neon-qix [mobile] engagement assets loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "neon-qix [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-qix [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
       "name": "ads.txt 200 + publisher line",
       "ok": true,
       "detail": "google.com, pub-4272237842586103, DIRECT, f08c47fec0942fa0"
@@ -2645,12 +3003,12 @@
       "detail": ""
     },
     {
-      "name": "assets/popular.json 200 + 13 slugs",
+      "name": "assets/popular.json 200 + 15 slugs",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "sitemap includes NEON SLUG + NEON SMASH",
+      "name": "sitemap includes NEON SLUG, SMASH, POP, QIX",
       "ok": true,
       "detail": ""
     },
@@ -2665,7 +3023,7 @@
       "detail": ""
     },
     {
-      "name": "popular-core.mjs present with 7-day half-life",
+      "name": "popular-core.mjs present with 7-day half-life + 15 slugs",
       "ok": true,
       "detail": ""
     },

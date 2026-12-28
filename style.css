@@ -318,6 +318,8 @@ button, input { font-family: inherit; }
 .card-striker { --accent: #ffd24a; --accent2: #ff5fe0; }
 .card-slug { --accent: #ff7a6b; --accent2: #3fe6ff; }
 .card-smash { --accent: #ffcc4d; --accent2: #ff5fe0; }
+.card-pop { --accent: #5ff3ff; --accent2: #ff5fe0; }
+.card-qix { --accent: #b08cff; --accent2: #5ff3ff; }
 
 .card-media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #0a0d1e; }
 .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }

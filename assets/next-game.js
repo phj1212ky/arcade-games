@@ -16,7 +16,9 @@
     'neon-snake': { name: 'NEON SNAKE DX', icon: '🐍', genre: '서바이벌', diff: '★★★★★' },
     'neon-striker': { name: 'NEON STRIKER 1999', icon: '✈️', genre: '슈팅', diff: '★★★★★' },
     'neon-slug': { name: 'NEON SLUG', icon: '🔫', genre: '슈팅', diff: '★★★★★' },
-    'neon-smash': { name: 'NEON SMASH', icon: '⚡', genre: '액션', diff: '★★★★☆' }
+    'neon-smash': { name: 'NEON SMASH', icon: '⚡', genre: '액션', diff: '★★★★☆' },
+    'neon-pop': { name: 'NEON POP', icon: '🫧', genre: '퍼즐', diff: '★★★★☆' },
+    'neon-qix': { name: 'NEON QIX', icon: '🗺️', genre: '액션', diff: '★★★★★' }
   };
 
   /* one = mood change / two = same-genre rematch. No self links. */
@@ -33,7 +35,9 @@
     'neon-snake': { one: 'neon-survivor', two: 'neon-dodge', hook: '끊어 먹었으니 이번엔 버티기' },
     'neon-striker': { one: 'gate-rush', two: 'neon-slug', hook: '하늘을 정리했으면 이번엔 지상으로' },
     'neon-slug': { one: 'neon-smash', two: 'neon-striker', hook: '런앤건이 끝났다면, 네온 에어하키 한 판!' },
-    'neon-smash': { one: 'neon-slug', two: 'neon-snake', hook: '에어하키가 끝났다면, 총을 들고 달려라!' }
+    'neon-smash': { one: 'neon-qix', two: 'neon-slug', hook: '에어하키가 끝났다면, 영역 쟁탈 한 판!' },
+    'neon-pop': { one: 'neon-dodge', two: 'neon-merge', hook: '동글이를 다 터뜨렸다면, 이번엔 합치기' },
+    'neon-qix': { one: 'neon-slug', two: 'neon-smash', hook: '땅을 다 먹었으면, 총 들고 달려라!' }
   };
 
   function slugFromPath() {

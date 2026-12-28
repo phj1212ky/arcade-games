@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """JoyDrop arcade-site smoke check in headless Chromium (Playwright).
 
-Covers the 13-game hub, filters/search/sorts, personal bests, global click-based
+Covers the 15-game hub, filters/search/sorts, personal bests, global click-based
 popularity (live Function mocked / static popular.json / localStorage fallback),
 the next-game recommendation banner on every game page, PLAY start, stage layout,
 badge guard, and API/seo hygiene.
@@ -27,6 +27,7 @@ PAGES = [
     "/games/neon-rooftop-run/", "/games/neon-survivor/", "/games/neon-breaker/",
     "/games/neon-stack/", "/games/neon-2048/", "/games/neon-dodge/",
     "/games/neon-snake/", "/games/neon-striker/", "/games/neon-slug/", "/games/neon-smash/",
+    "/games/neon-pop/", "/games/neon-qix/",
 ]
 GAMES = {
     "neon-merge": "window.__NEON__ && (window.__NEON__.state !== undefined ? window.__NEON__.state : null)",
@@ -42,6 +43,8 @@ GAMES = {
     "neon-striker": "window.__STRIKER__ && window.__STRIKER__.state",
     "neon-slug": "window.__SLUG__ && window.__SLUG__.state",
     "neon-smash": "window.__NEONSMASH__ && window.__NEONSMASH__.getState()",
+    "neon-pop": "window.__NEONPOP__ && window.__NEONPOP__.state",
+    "neon-qix": "window.__QIX__ && window.__QIX__.state",
 }
 STATIC_POP = json.loads(open(os.path.join(ROOT, "assets", "popular.json"), encoding="utf-8").read())
 
@@ -132,24 +135,24 @@ def main():
         page.on("console", lambda m: hub_errors.append(m.text) if m.type == "error" else None)
         page.goto(url + "/", wait_until="domcontentloaded")
         page.wait_for_timeout(800)
-        check("home 13 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 13)
+        check("home 15 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 15)
         check("home AdSense slot script in head", page.locator("head script[src*='adsbygoogle']").count() == 1)
         check("home hub.js loaded", page.locator("script[src='assets/hub.js']").count() == 1)
         page.screenshot(path=os.path.join(SHOTS, "home-desktop.png"), full_page=True)
 
         # filters and dynamic counts
         counts_ui = page.eval_on_selector_all(".f-count", "els => Object.fromEntries(els.map(e => [e.dataset.count, e.textContent]))")
-        expected_counts = {"all": "13", "puzzle": "4", "shooter": "3", "survival": "3", "cooking": "1", "runner": "1", "action": "1"}
-        check("filter counts reflect 13 games (incl. action 1)", counts_ui == expected_counts, counts_ui)
+        expected_counts = {"all": "15", "puzzle": "5", "shooter": "3", "survival": "3", "cooking": "1", "runner": "1", "action": "2"}
+        check("filter counts reflect 15 games (incl. action 2, puzzle 5)", counts_ui == expected_counts, counts_ui)
         page.click(".filter[data-filter='puzzle']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 퍼즐 → only puzzle cards", vis == ["puzzle", "puzzle", "puzzle", "puzzle"], vis)
+        check("filter 퍼즐 → only puzzle cards (5 incl. NEON POP)", vis == ["puzzle"] * 5, vis)
         page.click(".filter[data-filter='shooter']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
         check("filter 슈팅 → 3 shooter cards incl. NEON SLUG", vis == ["shooter", "shooter", "shooter"], vis)
         page.click(".filter[data-filter='action']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.slug)")
-        check("filter 액션 → NEON SMASH only", vis == ["neon-smash"], vis)
+        check("filter 액션 → NEON SMASH + NEON QIX", sorted(vis) == ["neon-qix", "neon-smash"], vis)
         page.click(".filter[data-filter='runner']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
         check("filter 러너 → only runner card", vis == ["runner"], vis)
@@ -158,7 +161,7 @@ def main():
         check("filter 서바이벌 → only survival cards", vis == ["survival", "survival", "survival"], vis)
         page.click(".filter[data-filter='all']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 전체 → 14 cards (13 + coming soon)", len(vis) == 14, len(vis))
+        check("filter 전체 → 16 cards (15 + coming soon)", len(vis) == 16, len(vis))
 
         # best records from localStorage
         page.evaluate("""() => {
@@ -177,6 +180,8 @@ def main():
           localStorage.setItem('neonstriker.save.v1', JSON.stringify({v:1, best:4567, bestStage:2, plays:1, muted:false, lang:'ko'}));
           localStorage.setItem('neonslug.save.v1', JSON.stringify({v:1, bestScore:5678, bestStage:2, totalKills:10, runs:2, continues:0, muted:false, lang:'ko'}));
           localStorage.setItem('neonsmash.save.v1', JSON.stringify({v:1, bestRound:4, bestStreak:3, bestScore:6789, muted:false, lang:'ko'}));
+          localStorage.setItem('neonpop.save.v1', JSON.stringify({v:1, best:7890, bestStage:2, plays:1, pops:20, muted:false, lang:'ko'}));
+          localStorage.setItem('neonqix.save.v1', JSON.stringify({v:1, bestScore:8901, bestStage:2, bestClaim:82.5, totalClaims:5, runs:1, muted:false, lang:'ko'}));
         }""")
         page.reload(wait_until="domcontentloaded")
         page.wait_for_timeout(700)
@@ -186,15 +191,16 @@ def main():
             "survivor": "최고 생존 02:34", "breaker": "최고 3,456점", "stack": "최고 2,345점", "block2048": "최고 3,456점",
             "dodge": "최고 생존 45.6초", "snake": "최고 3,210점", "striker": "최고 4,567점",
             "slug": "최고 5,678점", "smash": "최고 6,789점",
+            "pop": "최고 7,890점", "qix": "최고 8,901점",
         }
-        check("home shows personal bests (13 games)", bests == expected_bests, bests)
+        check("home shows personal bests (15 games)", bests == expected_bests, bests)
 
         # ---- default sort + static popular.json fallback order ----
         on_sort = page.eval_on_selector(".sort.is-on", "el => [el.dataset.sort, el.getAttribute('aria-pressed')]")
         check("default sort = 인기순 (popular, pressed)", on_sort == ["popular", "true"], on_sort)
         order0 = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
         check("static popular.json fallback order applied", order0 == STATIC_POP["order"], order0[:5])
-        check("static popular.json covers 13 slugs", len(STATIC_POP["scores"]) == 13 and len(STATIC_POP["order"]) == 13)
+        check("static popular.json covers 15 slugs", len(STATIC_POP["scores"]) == 15 and len(STATIC_POP["order"]) == 15)
         hint0 = page.locator("#popular-hint").text_content() or ""
         check("popular hint explains global count fallback", "전체 방문자 클릭" in hint0, hint0)
 
@@ -229,11 +235,11 @@ def main():
         # existing 추천 / 신작 sort buttons still work
         page.click(".sort[data-sort='pick']")
         order_pick = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
-        check("추천 sort still works (source order)", order_pick[0] == "neon-merge" and len(order_pick) == 13, order_pick[:4])
+        check("추천 sort still works (source order)", order_pick[0] == "neon-merge" and len(order_pick) == 15, order_pick[:4])
         page.click(".sort[data-sort='new']")
         order_new = page.eval_on_selector_all(".card[data-genre]:not(.card-soon)", "els => els.map(e => e.dataset.slug)")
-        check("신작 sort still works (newest first: SMASH, SLUG)",
-              order_new[0] == "neon-smash" and order_new[1] == "neon-slug", order_new[:4])
+        check("신작 sort still works (newest first: QIX, POP)",
+              order_new[0] == "neon-qix" and order_new[1] == "neon-pop", order_new[:4])
         page.click(".sort[data-sort='popular']")
 
         # Netlify free-plan badge guard
@@ -350,7 +356,7 @@ def main():
                 ok_start = (len(start_cards) == 2 and len({x["slug"] for x in start_cards}) == 2
                             and all(x["href"].startswith("../") and x["slug"] != slug for x in start_cards))
                 ok_over = (len(over_cards) == 2 and all(x["href"].startswith("../") and x["slug"] != slug for x in over_cards))
-                if slug == "neon-slug":
+                if slug in ("neon-slug", "neon-qix"):
                     ok_over = ok_over and len(pg.eval_on_selector_all("#screen-clear [data-next-game] .ng-card", "els => els.map(e => e.dataset.slug)")) == 2
                 check(f"{slug} [{label}] next-game banner: 2 cross links (lobby + game over)", ok_start and ok_over,
                       {"start": start_cards, "over": over_cards})
@@ -391,10 +397,10 @@ def main():
         check("badge-guard.js 200", resp.status == 200 and "nl-badge-frame" in resp.text())
         resp = sp.request.get(url + "/assets/popular.json")
         pj = resp.json() if resp.status == 200 else {}
-        check("assets/popular.json 200 + 13 slugs", resp.status == 200 and len(pj.get("scores", {})) == 13 and len(pj.get("order", [])) == 13)
+        check("assets/popular.json 200 + 15 slugs", resp.status == 200 and len(pj.get("scores", {})) == 15 and len(pj.get("order", [])) == 15)
         resp = sp.request.get(url + "/sitemap.xml")
         sm = resp.text()
-        check("sitemap includes NEON SLUG + NEON SMASH", "/games/neon-slug/" in sm and "/games/neon-smash/" in sm)
+        check("sitemap includes NEON SLUG, SMASH, POP, QIX", all(f"/games/{g}/" in sm for g in ("neon-slug", "neon-smash", "neon-pop", "neon-qix")))
         resp = sp.request.get(url + "/netlify/functions/popular.mjs")
         fn_txt = resp.text()
         check("Netlify Function popular.mjs present (path /api/popular + Blobs)",
@@ -404,7 +410,7 @@ def main():
         check("package.json declares @netlify/blobs", resp.status == 200 and '"@netlify/blobs"' in pkg_txt)
         resp = sp.request.get(url + "/lib/popular-core.mjs")
         core_txt = resp.text()
-        check("popular-core.mjs present with 7-day half-life", resp.status == 200 and "HALF_LIFE_DAYS = 7" in core_txt and "neon-smash" in core_txt)
+        check("popular-core.mjs present with 7-day half-life + 15 slugs", resp.status == 200 and "HALF_LIFE_DAYS = 7" in core_txt and all(f'"{g}"' in core_txt for g in ("neon-smash", "neon-pop", "neon-qix")))
 
         # ranking core module runs in a real JS engine (Chromium) — navigate to same-origin first
         sp.goto(url + "/about/", wait_until="domcontentloaded")

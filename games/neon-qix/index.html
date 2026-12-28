@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>NEON QIX — 사이버 영역 쟁탈전 | 오리지널 오락실 땅따먹기 HTML5 웹게임</title>
+  <meta name="description" content="문방구 오락실 전설 '땅따먹기' 감성의 오리지널 사이버 네온 영역 쟁탈 아케이드. 테두리 안전지대에서 출발해 선을 그어 영역을 점령하라! 80% 이상 점령하면 스테이지 클리어, 한 번에 크게 자르면 MEGA CLAIM ×2~×5 배수! 보스 코어의 분열 탄막과 테두리 전기 스파크를 피하는 오락실 난도의 무료 HTML5 웹게임.">
+  <meta name="keywords" content="NEON QIX, 네온 퀵스, 땅따먹기 게임, 오락실 땅따먹기, 영역 쟁탈, QIX 풍, 사이버 아케이드, 네온 아케이드, 레트로 게임, HTML5 게임, 무료 웹게임, 킬링타임, 모바일 게임, 오락실">
+  <meta name="theme-color" content="#05031a">
+  <link rel="canonical" href="https://playjoydrop.netlify.app/games/neon-qix/">
+  <meta property="og:url" content="https://playjoydrop.netlify.app/games/neon-qix/">
+  <meta property="og:image" content="https://playjoydrop.netlify.app/assets/og-neon-qix.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:title" content="NEON QIX — 사이버 영역 쟁탈전">
+  <meta property="og:description" content="선을 그어 영역을 점령하라! 80%를 넘기면 스테이지 클리어 — MEGA CLAIM ×2~×5, 보스 코어·분열 탄막·전기 스파크가 기다리는 오리지널 오락실 땅따먹기 아케이드.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NEON QIX — 사이버 영역 쟁탈전">
+  <meta name="twitter:description" content="오리지널 오락실 땅따먹기 아케이드 — 무료 HTML5 웹게임.">
+  <meta name="twitter:image" content="https://playjoydrop.netlify.app/assets/og-neon-qix.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2305031a'/%3E%3Cpath d='M9 9h22v46H9z' fill='%23152a6e'/%3E%3Cpath d='M31 9v46' stroke='%235ff3ff' stroke-width='3'/%3E%3Crect x='9' y='9' width='46' height='46' rx='3' fill='none' stroke='%235ff3ff' stroke-width='4'/%3E%3Cpath d='M45 20l10 12-10 12-10-12z' fill='%23ff5fe0'/%3E%3Ccircle cx='45' cy='32' r='3.4' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../arcade-bar.css">
+  <link rel="stylesheet" href="../../assets/next-game.css">
+  <!-- Google AdSense 사이트 확인·자동 광고 스크립트 (게시자 ID: ca-pub-4272237842586103) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4272237842586103" crossorigin="anonymous"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "NEON QIX",
+    "alternateName": "NEON QIX: 사이버 영역 쟁탈전",
+    "url": "https://playjoydrop.netlify.app/games/neon-qix/",
+    "description": "오리지널 오락실 땅따먹기(영역 쟁탈) 아케이드. 테두리 안전지대에서 선을 그어 내부 영역을 네온 컬러로 점령하고 80%를 넘기면 스테이지 클리어. 크게 자르면 MEGA CLAIM ×2~×5 배수와 콤보, 보스 코어·분열 탄막·테두리 전기 스파크가 선이나 플레이어에 닿으면 즉시 목숨 1개 차감. 목숨 3개의 오락실 난도.",
+    "genre": ["Arcade", "Action", "Qix-like", "Territory capture"],
+    "gamePlatform": ["Web browser", "Desktop", "Mobile"],
+    "inLanguage": ["ko", "en"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any (modern web browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "publisher": { "@type": "Organization", "name": "JoyDrop", "url": "https://playjoydrop.netlify.app/" }
+  }
+  </script>
+  <script src="../../badge-guard.js"></script>
+</head>
+<body class="game-qix" data-state="start">
+  <div id="bg" aria-hidden="true"></div>
+
+  <!-- JoyDrop arcade bar -->
+  <header class="jd-bar" aria-label="JoyDrop 아케이드 메뉴">
+    <a class="jd-brand" href="../../" title="JoyDrop 홈으로" aria-label="JoyDrop 홈">
+      <span class="jd-brand-ic" aria-hidden="true">🎮</span><span>JoyDrop</span><small>ARCADE</small>
+    </a>
+    <nav class="jd-nav" aria-label="다른 게임 바로 해보기">
+      <a class="jd-chip is-next" href="../neon-merge/">✦ NEON MERGE</a>
+      <a class="jd-chip is-next" href="../hoho-bungeoppang/">🐟 호호 붕어빵</a>
+      <a class="jd-chip is-next" href="../gate-rush/">🔫 GATE RUSH</a>
+      <a class="jd-chip is-next" href="../neon-rooftop-run/">🏃 NEON ROOFTOP RUN</a>
+      <a class="jd-chip is-next" href="../neon-survivor/">💥 NEON SURVIVOR</a>
+      <a class="jd-chip is-next" href="../neon-breaker/">🧱 NEON BREAKER</a>
+      <a class="jd-chip is-next" href="../neon-stack/">🗼 NEON TOWER STACK</a>
+      <a class="jd-chip is-next" href="../neon-2048/">🔢 NEON BLOCK 2048</a>
+      <a class="jd-chip is-next" href="../neon-dodge/">🌀 NEON DODGE</a>
+      <a class="jd-chip is-next" href="../neon-snake/">🐍 NEON SNAKE DX</a>
+      <a class="jd-chip is-next" href="../neon-striker/">✈️ NEON STRIKER 1999</a>
+      <a class="jd-chip is-next" href="../neon-slug/">🔫 NEON SLUG</a>
+      <a class="jd-chip is-next" href="../neon-smash/">⚡ NEON SMASH</a>
+      <a class="jd-chip is-next" href="../neon-pop/">🫧 NEON POP</a>
+      <span class="jd-chip is-current" aria-current="page">🗺️ NEON QIX</span>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <canvas id="game" width="960" height="540" aria-label="NEON QIX 게임 화면"></canvas>
+
+    <!-- ===================================================== HUD -->
+    <div id="hud" class="hidden" aria-hidden="true">
+      <div class="hud-left">
+        <div class="hud-toprow">
+          <span class="hud-stage">STAGE <b id="hud-stage">1</b></span>
+          <span class="hud-score-wrap"><span class="hud-lbl" data-i18n="score">SCORE</span> <strong id="hud-score">0</strong></span>
+        </div>
+        <div class="hud-subrow">
+          <span id="hud-lives" class="hud-lives" aria-label="Lives"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          <span id="hud-combo" class="hud-combo"><span class="hud-lbl" data-i18n="comboWord">COMBO</span> <b id="hud-combo-mult">×1.00</b></span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="hud-progress" role="progressbar" aria-label="Claim progress">
+          <i id="hud-progress"></i>
+          <span class="hud-goal-mark" aria-hidden="true"></span>
+        </div>
+        <div class="hud-progress-row">
+          <span class="hud-claim-wrap"><b id="hud-claim">0.0%</b> <span class="hud-claim-sub">/ 80%</span></span>
+          <span class="hud-goal" data-i18n="goalLabel">GOAL 80%</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="diff-chips">
+          <span class="diff-chip d-core"><span data-i18n="hudCores">CORES</span> <b id="hud-cores">1</b></span>
+          <span class="diff-chip d-spark"><span data-i18n="hudSparks">SPARKS</span> <b id="hud-sparks">2</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud-btns">
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="일시정지" title="일시정지 (P)" hidden>
+        <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="4.8" width="4" height="14.4" rx="1.5"/><rect x="13.8" y="4.8" width="4" height="14.4" rx="1.5"/></svg>
+        <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.6v14.8c0 .9 1 1.5 1.8 1L20 13c.8-.5.8-1.7 0-2.2L9.3 3.6c-.8-.5-1.8.1-1.8 1z"/></svg>
+      </button>
+      <button id="btn-mute" class="icon-btn" type="button" aria-label="소리 끄기" aria-pressed="false" title="소리 (M)">
+        <svg class="ic-sound" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.2 9.1c1 .8 1.6 1.8 1.6 2.9s-.6 2.1-1.6 2.9"/>
+          <path class="line" d="M17.7 6.7c1.7 1.3 2.8 3.2 2.8 5.3s-1.1 4-2.8 5.3"/>
+        </svg>
+        <svg class="ic-muted" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.4v5.2h3.4l4.6 3.8V5.6L7.4 9.4H4z"/>
+          <path class="line" d="M15.6 9.2l5.2 5.6M20.8 9.2l-5.2 5.6"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <!-- ===================================================== 모바일 터치 컨트롤 (플레이 중에만 표시) -->
+  <div id="touch" aria-hidden="true">
+    <span class="touch-hint" data-i18n="rotateHint">가로로 돌리면 게임 화면이 더 커져요</span>
+    <div id="pad" class="pad" aria-label="이동 패드">
+      <span class="pad-arrow pa-up">▲</span>
+      <span class="pad-arrow pa-down">▼</span>
+      <span class="pad-arrow pa-left">◀</span>
+      <span class="pad-arrow pa-right">▶</span>
+      <div class="pad-ring"></div>
+      <div id="pad-knob" class="pad-knob"></div>
+    </div>
+    <div class="tbtns">
+      <button id="btn-fast" class="tbtn tbtn-fast" type="button" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.6 22 19.5 9.8H13L13 2z"/></svg>
+        <span data-i18n="fastBtn">고속</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================== START -->
+  <section id="screen-start" class="screen">
+    <button id="btn-lang" class="chip" type="button" aria-label="언어 바꾸기">English</button>
+    <div class="screen-inner start-inner">
+      <div class="logo" aria-label="NEON QIX">
+        <span class="logo-neon">N E O N&nbsp;</span><span class="logo-main">QIX</span>
+        <span class="logo-sub" data-i18n="logoSub">사이버 영역 쟁탈전</span>
+      </div>
+      <p class="tagline" data-i18n="tagline">테두리에서 선을 그어 영역을 점령하라! 80%를 넘기면 스테이지 클리어.</p>
+
+      <div class="how" role="list">
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-rail" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 5v3.2"/><path d="M8.4 10.6L12 14.2l3.6-3.6"/></svg></div>
+          <b data-i18n="how1t">테두리 순찰</b>
+          <span data-i18n="how1d">방향키·WASD로 테두리 안전지대를 따라 이동. 순찰하는 전기 스파크를 피하세요</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-draw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M4 8h6l6 8h4"/><path d="M18 4l2 2-2 2"/></svg></div>
+          <b data-i18n="how2t">선 긋기 · 점령</b>
+          <span data-i18n="how2d">안쪽 방향키로 내부에 침투해 선을 긋고, 테두리나 점령지에 닿으면 그 영역을 점령! Shift·Space는 고속 드로잉</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-mega" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19.5 9.8H13V2z"/></svg></div>
+          <b data-i18n="how3t">MEGA CLAIM</b>
+          <span data-i18n="how3d">한 번에 크게 잘라 먹을수록 ×2~×5 배수와 콤보! 80% 이상 점령하면 스테이지 클리어</span>
+        </div>
+        <div class="how-step" role="listitem">
+          <div class="how-ic ic-core" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 9-7 9-7-9z"/><circle cx="12" cy="12" r="2.4"/><path d="M3 3l2.6 2.6M21 3l-2.6 2.6M3 21l2.6-2.6M21 21l-2.6-2.6"/></svg></div>
+          <b data-i18n="how4t">코어 · 탄막 피하기</b>
+          <span data-i18n="how4d">선을 긋는 동안 보스 코어·분열 탄막·스파크가 선이나 플레이어에 닿으면 즉시 목숨 -1. 목숨은 3개</span>
+        </div>
+      </div>
+
+      <div class="pills-row" role="list" aria-label="주요 특징">
+        <span class="pill pill-cyan" role="listitem"><b>80%</b><span data-i18n="pill1">점령 목표</span></span>
+        <span class="pill pill-pink" role="listitem"><b>×5</b><span data-i18n="pill2">MEGA CLAIM</span></span>
+        <span class="pill pill-amber" role="listitem"><b>CORE</b><span data-i18n="pill3">분열 탄막</span></span>
+        <span class="pill pill-violet" role="listitem"><b>SPARK</b><span data-i18n="pill4">테두리 순찰</span></span>
+        <span class="pill pill-red" role="listitem"><b>3</b><span data-i18n="pill5">목숨(한 방 사망)</span></span>
+        <span class="pill pill-green" role="listitem"><b>HARD</b><span data-i18n="pill6">오락실 난도</span></span>
+      </div>
+
+      <div class="best-line">
+        <span data-i18n="bestScore">최고 점수</span> <strong id="start-best">0</strong>
+        <span class="sep">·</span>
+        <span data-i18n="bestStage">최고 스테이지</span> <strong id="start-best-stage">0</strong>
+        <span class="sep">·</span>
+        <span data-i18n="bestClaim">최고 점령률</span> <strong id="start-best-claim">0%</strong>
+      </div>
+      <div class="start-btns">
+        <button id="btn-play" class="btn btn-primary" type="button" data-i18n="play">플레이 시작</button>
+      </div>
+      <p class="keys-hint" data-i18n="keysHint">테두리 이동 ←/→/↑/↓·WASD · 안쪽 키로 선 긋기 · Shift/Space 고속 드로잉 · P 일시정지 · M 소리 · Enter 시작</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+    </div>
+  </section>
+
+  <!-- ===================================================== PAUSE -->
+  <section id="screen-pause" class="screen hidden" aria-live="polite">
+    <div class="screen-inner">
+      <h2 class="heading" data-i18n="paused">일시정지</h2>
+      <p class="pause-note" data-i18n="pauseNote">잠깐 숨을 고르는 중… (목숨이 다시 차지는 않아요)</p>
+      <div class="start-btns">
+        <button id="btn-resume" class="btn btn-primary" type="button" data-i18n="resume">계속하기</button>
+        <button id="btn-restart-stage" class="btn btn-ghost" type="button" data-i18n="restartStage">스테이지 다시 시작</button>
+      </div>
+      <button id="btn-quit" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+      <p class="keys-hint" data-i18n="pauseHint">P / Esc 로 계속하기</p>
+    </div>
+  </section>
+
+  <!-- ===================================================== STAGE CLEAR -->
+  <section id="screen-clear" class="screen hidden" aria-live="polite">
+    <div class="screen-inner">
+      <div class="badge" data-i18n="stageClearBadge">STAGE CLEAR</div>
+      <h2 id="clear-title" class="heading small">STAGE 1 CLEARED</h2>
+      <div class="result">
+        <div class="result-col"><span data-i18n="clearClaim">점령률</span><strong id="clear-claim">0.0%</strong></div>
+        <div class="result-col"><span data-i18n="clearBestMult">최고 배수</span><strong id="clear-mult">×1</strong></div>
+        <div class="result-col"><span data-i18n="clearBonus">보너스</span><strong id="clear-bonus">0</strong></div>
+        <div class="result-col hl"><span data-i18n="clearTotal">총 점수</span><strong id="clear-total">0</strong></div>
+      </div>
+      <p id="clear-note" class="pause-note" data-i18n="clearNote">보너스 = 1,000 + 남은 목숨 × 500 · 다음 스테이지에서 코어·스파크·탄막이 더 빨라진다</p>
+      <div class="start-btns">
+        <button id="btn-next" class="btn btn-primary" type="button" data-i18n="nextStage">다음 스테이지</button>
+      </div>
+      <button id="btn-clear-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+    </div>
+  </section>
+
+  <!-- ===================================================== GAME OVER -->
+  <section id="screen-over" class="screen hidden" aria-live="polite">
+    <div class="screen-inner over-inner">
+      <div id="new-best" class="badge gold hidden" data-i18n="newBest">신기록!</div>
+      <h2 class="heading danger" data-i18n="gameOver">GAME OVER</h2>
+      <div class="result">
+        <div class="result-col"><span data-i18n="finalScore">점수</span><strong id="final-score">0</strong></div>
+        <div class="result-col"><span data-i18n="finalStage">스테이지</span><strong id="final-stage">1</strong></div>
+        <div class="result-col"><span data-i18n="finalClaim">점령률</span><strong id="final-claim">0%</strong></div>
+        <div class="result-col hl"><span data-i18n="overBest">최고 점수</span><strong id="over-best">0</strong></div>
+      </div>
+      <p id="over-note" class="pause-note"></p>
+      <div class="start-btns">
+        <button id="btn-newgame" class="btn btn-primary" type="button" data-i18n="newGame">새 게임</button>
+      </div>
+      <button id="btn-over-menu" class="link-btn" type="button" data-i18n="menu">메인 화면으로</button>
+      <p class="keys-hint" data-i18n="retryHint">Enter 로 다시 도전 · 동전 한 닢 넣는 기분으로</p>
+
+        <nav class="jd-more" aria-label="다른 게임 바로 해보기">
+          <a href="../neon-merge/">NEON MERGE</a>
+          <span aria-hidden="true">·</span>
+          <a href="../hoho-bungeoppang/">호호 붕어빵</a>
+          <span aria-hidden="true">·</span>
+          <a href="../gate-rush/">GATE RUSH</a>
+          <span aria-hidden="true">·</span>
+          <a href="../neon-rooftop-run/">NEON ROOFTOP RUN</a>
+          <span aria-hidden="true">·</span>
+          <a href="../../">아케이드 홈</a>
+        </nav>
+    </div>
+  </section>
+
+  <noscript><p style="color:#fff;text-align:center;padding:2em">NEON QIX는 JavaScript가 켜져 있어야 실행됩니다.</p></noscript>
+
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="../../assets/count.js" defer></script>
+  <script src="../../assets/next-game.js" defer></script>
+</body>
+</html>

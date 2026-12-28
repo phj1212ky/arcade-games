@@ -279,6 +279,10 @@
   if (sl && Number(sl.bestScore) > 0) setBest('slug', '최고 ' + Number(sl.bestScore).toLocaleString('ko-KR') + '점');
   var sm = read('neonsmash.save.v1');
   if (sm && Number(sm.bestScore) > 0) setBest('smash', '최고 ' + Number(sm.bestScore).toLocaleString('ko-KR') + '점');
+  var np = read('neonpop.save.v1');
+  if (np && Number(np.best) > 0) setBest('pop', '최고 ' + Number(np.best).toLocaleString('ko-KR') + '점');
+  var qx = read('neonqix.save.v1');
+  if (qx && Number(qx.bestScore) > 0) setBest('qix', '최고 ' + Number(qx.bestScore).toLocaleString('ko-KR') + '점');
 
   updateClickLabels();
   apply();
