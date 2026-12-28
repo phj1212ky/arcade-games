@@ -1,0 +1,29 @@
+NEON ROOFTOP RUN (네온 루프탑 질주) v1.0.0
+==========================================
+
+An original one-button endless rooftop runner for the browser.
+
+Code, game design, the neon cat runner (네온냥 / Neon Cat), every visual
+(synthwave skyline, neon rooftops, coins, pickups, obstacles and particles,
+drawn procedurally on Canvas 2D) and every sound (synthesized live with the
+Web Audio API, including the synthwave background loop) are original work
+created for this game in December 2026.
+No third-party libraries, fonts, images, characters or audio files are used.
+No names, characters, graphics, sounds or UI of existing games are reproduced.
+
+Engine ............ vanilla JavaScript + Canvas 2D + Web Audio API
+Input ............. click / tap / Space / ArrowUp / W (jump, double jump, hold to glide),
+                    ArrowDown / S / on-screen SLIDE button (slide), P / Esc (pause), M (mute)
+Saving ............ best score, coins, upgrades, mute, language in localStorage
+                    (optional; degrades gracefully)
+Text .............. Korean (default) and English
+
+Tips
+  Jump ............. Space, ArrowUp, W, click or tap
+  Double jump ...... press again in mid-air
+  Glide ............ keep holding after the double jump
+  Slide ............ ArrowDown, S or the SLIDE button (tap for 0.6 s, hold up to 1.5 s)
+  Fast fall ........ press slide in mid-air; the cat slides on landing
+  Pause / Mute ..... P or Esc / M
+
+© 2026 성하송 (Seongha Song). All rights reserved.

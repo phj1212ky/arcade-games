@@ -5,7 +5,7 @@ Run after copying fresh game sources from ../html5-game, ../html5-korean-classic
 ../html5-shooter into ./games/<slug>/. Idempotent: skips files already patched.
 
 What it does for each game index.html:
-  * rewrites canonical / og:url / og:image / JSON-LD to https://joydrop.pages.dev
+  * rewrites canonical / og:url / og:image / JSON-LD to https://playjoydrop.netlify.app
   * adds the Google AdSense snippet (ca-pub-4272237842586103) to <head>
   * loads ../arcade-bar.css and inserts the JoyDrop top bar (home + other-game chips)
   * removes every MoaTool link; in-game "more games" rows point to the other JoyDrop games
@@ -17,7 +17,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
 GAMES = SITE / "games"
-BASE = "https://joydrop.pages.dev"
+BASE = "https://playjoydrop.netlify.app"
 PUB = "ca-pub-4272237842586103"
 
 ADSENSE = (
@@ -44,8 +44,14 @@ GAME_META = {
         "icon": "🔫",
         "og": "og-gate-rush.png",
     },
+    "neon-rooftop-run": {
+        "cls": "game-runner",
+        "name": "NEON ROOFTOP RUN",
+        "icon": "🏃",
+        "og": "og-neon-rooftop-run.png",
+    },
 }
-ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush"]
+ORDER = ["neon-merge", "hoho-bungeoppang", "gate-rush", "neon-rooftop-run"]
 
 
 def bar_html(current: str) -> str:
@@ -92,7 +98,10 @@ def patch(slug: str):
     meta = GAME_META[slug]
 
     # 1) body class
-    s = once(s, "<body>", f'<body class="{meta["cls"]}">', 1, f"{slug} body")
+    if slug == "neon-rooftop-run":
+        s = once(s, '<body data-state="start">', '<body class="game-runner" data-state="start">', 1, f"{slug} body")
+    else:
+        s = once(s, "<body>", f'<body class="{meta["cls"]}">', 1, f"{slug} body")
 
     # 2) arcade-bar.css after style.css
     s = once(
@@ -282,6 +291,62 @@ def patch(slug: str):
             '      </nav>'
         )
         s = once(s, old_nav, new_nav, 3, "gate navs")
+
+    elif slug == "neon-rooftop-run":
+        s = once(
+            s,
+            '  <!-- 배포 도메인이 정해지면 <link rel="canonical"> 과 og:url / og:image 절대 주소를 이 페이지로 맞춰 넣는다. -->\n',
+            '', 1, "runner comment",
+        )
+        s = once(
+            s,
+            '  <meta name="theme-color" content="#0a0620">\n',
+            '  <meta name="theme-color" content="#0a0620">\n'
+            f'  <link rel="canonical" href="{BASE}/games/neon-rooftop-run/">\n'
+            f'  <meta property="og:url" content="{BASE}/games/neon-rooftop-run/">\n'
+            f'  <meta property="og:image" content="{BASE}/assets/og-neon-rooftop-run.png">\n'
+            '  <meta property="og:image:width" content="1200">\n'
+            '  <meta property="og:image:height" content="630">\n',
+            1, "runner og",
+        )
+        s = once(
+            s,
+            '<meta name="twitter:description" content="원버튼 2단 점프·슬라이드·피버 질주! 설치 없는 무료 HTML5 웹게임.">\n',
+            '<meta name="twitter:description" content="원버튼 2단 점프·슬라이드·피버 질주! 설치 없는 무료 HTML5 웹게임.">\n'
+            f'  <meta name="twitter:image" content="{BASE}/assets/og-neon-rooftop-run.png">\n',
+            1, "runner tw:image",
+        )
+        s = once(
+            s,
+            '"alternateName": "네온 루프탑 질주",',
+            f'"alternateName": "네온 루프탑 질주",\n    "url": "{BASE}/games/neon-rooftop-run/",',
+            1, "runner ld url",
+        )
+        s = once(
+            s,
+            '"publisher": { "@type": "Organization", "name": "성하송" }',
+            f'"publisher": {{ "@type": "Organization", "name": "JoyDrop", "url": "{BASE}/" }}',
+            1, "runner ld publisher",
+        )
+        more = (
+            '\n      <nav class="jd-more" aria-label="다른 게임 바로 해보기">'
+            '<a href="../neon-merge/">NEON MERGE</a><span aria-hidden="true">·</span>'
+            '<a href="../hoho-bungeoppang/">호호 붕어빵</a><span aria-hidden="true">·</span>'
+            '<a href="../gate-rush/">GATE RUSH</a><span aria-hidden="true">·</span>'
+            '<a href="../../">아케이드 홈</a></nav>'
+        )
+        s = once(
+            s,
+            '      <p class="keys-hint" data-i18n="keysHint">Space/↑ 점프 · ↓ 슬라이드 · P 일시정지 · M 소리 · Enter 시작</p>\n',
+            '      <p class="keys-hint" data-i18n="keysHint">Space/↑ 점프 · ↓ 슬라이드 · P 일시정지 · M 소리 · Enter 시작</p>' + more + "\n",
+            1, "runner start more",
+        )
+        s = once(
+            s,
+            '      <p class="keys-hint" data-i18n="retryHint">Space / Enter로 다시 시작</p>\n',
+            '      <p class="keys-hint" data-i18n="retryHint">Space / Enter로 다시 시작</p>' + more + "\n",
+            1, "runner over more",
+        )
 
     # 5) forbidden leftovers
     must_absent(s, "phj1212ky", slug)

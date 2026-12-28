@@ -23,8 +23,8 @@ sys.path.insert(0, "/workspace/.local/lib/python3.12/site-packages")
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 LAUNCH_ARGS = ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--autoplay-policy=no-user-gesture-required"]
-PAGES = ["/", "/about/", "/privacy/", "/terms/", "/games/neon-merge/", "/games/hoho-bungeoppang/", "/games/gate-rush/"]
-GAMES = {"neon-merge": "__NEON__", "hoho-bungeoppang": "__HOHO__", "gate-rush": "__GATE__"}
+PAGES = ["/", "/about/", "/privacy/", "/terms/", "/games/neon-merge/", "/games/hoho-bungeoppang/", "/games/gate-rush/", "/games/neon-rooftop-run/"]
+GAMES = {"neon-merge": "__NEON__", "hoho-bungeoppang": "__HOHO__", "gate-rush": "__GATE__", "neon-rooftop-run": "__NEON__"}
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -75,7 +75,7 @@ def main():
         # ---------- 2. landing hub ----------
         page.goto(url + "/", wait_until="domcontentloaded")
         page.wait_for_timeout(300)
-        check("home 3 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 3)
+        check("home 4 game cards", page.locator(".card[data-genre]:not(.card-soon)").count() == 4)
         check("home AdSense slot script in head", page.locator("head script[src*='adsbygoogle']").count() == 1)
         page.screenshot(path=os.path.join(SHOTS, "home-desktop.png"), full_page=True)
         # filter
@@ -85,20 +85,24 @@ def main():
         page.click(".filter[data-filter='shooter']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
         check("filter 슈팅 → only shooter card", vis == ["shooter"], vis)
+        page.click(".filter[data-filter='runner']")
+        vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
+        check("filter 러너 → only runner card", vis == ["runner"], vis)
         page.click(".filter[data-filter='all']")
         vis = page.eval_on_selector_all(".card[data-genre]", "els => els.filter(e => !e.hidden).map(e => e.dataset.genre)")
-        check("filter 전체 → 4 cards (3 + coming soon)", len(vis) == 4, vis)
+        check("filter 전체 → 5 cards (4 + coming soon)", len(vis) == 5, vis)
 
         # best records from localStorage
         page.evaluate("""() => {
           localStorage.setItem('neonmerge.best', JSON.stringify(1234));
           localStorage.setItem('hoho.best', JSON.stringify(5600));
           localStorage.setItem('gateRushSave_v1', JSON.stringify({coins: 10, bestStage: 3, upg:{dmg:0,squad:0,coin:0}, muted:false, plays:2}));
+          localStorage.setItem('neonrunner.save.v1', JSON.stringify({v:1, best:2345, coins:5, earned:5, runs:1, meters:900, upgrades:{magnet:0,lucky:0,shield:0,fever:0}, muted:false, lang:'ko'}));
         }""")
         page.reload(wait_until="domcontentloaded")
         page.wait_for_timeout(300)
         bests = page.eval_on_selector_all("[data-best]", "els => els.map(e => e.textContent)")
-        check("home shows personal bests", bests == ["최고 1,234점", "최고 판매액 5,600원", "최고 스테이지 3"], bests)
+        check("home shows personal bests", bests == ["최고 1,234점", "최고 판매액 5,600원", "최고 스테이지 3", "최고 2,345점"], bests)
         # mobile hub
         mctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2)
         mp = mctx.new_page()
@@ -150,7 +154,7 @@ def main():
         txt = resp.text()
         check("ads.txt 200 + publisher line", resp.status == 200 and "google.com, pub-4272237842586103, DIRECT, f08c47fec0942fa0" in txt, txt.strip().splitlines()[-1])
         resp = page.request.get(url + "/robots.txt")
-        check("robots.txt 200 + sitemap", resp.status == 200 and "https://joydrop.pages.dev/sitemap.xml" in resp.text())
+        check("robots.txt 200 + sitemap", resp.status == 200 and "https://playjoydrop.netlify.app/sitemap.xml" in resp.text())
 
         browser.close()
     srv.shutdown()

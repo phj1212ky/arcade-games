@@ -18,4 +18,4 @@ Controls
 
 License
 -------
-Free to play and share. © 2026 JoyDrop (joydrop.pages.dev).
+Free to play and share. © 2026 JoyDrop (playjoydrop.netlify.app).

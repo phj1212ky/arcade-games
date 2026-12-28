@@ -1,8 +1,8 @@
 {
   "summary": {
-    "passed": 73,
+    "passed": 90,
     "failed": 0,
-    "total": 73
+    "total": 90
   },
   "results": [
     {
@@ -146,7 +146,27 @@
       "detail": []
     },
     {
-      "name": "home 3 game cards",
+      "name": "/games/neon-rooftop-run/ → 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "/games/neon-rooftop-run/ AdSense snippet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-rooftop-run/ no phj1212ky / 모아툴 / MoaTool",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/games/neon-rooftop-run/ no console/page errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "home 4 game cards",
       "ok": true,
       "detail": ""
     },
@@ -170,12 +190,20 @@
       ]
     },
     {
-      "name": "filter 전체 → 4 cards (3 + coming soon)",
+      "name": "filter 러너 → only runner card",
+      "ok": true,
+      "detail": [
+        "runner"
+      ]
+    },
+    {
+      "name": "filter 전체 → 5 cards (4 + coming soon)",
       "ok": true,
       "detail": [
         "puzzle",
         "cooking",
         "shooter",
+        "runner",
         "soon"
       ]
     },
@@ -185,7 +213,8 @@
       "detail": [
         "최고 1,234점",
         "최고 판매액 5,600원",
-        "최고 스테이지 3"
+        "최고 스테이지 3",
+        "최고 2,345점"
       ]
     },
     {
@@ -490,6 +519,110 @@
     },
     {
       "name": "gate-rush [mobile] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-rooftop-run [desktop] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 1280,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-rooftop-run [desktop] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 65.2,
+        "h": 715.5,
+        "w": 1272,
+        "vh": 800
+      }
+    },
+    {
+      "name": "neon-rooftop-run [desktop] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-rooftop-run [desktop] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-rooftop-run [desktop] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-rooftop-run [desktop] no console errors",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "neon-rooftop-run [mobile] jd-bar visible at top",
+      "ok": true,
+      "detail": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 46
+      }
+    },
+    {
+      "name": "neon-rooftop-run [mobile] #stage below bar & inside viewport",
+      "ok": true,
+      "detail": {
+        "y": 337.6,
+        "h": 214.9,
+        "w": 382,
+        "vh": 844
+      }
+    },
+    {
+      "name": "neon-rooftop-run [mobile] no horizontal overflow",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "neon-rooftop-run [mobile] other-game links present & internal",
+      "ok": true,
+      "detail": [
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../../",
+        "../neon-merge/",
+        "../hoho-bungeoppang/",
+        "../gate-rush/",
+        "../../"
+      ]
+    },
+    {
+      "name": "neon-rooftop-run [mobile] PLAY starts the game",
+      "ok": true,
+      "detail": "playing"
+    },
+    {
+      "name": "neon-rooftop-run [mobile] no console errors",
       "ok": true,
       "detail": []
     },

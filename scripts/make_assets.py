@@ -75,7 +75,7 @@ def og_brand(dst):
     bbox = d.textbbox((0, 0), text, font=f_brand, stroke_width=3)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     tx = (W - tw) // 2 - bbox[0]
-    ty = 108 - bbox[1]
+    ty = 84 - bbox[1]
     mask = Image.new("L", (W, H), 0)
     ImageDraw.Draw(mask).text((tx, ty), text, font=f_brand, fill=255, stroke_width=3, stroke_fill=255)
     grad = Image.new("RGB", (W, H), "#ffffff")
@@ -91,26 +91,33 @@ def og_brand(dst):
 
     sub = "1분 킬링타임 무료 미니게임 아케이드"
     sb = d.textbbox((0, 0), sub, font=f_sub)
-    d.text(((W - (sb[2] - sb[0])) // 2 - sb[0], 322), sub, font=f_sub, fill=rgb("#e9eeff"))
+    d.text(((W - (sb[2] - sb[0])) // 2 - sb[0], 282), sub, font=f_sub, fill=rgb("#e9eeff"))
 
-    pills = [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547"), ("슈팅 · GATE RUSH", "#7dffb0")]
-    widths = []
-    for label, _ in pills:
-        b = d.textbbox((0, 0), label, font=f_pill)
-        widths.append(b[2] - b[0] + 56)
-    gap = 22
-    total = sum(widths) + gap * (len(pills) - 1)
-    x = (W - total) // 2
-    y0, y1 = 428, 500
-    for (label, col), pw in zip(pills, widths):
-        d.rounded_rectangle((x, y0, x + pw, y1), radius=36, fill=rgb("#11152c"), outline=rgb(col), width=3)
-        b = d.textbbox((0, 0), label, font=f_pill)
-        d.text((x + (pw - (b[2] - b[0])) // 2 - b[0], y0 + (y1 - y0 - (b[3] - b[1])) // 2 - b[1]), label, font=f_pill, fill=rgb("#ffffff"))
-        x += pw + gap
+    # 4 genre pills, two rows of two
+    rows = [
+        [("퍼즐 · NEON MERGE", "#3fe6ff"), ("타이쿤 · 호호 붕어빵", "#ffb547")],
+        [("슈팅 · GATE RUSH", "#7dffb0"), ("러너 · NEON ROOFTOP RUN", "#ff7ae0")],
+    ]
+    gap = 20
+    row_h = 56
+    y = 350
+    for row in rows:
+        widths = []
+        for label, _ in row:
+            b = d.textbbox((0, 0), label, font=f_pill)
+            widths.append(b[2] - b[0] + 52)
+        total = sum(widths) + gap * (len(row) - 1)
+        x = (W - total) // 2
+        for (label, col), pw in zip(row, widths):
+            d.rounded_rectangle((x, y, x + pw, y + row_h), radius=28, fill=rgb("#11152c"), outline=rgb(col), width=3)
+            b = d.textbbox((0, 0), label, font=f_pill)
+            d.text((x + (pw - (b[2] - b[0])) // 2 - b[0], y + (row_h - (b[3] - b[1])) // 2 - b[1]), label, font=f_pill, fill=rgb("#ffffff"))
+            x += pw + gap
+        y += row_h + 14
 
-    foot = "joydrop.pages.dev  ·  설치·회원가입 없이 브라우저에서 바로"
+    foot = "playjoydrop.netlify.app  ·  설치·회원가입 없이 브라우저에서 바로"
     fb = d.textbbox((0, 0), foot, font=f_small)
-    d.text(((W - (fb[2] - fb[0])) // 2 - fb[0], 545), foot, font=f_small, fill=rgb("#9fb0d8"))
+    d.text(((W - (fb[2] - fb[0])) // 2 - fb[0], 552), foot, font=f_small, fill=rgb("#9fb0d8"))
 
     base.save(dst, "PNG", optimize=True)
     print("og    dst", dst.name, base.size)
@@ -120,8 +127,10 @@ if __name__ == "__main__":
     card(SH / "html5-game/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-merge.jpg")
     card(SH / "html5-korean-classic/screenshots/02-gameplay-desktop.png", ASSETS / "card-hoho-bungeoppang.jpg")
     card(SH / "html5-shooter/screenshots/02-gameplay-desktop.png", ASSETS / "card-gate-rush.jpg")
+    card(SH / "html5-runner/screenshots/02-gameplay-desktop.png", ASSETS / "card-neon-rooftop-run.jpg")
     og_brand(ASSETS / "og-joydrop.png")
     og_from_screen(SH / "html5-game/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-merge.png")
     Image.open(SH / "html5-korean-classic/cover.png").convert("RGB").save(ASSETS / "og-hoho-bungeoppang.png", "PNG", optimize=True)
     print("og     og-hoho-bungeoppang.png copied")
     og_from_screen(SH / "html5-shooter/screenshots/02-gameplay-desktop.png", ASSETS / "og-gate-rush.png")
+    og_from_screen(SH / "html5-runner/screenshots/02-gameplay-desktop.png", ASSETS / "og-neon-rooftop-run.png")

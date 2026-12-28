@@ -1,5 +1,5 @@
 /* ============================================================
-   JoyDrop arcade bar — shared by every game page on joydrop.pages.dev
+   JoyDrop arcade bar — shared by every game page on playjoydrop.netlify.app
    Adds a slim top bar (JoyDrop home + "다른 게임" chips) and makes
    room for it inside the three game layouts (#stage sizing overrides).
    ============================================================ */
@@ -54,7 +54,7 @@ body {
 
 @media (max-width: 600px) {
   .jd-chip.is-current { display: none; } /* narrow phones: only "other games" are shown */
-  .jd-chip { padding: 6px 9px; font-size: 12px; }
+  .jd-chip { padding: 6px 9px; font-size: 11.5px; }
   .jd-brand { padding: 5px 4px; }
 }
 
@@ -77,6 +77,19 @@ body.game-gate #stage {
   height: min(calc(100dvh - 6px - var(--jd-bar-h) - env(safe-area-inset-top, 0px)),
               calc((100vw - 6px) / 0.5621),
               924px) !important;
+}
+/* NEON ROOFTOP RUN (16:9 landscape stage, width<=1600) */
+body.game-runner #stage {
+  width: min(calc(100vw - 8px),
+             calc((100dvh - 8px - var(--jd-bar-h) - env(safe-area-inset-top, 0px)) * 16 / 9),
+             1600px) !important;
+}
+/* runner's start/over screens are fixed full-viewport overlays: keep them clear of the bar */
+body.game-runner .screen {
+  padding-top: calc(var(--jd-bar-h) + env(safe-area-inset-top, 0px) + 1em) !important;
+}
+body.game-runner .screen .chip {
+  top: calc(var(--jd-bar-h) + env(safe-area-inset-top, 0px) + .5em) !important;
 }
 
 /* keep the in-screen "more games" rows wrapping nicely on small phones */
